@@ -1444,38 +1444,41 @@
   .cdisp-date{font-size:clamp(12px,1.8vh,16px); color:#64748b; font-weight:650}
   .cdisp-embed .cdisp-top{padding-right:56px}
   .cdisp-body{position:relative; z-index:1; flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr); gap:clamp(14px,2.2vw,28px); padding:clamp(14px,2.6vh,32px) clamp(16px,2.6vw,44px); overflow:hidden}
-  .cdisp-body.is-idle,.cdisp-body.is-thanks{grid-template-columns:minmax(0,1fr); overflow:auto}
-  .cdisp-hero{position:relative; overflow:auto; border-radius:clamp(22px,3.2vh,36px); min-height:0; max-height:100%;
+  .cdisp-body.is-idle,.cdisp-body.is-thanks{grid-template-columns:minmax(0,1fr); overflow:hidden; align-content:stretch}
+  .cdisp-hero{position:relative; overflow:hidden; border-radius:clamp(22px,3.2vh,36px); min-height:0; max-height:100%; height:100%;
     background:linear-gradient(145deg, rgba(255,255,255,.88) 0%, rgba(238,245,255,.92) 55%, rgba(232,241,253,.95) 100%);
     color:#0f172a; display:flex; align-items:center; justify-content:center; text-align:center;
-    padding:clamp(24px,5vh,64px); border:1px solid #d7e4f4;
-    box-shadow:0 18px 48px -28px rgba(10,99,224,.28)}
+    padding:clamp(20px,3.6vh,48px) clamp(16px,2.8vw,44px); border:1px solid #d7e4f4;
+    box-shadow:0 18px 48px -28px rgba(10,99,224,.28); box-sizing:border-box}
   html[data-theme="dark"] .cdisp-hero{background:linear-gradient(145deg,#152038,#121a2c); color:#eef3ff; border-color:#243149}
   .cdisp-hero.cdisp-thanks{background:linear-gradient(145deg,#0a63e0 0%,#1a74ef 48%,#18b4f0 100%); color:#fff; border:0;
-    box-shadow:0 24px 50px -28px rgba(10,99,224,.55)}
-  .cdisp-hero-in{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:clamp(8px,1.6vh,18px); max-width:min(920px,100%)}
+    box-shadow:0 24px 50px -28px rgba(10,99,224,.55); padding:clamp(18px,3.2vh,40px) clamp(14px,2.4vw,40px)}
+  .cdisp-hero-in{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:clamp(6px,1.2vh,14px); max-width:min(920px,100%); width:100%; max-height:100%; min-height:0; box-sizing:border-box}
+  .cdisp-thanks .cdisp-hero-in{gap:clamp(4px,1vh,12px); padding:clamp(10px,1.8vh,18px) 4px; overflow:visible}
   .cdisp-logo.lg{height:clamp(64px,14vh,132px); width:auto; max-width:min(340px,72vw); padding:10px 18px; border-radius:clamp(16px,2.6vh,28px); background:#fff; box-shadow:0 14px 36px -16px rgba(10,99,224,.4)}
   .cdisp-eyebrow{margin:clamp(2px,1vh,10px) 0 0; font-size:clamp(13px,2.2vh,20px); letter-spacing:.16em; text-transform:uppercase; color:#5b7aa6; font-weight:700}
   .cdisp-thanks .cdisp-eyebrow{color:rgba(255,255,255,.82)}
   .cdisp-shop{margin:0; font-size:clamp(34px,8.2vh,88px); font-weight:800; letter-spacing:-.04em; line-height:1.05; overflow-wrap:anywhere; color:#0f172a}
-  .cdisp-thanks .cdisp-shop{color:#fff}
+  .cdisp-thanks .cdisp-shop{color:#fff; font-size:clamp(28px,5.2vh,64px)}
   .cdisp-kh{margin:0; font-size:clamp(22px,4.4vh,44px); font-weight:700; color:#0a4fc0; letter-spacing:-.02em;
     font-family:"Khmer OS Battambang","Noto Sans Khmer","Khmer UI","Leelawadee UI",sans-serif;
     line-height:1.35}
-  .cdisp-thanks .cdisp-kh{color:rgba(255,255,255,.92)}
+  .cdisp-thanks .cdisp-kh{color:rgba(255,255,255,.92); font-size:clamp(18px,3vh,32px)}
   .cdisp-sub{margin:0; font-size:clamp(16px,2.7vh,28px); color:#64748b; max-width:36em}
-  .cdisp-thanks .cdisp-sub{color:rgba(255,255,255,.9)}
+  .cdisp-thanks .cdisp-sub{color:rgba(255,255,255,.9); font-size:clamp(14px,2.2vh,22px)}
   .cdisp-tag{margin:0; font-size:clamp(14px,2.2vh,20px); color:#5b7aa6; font-weight:550}
-  .cdisp-check{width:clamp(68px,14vh,128px); height:clamp(68px,14vh,128px); border-radius:50%; background:#fff; color:#0a63e0; display:grid; place-items:center; box-shadow:0 0 0 clamp(6px,1.2vh,12px) rgba(255,255,255,.22); animation:cdispPop .55s cubic-bezier(.2,1.4,.4,1)}
+  .cdisp-check{flex:none; width:clamp(56px,8.5vh,96px); height:clamp(56px,8.5vh,96px); border-radius:50%; background:#fff; color:#0a63e0; display:grid; place-items:center;
+    box-shadow:0 0 0 clamp(4px,.9vh,10px) rgba(255,255,255,.22); margin:clamp(4px,.8vh,10px) 0; animation:cdispPop .55s cubic-bezier(.2,1.4,.4,1)}
   .cdisp-check svg{width:52%; height:52%}
-  .cdisp-paid{margin-top:clamp(4px,1vh,10px)}
-  .cdisp-paid .cdisp-usd{font-size:clamp(48px,12vh,120px); font-weight:800; letter-spacing:-.04em; line-height:1.04; font-variant-numeric:tabular-nums}
-  .cdisp-paid .cdisp-khr{font-size:clamp(22px,4.4vh,44px); font-weight:800; color:rgba(255,255,255,.88); margin-top:2px}
-  .cdisp-chg-chip{padding:clamp(8px,1.2vh,14px) clamp(14px,1.6vw,26px); border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); color:#fff; font-size:clamp(15px,2.6vh,26px)}
-  .cdisp-receipt{margin-top:clamp(8px,1.6vh,16px); padding:clamp(12px,2vh,20px) clamp(16px,2vw,28px); border-radius:18px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); text-align:left; min-width:min(420px,86vw); font-size:clamp(14px,2.2vh,20px)}
-  .cdisp-receipt div{display:flex; justify-content:space-between; gap:16px; padding:4px 0; font-variant-numeric:tabular-nums}
+  .cdisp-paid{margin-top:clamp(2px,.6vh,8px); flex:none}
+  .cdisp-paid .cdisp-usd{font-size:clamp(36px,7vh,88px); font-weight:800; letter-spacing:-.04em; line-height:1.04; font-variant-numeric:tabular-nums}
+  .cdisp-paid .cdisp-khr{font-size:clamp(18px,3.2vh,36px); font-weight:800; color:rgba(255,255,255,.88); margin-top:2px}
+  .cdisp-chg-chip{flex:none; padding:clamp(6px,1vh,12px) clamp(12px,1.4vw,22px); border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); color:#fff; font-size:clamp(13px,2.1vh,22px)}
+  .cdisp-receipt{flex:none; margin-top:clamp(4px,1vh,12px); padding:clamp(10px,1.6vh,16px) clamp(14px,1.8vw,24px); border-radius:16px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); text-align:left; min-width:min(380px,86vw); max-width:100%; font-size:clamp(13px,1.9vh,18px); box-sizing:border-box}
+  .cdisp-receipt div{display:flex; justify-content:space-between; gap:16px; padding:3px 0; font-variant-numeric:tabular-nums}
   .cdisp-receipt span:first-child{opacity:.85}
-  .cdisp-bye{margin-top:clamp(4px,1.4vh,14px); opacity:.92}
+  .cdisp-bye{margin-top:clamp(2px,.8vh,10px); opacity:.92; flex:none}
   .cdisp-order{display:flex; flex-direction:column; min-height:0; min-width:0; background:rgba(255,255,255,.92); border:1px solid #d7e4f4; border-radius:clamp(18px,2.8vh,28px); box-shadow:0 12px 36px -24px rgba(15,58,95,.2); overflow:hidden}
   html[data-theme="dark"] .cdisp-order{background:#121a2c; border-color:#243149}
   .cdisp-order-h{flex:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:clamp(12px,2vh,22px) clamp(16px,1.8vw,28px); border-bottom:1px solid #e6ebf2}
@@ -1560,7 +1563,10 @@
     .cdisp-body{grid-template-columns:minmax(0,1fr); padding:12px 14px 18px}
     .cdisp-side{order: -1}
     .cdisp-order{min-height:220px}
-    .cdisp-hero{min-height:52vh}
+    .cdisp-hero.cdisp-welcome{min-height:min(52vh,100%)}
+    .cdisp-hero.cdisp-thanks{min-height:0; height:100%}
+    .cdisp-thanks .cdisp-shop{font-size:clamp(26px,6vh,48px)}
+    .cdisp-paid .cdisp-usd{font-size:clamp(32px,8vh,64px)}
     .cdisp-top{padding:10px 14px; flex-wrap:wrap; gap:10px}
     .cdisp-fs-btn{right:12px; bottom:12px; min-height:44px; font-size:14px}
   }

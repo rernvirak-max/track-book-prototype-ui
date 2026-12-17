@@ -54,11 +54,11 @@
     --indigo:#0a63e0;
     --input:#FFFFFF;
     --overlay:rgba(10,10,10,.48);
-    --sidebar-bg:#0b1f5c;
-    --sidebar-ink:#f5f5f5;
-    --sidebar-muted:#a0a3ad;
-    --sidebar-hover:rgba(255,255,255,.06);
-    --sidebar-active:rgba(10,99,224,.28);
+    --sidebar-bg:linear-gradient(180deg,#eef5ff 0%,#f5f9ff 52%,#e8f1fd 100%);
+    --sidebar-ink:#334155;
+    --sidebar-muted:#5b7aa6;
+    --sidebar-hover:rgba(10,99,224,.06);
+    --sidebar-active:#dbeafe;
     --topbar-bg:rgba(255,255,255,.92);
     --accent-grad:linear-gradient(145deg,#061538 0%,#0b1f5c 48%,#0a63e0 78%,#18b4f0 100%);
     /* Typography */
@@ -1957,8 +1957,8 @@
     --primary-dark:#084bb0;
     --primary-soft:#e7f1ff;
     --primary-ink:#0b1f5c;
-    --sidebar-bg:linear-gradient(185deg,#071538 0%,#0b1f5c 55%,#0a3a8a 100%);
-    --sidebar-ink:#f5f8ff;
+    --sidebar-bg:linear-gradient(180deg,#eef5ff 0%,#f5f9ff 52%,#e8f1fd 100%);
+    --sidebar-ink:#334155;
     --radius-sm:10px;
     --radius-md:14px;
     --radius-lg:20px;
@@ -2206,13 +2206,17 @@
     --primary-dark:#084bb0;
     --primary-soft:#eef5ff;
     --primary-ink:#0a63e0;
-    --sidebar-bg:#ffffff;
-    --sidebar-ink:#475569;
+    --sidebar-bg:linear-gradient(180deg,#eef5ff 0%,#f5f9ff 52%,#e8f1fd 100%);
+    --sidebar-ink:#334155;
+    --sidebar-muted:#5b7aa6;
+    --sidebar-hover:rgba(10,99,224,.07);
+    --sidebar-active:#dbeafe;
     --shadow-xs:0 1px 2px rgba(15,23,42,.04);
     --shadow-sm:0 1px 2px rgba(15,23,42,.04), 0 8px 20px -14px rgba(15,23,42,.12);
     --shadow:0 2px 6px rgba(15,23,42,.04), 0 16px 36px -24px rgba(15,23,42,.16);
     --shadow-lg:0 24px 48px -28px rgba(15,23,42,.22);
     --ring:0 0 0 3px rgba(10,99,224,.14);
+    --overlay:rgba(15,23,42,.36);
   }
   html[data-theme="dark"]{
     --bg:#070b16;
@@ -2231,8 +2235,12 @@
     --primary-ink:#e0e7ff;
     --sidebar-bg:linear-gradient(185deg,#0a1224 0%,#0f1a33 55%,#132244 100%);
     --sidebar-ink:#e8eef8;
+    --sidebar-muted:#93a0b8;
+    --sidebar-hover:rgba(255,255,255,.06);
+    --sidebar-active:rgba(10,99,224,.22);
     --shadow-sm:0 2px 8px rgba(0,0,0,.35);
     --shadow:0 12px 40px rgba(0,0,0,.45);
+    --overlay:rgba(2,6,18,.72);
   }
 
   body{
@@ -2254,8 +2262,9 @@
   .btn-outline{border-color:var(--line); background:#fff; color:var(--ink-soft)}
   .btn-outline:hover{border-color:#c9d7ea; background:#f7faff; color:var(--ink)}
 
-  /* Light sidebar */
-  .sidebar{
+  /* Soft pale-blue sidebar (shop + Super Admin) */
+  .sidebar,
+  .admin-app .sidebar{
     background:var(--sidebar-bg) !important;
     color:var(--sidebar-ink) !important;
     border-right:1px solid #e6ebf2 !important;
@@ -2273,18 +2282,18 @@
   .side-nav{gap:4px}
   .side-nav a{
     position:relative;
-    color:#475569 !important;
+    color:#334155 !important;
     border-radius:12px; padding:10px 12px;
     font-size:13.5px; font-weight:550;
     transition:background .15s, color .15s;
   }
-  .side-nav a svg{color:#94a3b8 !important}
+  .side-nav a svg{color:#5b7aa6 !important}
   .side-nav a:hover{
-    background:#f1f5f9 !important; color:#0f172a !important; transform:none;
+    background:rgba(10,99,224,.07) !important; color:#0f172a !important; transform:none;
   }
-  .side-nav a:hover svg{color:#64748b !important}
+  .side-nav a:hover svg{color:#3d6aa3 !important}
   .side-nav a[aria-current="page"]{
-    background:#eef5ff !important; color:#0a63e0 !important; font-weight:650;
+    background:#dbeafe !important; color:#0a63e0 !important; font-weight:650;
     box-shadow:none !important;
   }
   .side-nav a[aria-current="page"]::before{
@@ -2292,22 +2301,22 @@
     background:#0a63e0;
   }
   .side-nav a[aria-current="page"] svg{color:#0a63e0 !important}
-  .side-foot{border-top:1px solid #e6ebf2 !important}
-  .side-note{color:#94a3b8 !important}
-  .side-logout,.side-account{color:#475569 !important; border-radius:12px}
-  .side-logout svg,.side-account svg{color:#94a3b8 !important}
-  .side-logout:hover,.side-account:hover{background:#f1f5f9 !important; color:#0f172a !important}
-  .side-account[aria-current="page"]{background:#eef5ff !important; color:#0a63e0 !important}
+  .side-foot{border-top:1px solid #d7e4f4 !important}
+  .side-note{color:#64748b !important}
+  .side-logout,.side-account{color:#334155 !important; border-radius:12px}
+  .side-logout svg,.side-account svg{color:#5b7aa6 !important}
+  .side-logout:hover,.side-account:hover{background:rgba(10,99,224,.07) !important; color:#0f172a !important}
+  .side-account[aria-current="page"]{background:#dbeafe !important; color:#0a63e0 !important}
   .side-collapse{
-    background:#fff !important; border:1px solid #e6ebf2 !important;
-    color:#475569 !important; border-radius:12px;
+    background:rgba(255,255,255,.72) !important; border:1px solid #d7e4f4 !important;
+    color:#334155 !important; border-radius:12px;
   }
-  .side-collapse:hover{background:#eef5ff !important; color:#0a63e0 !important; border-color:#d6e6ff !important}
+  .side-collapse:hover{background:#dbeafe !important; color:#0a63e0 !important; border-color:#bfdbfe !important}
   .adm-pill{
-    background:#eef5ff !important; color:#0a63e0 !important;
-    border:1px solid #d6e6ff !important; border-radius:999px;
+    background:#dbeafe !important; color:#0a63e0 !important;
+    border:1px solid #bfdbfe !important; border-radius:999px;
   }
-  .admin-app .side-nav a[aria-current="page"]{background:#eef5ff !important; color:#0a63e0 !important}
+  .admin-app .side-nav a[aria-current="page"]{background:#dbeafe !important; color:#0a63e0 !important}
   .admin-app .side-nav a[aria-current="page"] svg{color:#0a63e0 !important}
 
   .topbar{
@@ -2373,13 +2382,16 @@
   .field input:focus,.search input:focus{border-color:#0a63e0; box-shadow:var(--ring)}
 
   .bottom-tabs{
-    background:#fff !important; border-top:1px solid #e6ebf2 !important;
+    background:linear-gradient(180deg,#f5f9ff 0%,#eef5ff 100%) !important;
+    border-top:1px solid #d7e4f4 !important;
     backdrop-filter:none;
   }
-  .bottom-tabs a{color:#64748b}
+  .bottom-tabs a{color:#334155}
+  .bottom-tabs a svg{color:#5b7aa6}
   .bottom-tabs a[aria-current="page"]{
-    color:#0a63e0 !important; background:#eef5ff !important;
+    color:#0a63e0 !important; background:#dbeafe !important;
   }
+  .bottom-tabs a[aria-current="page"] svg{color:#0a63e0 !important}
   .mobile-cart-bar{
     background:#0a63e0 !important;
     background-image:linear-gradient(135deg, #18b4f0, #0a63e0) !important;
@@ -2905,18 +2917,21 @@
     .auth-secondary,.auth-mobile-brand{animation:none !important}
   }
 
-  .toast{border-radius:14px; background:linear-gradient(135deg,#0b1f5c,#0a63e0)}
+  .toast{border-radius:14px; background:#0a63e0}
   .toast.show{animation:toastIn .22s ease}
   .notice{border-radius:14px; background:linear-gradient(180deg,#eef6ff,#e7f1ff); border-color:#b7d4ff}
-  .bottom-tabs{background:rgba(255,255,255,.94); backdrop-filter:blur(12px); border-top:1px solid var(--line)}
-  .bottom-tabs a{border-radius:14px; transition:transform .15s, color .15s}
-  .bottom-tabs a[aria-current="page"]{color:var(--brand-blue); background:rgba(10,99,224,.08)}
+  .bottom-tabs{
+    background:linear-gradient(180deg,#f5f9ff 0%,#eef5ff 100%);
+    backdrop-filter:blur(12px); border-top:1px solid #d7e4f4;
+  }
+  .bottom-tabs a{border-radius:14px; transition:transform .15s, color .15s; color:#334155}
+  .bottom-tabs a[aria-current="page"]{color:#0a63e0; background:#dbeafe}
   .mobile-cart-bar{border-radius:16px; background:linear-gradient(135deg,var(--brand-cyan),var(--brand-blue)); border:0}
 
   /* Checkout success */
   .checkout-overlay{
     position:fixed; inset:0; z-index:180; display:grid; place-items:center;
-    background:rgba(7,21,56,.45); backdrop-filter:blur(6px);
+    background:rgba(15,23,42,.36); backdrop-filter:blur(6px);
   }
   .checkout-overlay[hidden]{display:none !important}
   .checkout-card{
@@ -2954,6 +2969,122 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none !important; transition:none !important}
     .btn:hover,.btn:active,.tile:active,.tile.is-press{transform:none !important}
+  }
+
+  /* ================= v8b: Light-shell sweep (all logged-in surfaces) ================= */
+  /* Ensure shop owner/staff, Super Admin, dialogs, drawers, and customer screen stay light in light mode */
+  html:not([data-theme="dark"]) .sidebar,
+  html:not([data-theme="dark"]) .admin-app .sidebar{
+    background:linear-gradient(180deg,#eef5ff 0%,#f5f9ff 52%,#e8f1fd 100%) !important;
+    color:#334155 !important;
+    border-right:1px solid #e6ebf2 !important;
+    box-shadow:none !important;
+  }
+  html:not([data-theme="dark"]) .side-nav a{color:#334155 !important}
+  html:not([data-theme="dark"]) .side-nav a svg{color:#5b7aa6 !important}
+  html:not([data-theme="dark"]) .side-nav a[aria-current="page"]{
+    background:#dbeafe !important; color:#0a63e0 !important;
+  }
+  html:not([data-theme="dark"]) .side-nav a[aria-current="page"] svg{color:#0a63e0 !important}
+  html:not([data-theme="dark"]) .bottom-tabs{
+    background:linear-gradient(180deg,#f5f9ff 0%,#eef5ff 100%) !important;
+    border-top-color:#d7e4f4 !important;
+  }
+  html:not([data-theme="dark"]) .bottom-tabs a{color:#334155}
+  html:not([data-theme="dark"]) .bottom-tabs a[aria-current="page"]{
+    color:#0a63e0 !important; background:#dbeafe !important;
+  }
+
+  html:not([data-theme="dark"]) .topbar,
+  html:not([data-theme="dark"]) .admin-app .topbar{
+    background:rgba(255,255,255,.94) !important;
+    border-bottom:1px solid #e6ebf2 !important;
+  }
+  html:not([data-theme="dark"]) .main,
+  html:not([data-theme="dark"]) .content,
+  html:not([data-theme="dark"]) #app-view,
+  html:not([data-theme="dark"]) #admin-view{
+    background:transparent;
+  }
+  html:not([data-theme="dark"]) .page-head h1{
+    color:#0f172a !important; background:none !important;
+    -webkit-background-clip:unset !important; background-clip:unset !important;
+  }
+
+  /* Dialogs / drawers / overlays — light surfaces */
+  html:not([data-theme="dark"]) dialog{
+    background:#fff !important; color:#0f172a !important;
+    border:1px solid #e6ebf2 !important;
+    box-shadow:0 24px 48px -28px rgba(15,23,42,.28) !important;
+  }
+  html:not([data-theme="dark"]) dialog::backdrop{
+    background:rgba(15,23,42,.36) !important;
+  }
+  html:not([data-theme="dark"]) .dlg-head,
+  html:not([data-theme="dark"]) .dlg-foot{
+    background:#fff !important; border-color:#e6ebf2 !important;
+  }
+  html:not([data-theme="dark"]) .dlg-close{
+    background:#fff !important; border-color:#e6ebf2 !important; color:#64748b !important;
+  }
+  html:not([data-theme="dark"]) .cart-backdrop.show{
+    background:rgba(15,23,42,.36) !important;
+  }
+  html:not([data-theme="dark"]) .pos .cart,
+  html:not([data-theme="dark"]) .cart{
+    background:#fff !important; border-color:#e6ebf2 !important;
+  }
+  html:not([data-theme="dark"]) .cart-head{
+    background:linear-gradient(180deg,#f5f9ff,#ffffff) !important;
+  }
+  html:not([data-theme="dark"]) .checkout-overlay{
+    background:rgba(15,23,42,.36) !important;
+  }
+  html:not([data-theme="dark"]) .checkout-card{
+    background:#fff !important; color:#0f172a !important;
+  }
+  html:not([data-theme="dark"]) .toast{
+    background:#0a63e0 !important;
+  }
+
+  /* Account / settings panels */
+  html:not([data-theme="dark"]) #view-settings .panel,
+  html:not([data-theme="dark"]) #view-account .panel,
+  html:not([data-theme="dark"]) #account-dialog,
+  html:not([data-theme="dark"]) #rate-dialog{
+    background:#fff !important; border-color:#e6ebf2 !important;
+  }
+
+  /* Customer display — soft light shell; brand blue accents instead of navy slabs */
+  html:not([data-theme="dark"]) .cdisp{
+    background:var(--bg) !important; color:#0f172a !important;
+  }
+  html:not([data-theme="dark"]) .cdisp-top{
+    background:#fff !important; border-bottom:1px solid #e6ebf2 !important;
+  }
+  html:not([data-theme="dark"]) .cdisp-order,
+  html:not([data-theme="dark"]) .cdisp-pay{
+    background:#fff !important; border-color:#e6ebf2 !important;
+  }
+  html:not([data-theme="dark"]) .cdisp-hero{
+    background:linear-gradient(135deg,#0a63e0 0%,#18b4f0 100%) !important;
+    box-shadow:0 18px 40px -28px rgba(10,99,224,.55) !important;
+  }
+  html:not([data-theme="dark"]) .cdisp-total{
+    background:linear-gradient(145deg,#0a63e0 0%,#1a74ef 55%,#18b4f0 100%) !important;
+    box-shadow:0 10px 24px -14px rgba(10,99,224,.5) !important;
+  }
+  html:not([data-theme="dark"]) .cdisp-logo,
+  html:not([data-theme="dark"]) .cdisp-top .cdisp-logo{
+    background:#fff !important;
+  }
+
+  /* Active chips stay pale (not navy fill) */
+  html:not([data-theme="dark"]) .chip[aria-pressed="true"],
+  html:not([data-theme="dark"]) .pos-filters .seg button[aria-pressed="true"],
+  html:not([data-theme="dark"]) .seg button[aria-pressed="true"]{
+    background:#eef5ff !important; border-color:#d6e6ff !important;
+    color:#0a63e0 !important; box-shadow:none !important;
   }
 
 </style>

@@ -1485,31 +1485,58 @@
   .cdisp-receipt div{display:flex; justify-content:space-between; gap:16px; padding:3px 0; font-variant-numeric:tabular-nums}
   .cdisp-receipt span:first-child{opacity:.85}
   .cdisp-bye{margin-top:clamp(2px,.8vh,10px); opacity:.92; flex:none}
-  .cdisp-order{display:flex; flex-direction:column; min-height:0; min-width:0; background:rgba(255,255,255,.92); border:1px solid #d7e4f4; border-radius:clamp(18px,2.8vh,28px); box-shadow:0 12px 36px -24px rgba(15,58,95,.2); overflow:hidden}
+  .cdisp-order{display:flex; flex-direction:column; min-height:0; min-width:0; background:#fff; border:1px solid #e6ebf2; border-radius:clamp(18px,2.8vh,28px); box-shadow:0 12px 36px -24px rgba(15,58,95,.18); overflow:hidden}
   html[data-theme="dark"] .cdisp-order{background:#121a2c; border-color:#243149}
-  .cdisp-order-h{flex:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:clamp(12px,2vh,22px) clamp(16px,1.8vw,28px); border-bottom:1px solid #e6ebf2}
-  html[data-theme="dark"] .cdisp-order-h{border-bottom-color:#243149}
-  .cdisp-order-h h2{margin:0; font-size:clamp(18px,3vh,28px); letter-spacing:-.02em; color:#0f172a}
+  .cdisp-order-h{flex:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:clamp(14px,2.2vh,22px) clamp(16px,1.8vw,28px); border-bottom:1px solid #e6ebf2; background:linear-gradient(180deg,#f8fbff 0%,#fff 100%)}
+  html[data-theme="dark"] .cdisp-order-h{border-bottom-color:#243149; background:linear-gradient(180deg,#152038,#121a2c)}
+  .cdisp-order-h h2{margin:0; font-size:clamp(18px,3vh,28px); letter-spacing:-.02em; color:#0b1f5c}
   html[data-theme="dark"] .cdisp-order-h h2{color:#eef3ff}
-  .cdisp-count{padding:5px 14px; border-radius:999px; background:#eef5ff; color:#0a4fc0; font-weight:700; font-size:clamp(13px,2vh,18px); border:1px solid #d6e6ff}
-  .cdisp-list{flex:1; min-height:0; overflow-y:auto; padding:0 clamp(16px,1.8vw,28px)}
-  .cdisp-row{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:clamp(12px,1.3vw,20px); padding:clamp(12px,1.8vh,20px) 0; border-bottom:1px solid #eef2f7}
-  html[data-theme="dark"] .cdisp-row{border-bottom-color:#1c2740}
-  .cdisp-row:last-child{border-bottom:0}
-  .cdisp-thumb{--accent:#7b8b86; width:clamp(48px,8.5vh,82px); height:clamp(48px,8.5vh,82px); border-radius:clamp(12px,1.8vh,18px); display:grid; place-items:center; overflow:hidden; font-weight:800; font-size:clamp(16px,2.8vh,28px); letter-spacing:-.02em; color:color-mix(in srgb,var(--accent) 78%,#000); background:color-mix(in srgb,var(--accent) 16%,#fff); border:1px solid color-mix(in srgb,var(--accent) 28%,#fff)}
-  html[data-theme="dark"] .cdisp-thumb{color:color-mix(in srgb,var(--accent) 55%,#fff); background:color-mix(in srgb,var(--accent) 26%,#0F1D36); border-color:color-mix(in srgb,var(--accent) 42%,#1E3356)}
+  .cdisp-count{padding:5px 14px; border-radius:999px; background:#eef5ff; color:#0a63e0; font-weight:700; font-size:clamp(13px,2vh,18px); border:1px solid #d6e6ff}
+  .cdisp-list-wrap{flex:1; min-height:0; display:flex; flex-direction:column}
+  .cdisp-list{flex:1; min-height:0; overflow-y:auto; padding:clamp(6px,1vh,10px) clamp(10px,1.4vw,18px); scroll-behavior:smooth}
+  .cdisp-list-hint{flex:1; min-height:clamp(72px,12vh,160px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; margin:4px 8px 10px; padding:clamp(16px,3vh,28px); border-radius:16px; border:1px dashed #d6e6ff; background:linear-gradient(180deg,#f7faff 0%,#eef5ff 100%); color:#5b7aa6; text-align:center}
+  .cdisp-list-hint strong{display:block; font-size:clamp(14px,2.2vh,18px); font-weight:700; color:#0a63e0}
+  .cdisp-list-hint span{font-size:clamp(12px,1.8vh,15px); max-width:22em; line-height:1.4}
+  html[data-theme="dark"] .cdisp-list-hint{border-color:#334560; background:linear-gradient(180deg,#152038,#0f1a33); color:#93a0b8}
+  html[data-theme="dark"] .cdisp-list-hint strong{color:#8ec2ff}
+  .cdisp-row{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:clamp(12px,1.4vw,20px); padding:clamp(12px,1.7vh,18px) clamp(10px,1.2vw,16px); margin:3px 0; border-radius:14px; border:1px solid transparent; transition:background .2s ease, border-color .2s ease, box-shadow .2s ease}
+  .cdisp-row:nth-child(odd){background:#f8fbff}
+  .cdisp-row:nth-child(even){background:#fff}
+  html[data-theme="dark"] .cdisp-row:nth-child(odd){background:#0f172a}
+  html[data-theme="dark"] .cdisp-row:nth-child(even){background:#121a2c}
+  .cdisp-row.is-new,.cdisp-row.is-hot,.cdisp-row.is-flash{background:#eef5ff; border-color:#c9ddf8; box-shadow:inset 3px 0 0 #0a63e0, 0 8px 20px -16px rgba(10,99,224,.35)}
+  html[data-theme="dark"] .cdisp-row.is-new,html[data-theme="dark"] .cdisp-row.is-hot,html[data-theme="dark"] .cdisp-row.is-flash{background:rgba(10,99,224,.18); border-color:rgba(10,99,224,.35); box-shadow:inset 3px 0 0 #3b8cff}
+  .cdisp-thumb{--accent:#0a63e0; width:clamp(56px,9.2vh,88px); height:clamp(56px,9.2vh,88px); border-radius:clamp(14px,2vh,20px); display:grid; place-items:center; overflow:hidden; font-weight:800; font-size:clamp(18px,3vh,30px); letter-spacing:-.02em; color:#fff; background:linear-gradient(145deg, color-mix(in srgb,var(--accent) 82%,#0b1f5c), color-mix(in srgb,var(--accent) 55%,#18b4f0)); border:1px solid color-mix(in srgb,var(--accent) 35%,#fff); box-shadow:0 8px 18px -12px color-mix(in srgb,var(--accent) 55%,transparent)}
+  html[data-theme="dark"] .cdisp-thumb{border-color:color-mix(in srgb,var(--accent) 45%,#1E3356)}
   .cdisp-thumb img{width:100%; height:100%; object-fit:cover; display:block}
-  .cdisp-info{min-width:0}
-  .cdisp-nm{font-weight:750; font-size:clamp(17px,2.9vh,28px); line-height:1.2; overflow-wrap:anywhere; color:#0f172a}
+  .cdisp-info{min-width:0; display:flex; flex-direction:column; gap:4px}
+  .cdisp-nm{font-weight:750; font-size:clamp(17px,2.9vh,26px); line-height:1.2; overflow-wrap:anywhere; color:#0b1f5c}
   html[data-theme="dark"] .cdisp-nm{color:#eef3ff}
-  .cdisp-meta{margin-top:3px; color:#64748b; font-size:clamp(13px,2.1vh,20px); font-variant-numeric:tabular-nums}
-  .cdisp-q{font-weight:800; color:#0a63e0}
-  .cdisp-q.is-bump{animation:cdispBump .4s ease}
-  .cdisp-off{display:inline-block; margin-left:4px; padding:0 8px; border-radius:999px; background:#eef5ff; color:#0a4fc0; font-weight:700; font-size:.92em}
-  .cdisp-note{margin-top:2px; color:#94a3b8; font-size:clamp(12px,1.8vh,16px); font-style:italic}
-  .cdisp-amt{font-weight:800; font-size:clamp(18px,3vh,30px); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; color:#0f172a}
+  .cdisp-sku{color:#64748b; font-size:clamp(12px,1.9vh,16px); font-weight:600; letter-spacing:.02em}
+  .cdisp-meta{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:2px; color:#64748b; font-size:clamp(13px,2vh,18px); font-variant-numeric:tabular-nums}
+  .cdisp-qty{display:inline-flex; align-items:center; justify-content:center; min-width:2.2em; height:clamp(26px,3.6vh,34px); padding:0 10px; border-radius:999px; background:#0a63e0; color:#fff; font-weight:800; font-size:clamp(13px,2vh,17px); box-shadow:0 4px 12px -8px rgba(10,99,224,.55)}
+  .cdisp-qty.is-bump{animation:cdispBump .4s ease}
+  .cdisp-unit{font-weight:650; color:#475569}
+  .cdisp-off{display:inline-block; padding:0 8px; border-radius:999px; background:#eef5ff; color:#0a63e0; font-weight:700; font-size:.92em; border:1px solid #d6e6ff}
+  .cdisp-note{color:#94a3b8; font-size:clamp(12px,1.8vh,15px); font-style:italic}
+  .cdisp-amt{font-weight:800; font-size:clamp(18px,3vh,30px); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; color:#0b1f5c; line-height:1.15}
   html[data-theme="dark"] .cdisp-amt{color:#eef3ff}
   .cdisp-amt .was{display:block; margin:0; font-size:.58em; font-weight:600; color:#94a3b8; text-decoration:line-through}
+  .cdisp-amt .each{display:block; margin-top:2px; font-size:clamp(11px,1.6vh,14px); font-weight:650; color:#64748b}
+  .cdisp-order-sum{flex:none; border-top:1px solid #e6ebf2; background:linear-gradient(180deg,#fff 0%,#f7faff 100%); padding:clamp(12px,2vh,20px) clamp(16px,1.8vw,28px) clamp(14px,2.2vh,22px)}
+  html[data-theme="dark"] .cdisp-order-sum{border-top-color:#243149; background:linear-gradient(180deg,#121a2c,#0f172a)}
+  .cdisp-order-sum .sum-rows{display:grid; gap:6px; font-size:clamp(13px,2vh,18px); color:#64748b; font-variant-numeric:tabular-nums}
+  .cdisp-order-sum .sum-rows div{display:flex; justify-content:space-between; gap:12px}
+  .cdisp-order-sum .sum-rows span:last-child{color:#0f172a; font-weight:700}
+  html[data-theme="dark"] .cdisp-order-sum .sum-rows span:last-child{color:#eef3ff}
+  .cdisp-order-sum .sum-total{margin-top:clamp(8px,1.4vh,14px); padding-top:clamp(8px,1.4vh,14px); border-top:1px solid #e6ebf2; display:flex; align-items:flex-end; justify-content:space-between; gap:12px}
+  html[data-theme="dark"] .cdisp-order-sum .sum-total{border-top-color:#243149}
+  .cdisp-order-sum .sum-total .lab{font-size:clamp(12px,1.8vh,15px); font-weight:750; letter-spacing:.1em; text-transform:uppercase; color:#5b7aa6}
+  .cdisp-order-sum .sum-total .vals{text-align:right}
+  .cdisp-order-sum .sum-usd{font-size:clamp(26px,4.6vh,42px); font-weight:800; letter-spacing:-.03em; color:#0a63e0; line-height:1.05; font-variant-numeric:tabular-nums}
+  .cdisp-order-sum .sum-khr{margin-top:2px; font-size:clamp(14px,2.2vh,20px); font-weight:750; color:#0b1f5c; font-variant-numeric:tabular-nums}
+  html[data-theme="dark"] .cdisp-order-sum .sum-usd{color:#8ec2ff}
+  html[data-theme="dark"] .cdisp-order-sum .sum-khr{color:#d7e0f2}
   .cdisp-side{display:flex; flex-direction:column; gap:clamp(12px,1.8vh,18px); min-height:0; min-width:0; overflow-y:auto; padding:0 4px 8px; margin:0 -4px -8px}
   .cdisp-total{flex:none; position:relative; overflow:hidden; border-radius:clamp(18px,2.8vh,28px); padding:clamp(18px,3.2vh,36px); color:#fff;
     background:linear-gradient(145deg,#0a4fc0 0%,#0a63e0 48%,#18b4f0 100%); box-shadow:0 16px 40px -18px rgba(10,99,224,.55)}
@@ -1543,14 +1570,19 @@
   #cdisp-preview{width:min(1080px, calc(100vw - 24px)); height:min(780px, calc(100vh - 24px)); max-height:calc(100vh - 24px); padding:0; overflow:hidden; border:0; background:var(--bg)}
   #cdisp-preview .cdisp{min-height:100%; height:100%}
   .cdisp-x{position:absolute; top:10px; right:10px; z-index:2}
-  @keyframes cdispIn{from{opacity:0; transform:translateY(14px) scale(.985); background:rgba(10,99,224,.08)} to{opacity:1; transform:none; background:transparent}}
+  @keyframes cdispIn{from{opacity:0; transform:translateY(16px); background:#dbeafe} to{opacity:1; transform:none}}
+  @keyframes cdispOut{to{opacity:0; transform:translateX(18px) scale(.98); max-height:0; padding-top:0; padding-bottom:0; margin:0; border-width:0}}
   @keyframes cdispPulse{0%{transform:scale(1)} 40%{transform:scale(1.018)} 100%{transform:scale(1)}}
   @keyframes cdispPop{from{transform:scale(.4); opacity:0} to{transform:scale(1); opacity:1}}
   @keyframes cdispBump{0%{transform:scale(1)} 40%{transform:scale(1.22)} 100%{transform:scale(1)}}
-  .cdisp-row.is-new{animation:cdispIn .55s cubic-bezier(.2,.8,.2,1)}
+  @keyframes cdispHot{0%{box-shadow:inset 3px 0 0 #0a63e0, 0 0 0 0 rgba(10,99,224,.2)} 100%{box-shadow:inset 3px 0 0 #0a63e0, 0 0 0 8px transparent}}
+  .cdisp-row.is-new{animation:cdispIn .5s cubic-bezier(.2,.8,.2,1)}
+  .cdisp-row.is-hot{animation:cdispHot .7s ease-out}
+  .cdisp-row.is-out{animation:cdispOut .32s ease forwards; overflow:hidden; pointer-events:none}
   .cdisp-total.pulse{animation:cdispPulse .45s ease-out}
   @media (prefers-reduced-motion:reduce){
-    .cdisp *,.cdisp-mesh span{animation:none !important}
+    .cdisp *,.cdisp-mesh span,.cdisp-row.is-new,.cdisp-row.is-hot,.cdisp-row.is-out,.cdisp-qty.is-bump,.cdisp-total.pulse{animation:none !important; transition:none !important}
+    .cdisp-list{scroll-behavior:auto}
   }
   .cdisp-fs-btn{
     position:fixed; z-index:40; right:18px; bottom:18px;
@@ -4944,7 +4976,7 @@
       var p = product(id); if (!p) return;
       var line = normLine(cart.items[id]); if (line.qty <= 0) return;
       var m = lineMoney(p, line);
-      lines.push({ id: id, name: p.name, qty: line.qty, price: p.price, disc: m.disc, note: line.note, gross: m.gross, net: m.net });
+      lines.push({ id: id, name: p.name, code: p.code || '', category: p.category || '', qty: line.qty, price: p.price, disc: m.disc, note: line.note, gross: m.gross, net: m.net });
     });
     var ten = cashTender(), method = ($('input[name="method"]:checked') || {}).value || '';
     return {
@@ -5023,8 +5055,32 @@
   function cdispThumb(it) {
     var p = null;
     try { p = it.id ? product(it.id) : null; } catch (eT) { p = null; }
-    var img = p ? safePhoto(p) : null;
-    return '<span class="cdisp-thumb" style="--accent:' + accent((p && p.category) || it.name) + '" aria-hidden="true">' + (img ? '<img src="' + img + '" alt="">' : esc(cdispInitials(it.name))) + '</span>';
+    var cat = (it && it.category) || (p && p.category) || it.name;
+    return '<span class="cdisp-thumb" style="--accent:' + accent(cat) + '" aria-hidden="true">' + esc(cdispInitials(it.name)) + '</span>';
+  }
+  function cdispRowHtml(it, cls) {
+    var p = null;
+    try { p = it.id ? product(it.id) : null; } catch (eR) { p = null; }
+    var code = (it.code || (p && p.code) || '').trim();
+    var cat = (it.category || (p && p.category) || '').trim();
+    var sku = code ? code : (cat || 'Item');
+    return '<div class="cdisp-row' + (cls ? ' ' + cls : '') + '" data-line="' + esc(it.id || it.name) + '">' + cdispThumb(it) +
+      '<div class="cdisp-info"><div class="cdisp-nm">' + esc(it.name) + '</div>' +
+      '<div class="cdisp-sku">' + esc(sku) + (cat && code ? ' · ' + esc(cat) : '') + '</div>' +
+      '<div class="cdisp-meta"><span class="cdisp-qty' + (cls && cls.indexOf('is-hot') !== -1 ? ' is-bump' : '') + '">×' + it.qty + '</span>' +
+      '<span class="cdisp-unit">' + money(it.price) + ' each</span>' +
+      (it.disc > 0 ? '<span class="cdisp-off">−' + money(it.disc) + '</span>' : '') + '</div>' +
+      (it.note ? '<div class="cdisp-note">' + esc(it.note) + '</div>' : '') + '</div>' +
+      '<div class="cdisp-amt">' + (it.disc > 0 ? '<span class="was">' + money(it.gross) + '</span>' : '') + money(it.net) +
+      '<span class="each">' + it.qty + ' × ' + money(it.price) + '</span></div></div>';
+  }
+  function cdispOrderSum(payload, rate) {
+    var save = round2((Number(payload.itemDisc) || 0) + (Number(payload.orderDisc) || 0));
+    return '<div class="cdisp-order-sum">' +
+      '<div class="sum-rows"><div><span>Items</span><span>' + payload.count + '</span></div>' +
+      '<div><span>Subtotal</span><span>' + money(payload.gross) + '</span></div>' +
+      (save > 0 ? '<div><span>Discount</span><span>−' + money(save) + '</span></div>' : '') +
+      '</div><div class="sum-total"><div class="lab">Total</div><div class="vals"><div class="sum-usd">' + money(payload.total) + '</div><div class="sum-khr">' + khrStr(payload.totalKhr) + ' · ' + esc(rate) + '</div></div></div></div>';
   }
   function cdispTagline() {
     try {
@@ -5058,6 +5114,7 @@
       '<div class="cdisp-clock" aria-label="Current time"><span class="cdisp-time"></span><span class="cdisp-date"></span></div></div></header>';
     var foot = '<footer class="cdisp-foot">Powered by <strong>TrackBook</strong></footer>';
     var body = '', prev = cdispSeen[rid] || { keys: {}, total: null }, cur = {};
+    var motionOk = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (state === 'idle' || (!lines.length && state !== 'thanks' && state !== 'pay')) {
       body = '<main class="cdisp-body is-idle"><section class="cdisp-hero cdisp-welcome"><div class="cdisp-hero-in">' + logoBig +
         '<p class="cdisp-eyebrow">Welcome to</p><h1 class="cdisp-shop">' + shop + '</h1>' +
@@ -5080,17 +5137,47 @@
         chg + rc + '<p class="cdisp-sub cdisp-bye">Have a lovely day. See you again soon!</p></div></section></main>';
       cdispSeen[rid] = { keys: {}, total: null };
     } else {
+      var prevLines = prev.lines || [];
+      var liveKeys = {};
+      lines.forEach(function (it) { liveKeys[it.id || it.name] = 1; });
+      var removed = Object.keys(prev.keys || {}).filter(function (k) { return !(k in liveKeys); });
+      if (removed.length && motionOk && !prev.outing && !payload._outing) {
+        var ghost = prevLines.filter(function (it) { return removed.indexOf(it.id || it.name) !== -1; });
+        var holdPayload = Object.assign({}, payload, { lines: lines.concat(ghost), _outing: removed });
+        cdispSeen[rid] = { keys: prev.keys, total: prev.total, lines: prevLines, outing: true };
+        renderCdisp(root, holdPayload);
+        setTimeout(function () {
+          cdispSeen[rid] = { keys: prev.keys, total: prev.total, lines: prevLines };
+          renderCdisp(root, payload);
+        }, 320);
+        return;
+      }
+      var outing = payload._outing || [];
+      var now = Date.now();
+      var flash = Object.assign({}, prev.flash || {});
+      Object.keys(flash).forEach(function (k) { if (!flash[k] || flash[k].until < now) delete flash[k]; });
       var rows = lines.map(function (it) {
-        var key = it.id || it.name; cur[key] = it.qty;
-        var isNew = state === 'cart' && (!(key in prev.keys));
-        var bumped = state === 'cart' && (key in prev.keys) && it.qty > prev.keys[key];
-        return '<div class="cdisp-row' + (isNew ? ' is-new' : '') + '">' + cdispThumb(it) +
-          '<div class="cdisp-info"><div class="cdisp-nm">' + esc(it.name) + '</div><div class="cdisp-meta"><span class="cdisp-q' + (bumped ? ' is-bump' : '') + '">' + it.qty + ' ×</span> ' + money(it.price) + (it.disc > 0 ? ' <span class="cdisp-off">−' + money(it.disc) + '</span>' : '') + '</div>' + (it.note ? '<div class="cdisp-note">' + esc(it.note) + '</div>' : '') + '</div>' +
-          '<div class="cdisp-amt">' + (it.disc > 0 ? '<span class="was">' + money(it.gross) + '</span>' : '') + money(it.net) + '</div></div>';
+        var key = it.id || it.name;
+        var isOut = outing.indexOf(key) !== -1;
+        var prevQty = (prev.keys || {})[key];
+        var justNew = !isOut && state === 'cart' && prevQty == null;
+        var justBump = !isOut && state === 'cart' && prevQty != null && it.qty !== prevQty;
+        if (justNew) flash[key] = { kind: 'new', until: now + 1600 };
+        else if (justBump) flash[key] = { kind: 'hot', until: now + 1200 };
+        var cls = '';
+        if (isOut) cls = 'is-out';
+        else if (justNew) cls = 'is-new';
+        else if (justBump) cls = 'is-hot';
+        else if (flash[key]) cls = 'is-flash';
+        if (!isOut) cur[key] = it.qty;
+        return cdispRowHtml(it, cls);
       }).join('');
       var save = round2((Number(payload.itemDisc) || 0) + (Number(payload.orderDisc) || 0));
       var pulse = prev.total !== null && prev.total !== payload.total;
-      var list = '<section class="cdisp-order" aria-label="Your order"><div class="cdisp-order-h"><h2>Your order</h2><span class="cdisp-count">' + payload.count + (payload.count === 1 ? ' item' : ' items') + '</span></div><div class="cdisp-list">' + rows + '</div></section>';
+      var liveCount = lines.filter(function (it) { return outing.indexOf(it.id || it.name) === -1; }).length;
+      var hint = liveCount < 4 ? '<div class="cdisp-list-hint" aria-hidden="true"><strong>Items appear here as they’re scanned</strong><span>New lines slide in · totals stay pinned below</span></div>' : '';
+      var list = '<section class="cdisp-order" aria-label="Your order"><div class="cdisp-order-h"><h2>Your order</h2><span class="cdisp-count">' + payload.count + (payload.count === 1 ? ' item' : ' items') + '</span></div>' +
+        '<div class="cdisp-list-wrap"><div class="cdisp-list">' + rows + hint + '</div>' + cdispOrderSum(payload, rate) + '</div></section>';
       var tot = '<div class="cdisp-total' + (pulse ? ' pulse' : '') + '"><div class="cdisp-k">Total due</div><div class="cdisp-usd">' + money(payload.total) + '</div><div class="cdisp-khr">' + khrStr(payload.totalKhr) + '</div><div class="cdisp-rate">' + esc(rate) + '</div>' +
         '<div class="cdisp-break"><div><span>Items</span><span>' + payload.count + '</span></div><div><span>Subtotal</span><span>' + money(payload.gross) + '</span></div>' +
         (payload.itemDisc > 0 ? '<div><span>Item discounts</span><span>−' + money(payload.itemDisc) + '</span></div>' : '') +
@@ -5106,10 +5193,15 @@
           '<div class="cdisp-pay-amt"><span class="cdisp-usd">' + money(payload.total) + '</span><span class="cdisp-khr">' + khrStr(payload.totalKhr) + '</span></div></div>';
       }
       body = '<main class="cdisp-body">' + list + '<aside class="cdisp-side">' + tot + pay + '</aside></main>';
-      cdispSeen[rid] = { keys: cur, total: payload.total };
+      if (!payload._outing) cdispSeen[rid] = { keys: cur, total: payload.total, lines: lines.slice(), flash: flash };
     }
     root.innerHTML = '<div class="cdisp-shell">' + mesh + top + body + foot + '</div>';
-    var lst = root.querySelector('.cdisp-list'); if (lst) lst.scrollTop = lst.scrollHeight;
+    var lst = root.querySelector('.cdisp-list');
+    if (lst) {
+      var hot = lst.querySelector('.cdisp-row.is-new, .cdisp-row.is-hot, .cdisp-row.is-flash');
+      if (hot && hot.scrollIntoView) hot.scrollIntoView({ block: 'nearest', behavior: motionOk ? 'smooth' : 'auto' });
+      else lst.scrollTop = lst.scrollHeight;
+    }
     cdispClockTick();
     if (!cdispClockTimer) cdispClockTimer = setInterval(cdispClockTick, 1000);
     armThanks(payload, root);
@@ -5698,10 +5790,10 @@
 
   /* ================= sales counter ================= */
   var posCat = 'All';
-  var ACCENTS = { clothing: '#5b82c9', accessories: '#8f6fc4', beauty: '#cf6a9b' };
-  var PAL = ['#d08a3c', '#3c9d8a', '#7b9a3c', '#c0584f', '#4f8fb8'];
+  var ACCENTS = { clothing: '#0a63e0', accessories: '#18b4f0', beauty: '#0b1f5c' };
+  var PAL = ['#0a63e0', '#18b4f0', '#0b1f5c', '#1a74ef', '#0a4fc0'];
   function accent(cat) {
-    var k = norm(cat); if (!k) return '#7b8b86'; if (ACCENTS[k]) return ACCENTS[k];
+    var k = norm(cat); if (!k) return '#0a63e0'; if (ACCENTS[k]) return ACCENTS[k];
     var h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return PAL[h % PAL.length];
   }
   function categories() { var c = []; data.products.forEach(function (p) { if (String(p.category || '').trim() && c.indexOf(p.category) === -1) c.push(p.category); }); return c; }

@@ -103,6 +103,8 @@
   body{margin:0; font-family:var(--font); color:var(--ink); background:var(--bg); line-height:1.5; -webkit-font-smoothing:antialiased}
   button,input,select,textarea{font:inherit; color:inherit}
   [hidden]{display:none !important}
+  /* Root shells: always honor [hidden] even when a later rule sets display:!important */
+  #auth-view[hidden], #app-view[hidden], #admin-view[hidden]{display:none !important}
   :focus-visible{outline:3px solid rgba(10,99,224,.35); outline-offset:2px}
   h1,h2,h3{margin:0}
   .muted{color:var(--muted)}
@@ -2216,9 +2218,9 @@
     to{transform:scaleY(1)}
   }
 
-  /* Kill legacy centered auth shell — full viewport */
-  #auth-view.auth,
-  .auth{
+  /* Kill legacy centered auth shell — full viewport (only when not [hidden]) */
+  #auth-view.auth:not([hidden]),
+  .auth:not([hidden]){
     position:relative !important;
     display:block !important;
     place-items:unset !important;
@@ -2550,8 +2552,8 @@
   }
 
   /* Soft dark */
-  html[data-theme="dark"] #auth-view.auth,
-  html[data-theme="dark"] .auth{background:#0e1524 !important}
+  html[data-theme="dark"] #auth-view.auth:not([hidden]),
+  html[data-theme="dark"] .auth:not([hidden]){background:#0e1524 !important}
   html[data-theme="dark"] .auth-brand-panel{
     color:#e8eef8;
     background:
@@ -2609,7 +2611,7 @@
   html[data-theme="dark"] .auth .divider::after{background:#243149}
 
   @media (max-width:960px){
-    #auth-view.auth, .auth{
+    #auth-view.auth:not([hidden]), .auth:not([hidden]){
       height:auto !important; min-height:100vh !important; min-height:100dvh !important;
       overflow:auto !important;
     }

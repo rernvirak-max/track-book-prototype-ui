@@ -1494,6 +1494,19 @@
   .cdisp-row.is-new{animation:cdispIn .55s cubic-bezier(.2,.8,.2,1)}
   .cdisp-total.pulse{animation:cdispPulse .45s ease-out}
   @media (prefers-reduced-motion:reduce){ .cdisp *{animation:none !important} }
+  .cdisp-fs-btn{
+    position:fixed; z-index:40; right:18px; bottom:18px;
+    min-height:48px; padding:0 18px; border-radius:14px; border:0;
+    background:#0a63e0; color:#fff; font-weight:700; font-size:15px;
+    box-shadow:0 10px 28px -14px rgba(10,99,224,.55); cursor:pointer;
+  }
+  .cdisp-fs-btn:hover{filter:brightness(1.05)}
+  .cdisp-fs-btn[hidden],
+  :fullscreen .cdisp-fs-btn,
+  :-webkit-full-screen .cdisp-fs-btn{display:none !important}
+  #open-customer-screen.is-on{
+    border-color:#9ec2f5; background:#eef5ff; color:#0a63e0; font-weight:650;
+  }
   @media (max-width: 800px){
     .cdisp{height:auto; min-height:100vh; min-height:100dvh; overflow:visible}
     body.is-cdisp{overflow:auto}
@@ -1501,6 +1514,7 @@
     .cdisp-hero{min-height:60vh}
     .cdisp-order{min-height:240px}
     .cdisp-top{padding:8px 14px; flex-wrap:wrap}
+    .cdisp-fs-btn{right:12px; bottom:12px; min-height:44px; font-size:14px}
     .cash-duo{grid-template-columns:minmax(0,1fr)}
   }
 
@@ -4322,9 +4336,10 @@
   })();
 
   var toastEl = $('#toast'), toastTimer;
-  function toast(t, kind) {
+  function toast(t, kind, ms) {
     toastEl.textContent = t; toastEl.classList.toggle('err', kind === 'err'); toastEl.classList.add('show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, kind === 'err' ? 6000 : 3000);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ms || (kind === 'err' ? 6000 : 3000));
   }
 
   /* ================= dialogs ================= */
@@ -4437,7 +4452,11 @@
   }
   function signOut() {
     del(K.session); current = null; data = null; discInfo = ''; posPhase = '';
-    try { localStorage.removeItem('trackbook_pos_live'); } catch (e) {}
+    try {
+      localStorage.removeItem('trackbook_pos_live');
+      localStorage.removeItem('trackbook-customer-display');
+      localStorage.removeItem('trackbook-customer-display-open');
+    } catch (e) {}
     leaveCustomerDisplay();
     scrubShopDom();
     $('#app-view').hidden = true; $('#auth-view').hidden = false;
@@ -4657,8 +4676,146 @@
   });
 
   var posPhase = '', posUntil = 0, posPaid = null, thanksTimer = 0, posBC = null, posStock = 'all', posSort = 'default', prodSort = 'name';
-  try { posBC = new BroadcastChannel('trackbook_pos_live'); } catch (e1) {}
+  var CDISP_BC = 'trackbook-customer-display', CDISP_STORE = 'trackbook-customer-display', CDISP_WIN = 'tb-customer-display';
+  var CDISP_SCREEN_KEY = 'tb_cdisp_screen', cdispWin = null, cdispConnected = false, cdispWatch = 0, cdispFsTried = false;
+  try { posBC = new BroadcastChannel(CDISP_BC); } catch (e1) {}
   function isCdisp() { return parseHash().route === 'customer-display'; }
+  function cdispUrl() {
+    return location.pathname + location.search + '#/customer-display';
+  }
+  function setCdispBtn(on) {
+    cdispConnected = !!on;
+    var btn = $('#open-customer-screen');
+    if (!btn) return;
+    btn.classList.toggle('is-on', !!on);
+    btn.textContent = on ? 'Customer Screen • On' : 'Customer Screen';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.title = on ? 'Focus customer screen (Shift+click to close)' : 'Open customer screen on a second display';
+  }
+  function watchCdispWin() {
+    clearInterval(cdispWatch);
+    if (!cdispWin) { setCdispBtn(false); return; }
+    cdispWatch = setInterval(function () {
+      if (!cdispWin || cdispWin.closed) {
+        cdispWin = null; clearInterval(cdispWatch); cdispWatch = 0; setCdispBtn(false);
+        try { localStorage.removeItem(CDISP_STORE + '-open'); } catch (eW) {}
+      }
+    }, 800);
+  }
+  function rememberCdispScreen(s) {
+    if (!s) return;
+    try {
+      localStorage.setItem(CDISP_SCREEN_KEY, JSON.stringify({
+        left: s.availLeft, top: s.availTop, width: s.availWidth, height: s.availHeight,
+        isPrimary: !!s.isPrimary, label: s.label || ''
+      }));
+    } catch (eR) {}
+  }
+  function pickCdispScreen(details) {
+    var screens = (details && details.screens) || [];
+    if (!screens.length) return null;
+    var remembered = null;
+    try { remembered = JSON.parse(localStorage.getItem(CDISP_SCREEN_KEY) || 'null'); } catch (eP) { remembered = null; }
+    var current = details.currentScreen || null;
+    var match = null;
+    if (remembered) {
+      match = screens.find(function (s) {
+        return s.availLeft === remembered.left && s.availTop === remembered.top &&
+          s.availWidth === remembered.width && s.availHeight === remembered.height;
+      }) || null;
+    }
+    if (match && (!current || match !== current)) return match;
+    var secondary = screens.find(function (s) { return !s.isPrimary; }) || null;
+    if (secondary) return secondary;
+    if (current) {
+      var other = screens.find(function (s) { return s !== current; }) || null;
+      if (other) return other;
+    }
+    return screens.length > 1 ? screens[1] : null;
+  }
+  async function openCustomerDisplayWindow(ev) {
+    if (ev && ev.shiftKey && cdispWin && !cdispWin.closed) {
+      try { cdispWin.close(); } catch (eC) {}
+      cdispWin = null; setCdispBtn(false); toast('Customer screen closed');
+      return;
+    }
+    publishPos();
+    if (cdispWin && !cdispWin.closed) {
+      try { cdispWin.focus(); } catch (eF) {}
+      setCdispBtn(true);
+      toast('Customer screen is open. Shift+click the button to close it.', null, 4500);
+      return;
+    }
+    var features = 'popup=yes,width=1280,height=800';
+    var usedSecond = false, screenCount = 1, permDenied = false;
+    if ('getScreenDetails' in window) {
+      try {
+        var details = await window.getScreenDetails();
+        screenCount = (details.screens && details.screens.length) || 1;
+        var target = pickCdispScreen(details);
+        if (target) {
+          rememberCdispScreen(target);
+          features = 'left=' + target.availLeft + ',top=' + target.availTop +
+            ',width=' + target.availWidth + ',height=' + target.availHeight + ',popup=yes';
+          usedSecond = !target.isPrimary || (details.currentScreen && target !== details.currentScreen);
+        }
+      } catch (eG) {
+        permDenied = true;
+      }
+    }
+    var win = null;
+    try { win = window.open(cdispUrl(), CDISP_WIN, features); } catch (eO) { win = null; }
+    if (!win) {
+      toast('Pop-up blocked. Allow pop-ups to open the Customer Screen.', 'err');
+      setCdispBtn(false);
+      return;
+    }
+    cdispWin = win;
+    setCdispBtn(true);
+    watchCdispWin();
+    try { localStorage.setItem(CDISP_STORE + '-open', String(Date.now())); } catch (eS) {}
+    try { win.focus(); } catch (eFf) {}
+    if (!usedSecond) {
+      if (screenCount <= 1) {
+        toast('Only one screen detected. Drag this window to a second screen if you have one, then press F11 for full screen.', null, 7000);
+      } else if (permDenied) {
+        toast('Drag this window to your second screen, then press F11 for full screen.', null, 7000);
+      } else {
+        toast('Drag this window to your second screen, then press F11 for full screen.', null, 7000);
+      }
+    }
+  }
+  function requestCdispFullscreen(el) {
+    if (!el) return Promise.resolve(false);
+    var req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (!req) return Promise.resolve(false);
+    try {
+      var p = req.call(el);
+      return p && typeof p.then === 'function' ? p.then(function () { return true; }).catch(function () { return false; }) : Promise.resolve(true);
+    } catch (eFs) { return Promise.resolve(false); }
+  }
+  function ensureCdispFsUi(root) {
+    if (!root || !isCdisp()) return;
+    var btn = root.querySelector('.cdisp-fs-btn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cdisp-fs-btn';
+      btn.textContent = 'Go full screen';
+      btn.addEventListener('click', function () {
+        requestCdispFullscreen(root).then(function (ok) {
+          if (!ok) toast('Press F11 for full screen', null, 4000);
+        });
+      });
+      root.appendChild(btn);
+    }
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    btn.hidden = !!(fs && (fs === root || root.contains(fs)));
+    if (!cdispFsTried) {
+      cdispFsTried = true;
+      requestCdispFullscreen(root);
+    }
+  }
   function canonPay(m) { return (m === 'KHQR' || m === 'ABA / KHQR') ? 'ABA / KHQR' : (m || ''); }
   function payMatches(orderPay, filterPay) { return !filterPay || filterPay === 'All' || canonPay(orderPay) === canonPay(filterPay); }
   function normLine(v) {
@@ -4731,13 +4888,18 @@
   function publishPos() {
     if (!current || isCdisp()) return;
     var payload = buildPosPayload();
-    try { localStorage.setItem('trackbook_pos_live', JSON.stringify(payload)); } catch (e2) {}
+    try {
+      localStorage.setItem(CDISP_STORE, JSON.stringify(payload));
+      localStorage.setItem('trackbook_pos_live', JSON.stringify(payload));
+    } catch (e2) {}
     if (posBC) { try { posBC.postMessage(payload); } catch (e3) {} }
     var prev = $('#cdisp-preview');
     if (prev && prev.open) renderCdisp($('#cdisp-preview-stage'), payload);
   }
   function readPosLive() {
-    try { return JSON.parse(localStorage.getItem('trackbook_pos_live') || 'null'); } catch (e4) { return null; }
+    try {
+      return JSON.parse(localStorage.getItem(CDISP_STORE) || localStorage.getItem('trackbook_pos_live') || 'null');
+    } catch (e4) { return null; }
   }
   var cdispTimer = 0;
   function armThanks(payload, root) {
@@ -4746,7 +4908,10 @@
     var wait = Math.max(0, payload.until - Date.now());
     cdispTimer = setTimeout(function () {
       var idle = Object.assign({}, payload, { state: 'idle', lines: [], count: 0, total: 0, totalKhr: 0 });
-      if (root && root.isConnected) renderCdisp(root, idle);
+      if (root && root.isConnected) {
+        renderCdisp(root, idle);
+        if (root.id === 'customer-display') ensureCdispFsUi(root);
+      }
     }, wait);
   }
   function cdispLogo() {
@@ -4842,9 +5007,18 @@
     cdispClockTick();
     if (!cdispClockTimer) cdispClockTimer = setInterval(cdispClockTick, 1000);
     armThanks(payload, root);
+    if (root && root.id === 'customer-display') ensureCdispFsUi(root);
   }
   function onPosLive(payload) {
     if (!payload) return;
+    if (payload.type === 'cdisp-hello') {
+      if (!isCdisp()) { setCdispBtn(true); publishPos(); }
+      return;
+    }
+    if (payload.type === 'cdisp-bye') {
+      if (!isCdisp()) setCdispBtn(false);
+      return;
+    }
     if (current && payload.shopId && payload.shopId !== current.id) return;
     if (isCdisp()) renderCdisp($('#customer-display'), payload);
     var prev = $('#cdisp-preview');
@@ -4857,13 +5031,21 @@
     var el = $('#customer-display');
     el.hidden = false;
     document.body.classList.add('is-cdisp');
+    document.title = (current.business || 'TrackBook') + ' · Customer display';
     var payload = readPosLive();
     if (!payload || payload.shopId !== current.id) payload = { shopId: current.id, shop: current.business, rate: shopRate(), state: 'idle', lines: [], count: 0, total: 0, totalKhr: 0, gross: 0, itemDisc: 0, orderDisc: 0 };
     renderCdisp(el, payload);
+    ensureCdispFsUi(el);
+    if (posBC) {
+      try { posBC.postMessage({ type: 'cdisp-hello', shopId: current.id }); } catch (eH) {}
+    }
+    try { localStorage.setItem(CDISP_STORE + '-open', String(Date.now())); } catch (eO2) {}
   }
   function leaveCustomerDisplay() {
     var el = $('#customer-display'); if (el) el.hidden = true;
     document.body.classList.remove('is-cdisp');
+    if (posBC) { try { posBC.postMessage({ type: 'cdisp-bye' }); } catch (eB) {} }
+    cdispFsTried = false;
   }
   function clearProductFilters() {
     if ($('#products-search')) $('#products-search').value = '';
@@ -4896,9 +5078,8 @@
     if (posSort === 'price-desc') items.push('Price: High–Low');
     return items;
   }
-  $('#open-customer-screen').addEventListener('click', function () {
-    publishPos();
-    window.open(location.pathname + location.search + '#/customer-display', 'trackbook-customer-display');
+  $('#open-customer-screen').addEventListener('click', function (ev) {
+    openCustomerDisplayWindow(ev);
   });
   $('#preview-customer').addEventListener('click', function () {
     publishPos();
@@ -4914,12 +5095,29 @@
     if (e.target.closest('[data-reset="products"]')) clearProductFilters();
     if (e.target.closest('[data-reset="orders"]')) clearOrderFilters();
   });
+  document.addEventListener('fullscreenchange', function () {
+    if (isCdisp()) ensureCdispFsUi($('#customer-display'));
+  });
+  document.addEventListener('webkitfullscreenchange', function () {
+    if (isCdisp()) ensureCdispFsUi($('#customer-display'));
+  });
+  window.addEventListener('beforeunload', function () {
+    if (isCdisp() && posBC) { try { posBC.postMessage({ type: 'cdisp-bye' }); } catch (eBu) {} }
+  });
   if (posBC) posBC.onmessage = function (ev) { onPosLive(ev.data); };
   window.addEventListener('storage', function (ev) {
-    if (ev.key !== 'trackbook_pos_live') return;
-    if (!ev.newValue) { if (isCdisp() && current) renderCdisp($('#customer-display'), { shopId: current.id, shop: current.business, rate: shopRate(), state: 'idle', lines: [], count: 0, total: 0, totalKhr: 0 }); return; }
+    if (ev.key !== CDISP_STORE && ev.key !== 'trackbook_pos_live' && ev.key !== CDISP_STORE + '-open') return;
+    if (ev.key === CDISP_STORE + '-open') {
+      if (!isCdisp()) setCdispBtn(!!ev.newValue);
+      return;
+    }
+    if (!ev.newValue) {
+      if (isCdisp() && current) renderCdisp($('#customer-display'), { shopId: current.id, shop: current.business, rate: shopRate(), state: 'idle', lines: [], count: 0, total: 0, totalKhr: 0 });
+      return;
+    }
     try { onPosLive(JSON.parse(ev.newValue)); } catch (err) {}
   });
+  try { if (localStorage.getItem(CDISP_STORE + '-open')) setCdispBtn(true); } catch (eInit) {}
 
 
   function route() {
@@ -6510,7 +6708,11 @@
     ['#s-name', '#s-phone', '#s-address', '#s-footer', '#s-rate', '#rate-input', '#pos-search', '#s-cur', '#s-new', '#s-confirm'].forEach(function (sel) { var el = $(sel); if (el) el.value = ''; });
     var cd = $('#customer-display'); if (cd) cd.innerHTML = '';
     var ps = $('#cdisp-preview-stage'); if (ps) ps.innerHTML = '';
-    try { localStorage.removeItem('trackbook_pos_live'); } catch (eScrub) {}
+    try {
+      localStorage.removeItem('trackbook_pos_live');
+      localStorage.removeItem('trackbook-customer-display');
+      localStorage.removeItem('trackbook-customer-display-open');
+    } catch (eScrub) {}
   }
   function scrubAdminDom() {
     ['#ao-kpis', '#ao-att', '#ao-plans', '#ao-pays', '#ab-kpis', '#ab-body', '#ab-plan', '#ap-cards', '#abl-kpis', '#abl-status', '#abl-method', '#abl-inv-body', '#abl-body', '#ar-periods', '#ar-kpis', '#ar-trend', '#ar-plans', '#ar-methods', '#ar-pipe', '#ar-action', '#ar-ledger', '#ar-ledger-foot', '#abd-body', '#sinv-body', '#apd-preview', '#apd-shop', '#apd-invoice', '#apd-plan', '#aiv-shop', '#aiv-plan', '#aob-plan', '#abd-plan', '#ar-plan', '#ar-method'].forEach(function (sel) {

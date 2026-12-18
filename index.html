@@ -1696,7 +1696,7 @@
     #receipt-dialog::backdrop{display:none !important; background:transparent !important}
     #receipt-dialog .dlg{padding:0 !important}
     #receipt-dialog .dlg-head,#receipt-dialog .done-badge,#receipt-dialog .dlg-foot,#receipt-dialog .receipt-actions{display:none !important}
-    #print-area{position:static !important; width:80mm; max-width:100%; margin:0 auto; padding:0}
+    #print-area{position:static !important; max-width:100%; margin:0 auto; padding:0}
     .receipt{break-inside:avoid; page-break-inside:avoid; border:0; box-shadow:none; border-radius:0; padding:0}
     .rc-grand,.rc-mono,.void-flag{-webkit-print-color-adjust:exact; print-color-adjust:exact}
     .receipt a.r-link{text-decoration:none; color:inherit}
@@ -3291,6 +3291,100 @@
     color:#0a63e0 !important; box-shadow:none !important;
   }
 
+
+  /* ===== Public front page + scope finalize ===== */
+
+  #sub-banners:empty{display:none}
+  #sub-banners{margin:0 0 8px}
+
+  #public-view[hidden],#legal-view[hidden]{display:none !important}
+  .pub{min-height:100vh; background:linear-gradient(180deg,#f5f9ff 0%,#eef4fb 40%,#f7fafc 100%); color:#0b1f5c}
+  html[data-theme="dark"] .pub{background:linear-gradient(180deg,#0b1220,#121a2c 50%,#0f172a); color:#eef3ff}
+  .pub-nav{position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px clamp(16px,4vw,48px); background:rgba(255,255,255,.88); backdrop-filter:blur(10px); border-bottom:1px solid #e6ebf2}
+  html[data-theme="dark"] .pub-nav{background:rgba(15,23,42,.88); border-bottom-color:#243149}
+  .pub-nav .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; font-weight:800; font-size:18px}
+  .pub-nav .brand img{width:36px; height:36px; object-fit:contain; background:#fff; border-radius:10px; padding:3px; border:1px solid #e6ebf2}
+  .pub-nav-acts{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  .pub-hero{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center; padding:clamp(36px,7vh,80px) clamp(16px,4vw,48px) 48px; max-width:1120px; margin:0 auto}
+  @media (max-width:860px){.pub-hero{grid-template-columns:1fr; padding-top:28px}}
+  .pub-hero h1{margin:0 0 12px; font-size:clamp(32px,5.5vw,52px); line-height:1.08; letter-spacing:-.03em; color:#0b1f5c}
+  html[data-theme="dark"] .pub-hero h1{color:#eef3ff}
+  .pub-hero .lead{margin:0 0 22px; font-size:clamp(15px,2.2vw,18px); color:#5b7aa6; max-width:38ch; line-height:1.55; font-weight:550}
+  .pub-ctas{display:flex; gap:10px; flex-wrap:wrap}
+  .pub-visual{position:relative; min-height:240px; border-radius:24px; border:1px solid #e6ebf2; background:linear-gradient(145deg,#0a63e0,#0b1f5c 55%,#18b4f0); box-shadow:0 24px 48px -28px rgba(10,99,224,.55); overflow:hidden}
+  html[data-theme="dark"] .pub-visual{border-color:#243149}
+  .pub-visual::after{content:""; position:absolute; inset:18% 12% 14%; border-radius:16px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2)}
+  .pub-visual .pv-label{position:absolute; left:20px; bottom:20px; color:#fff; font-weight:750; font-size:14px; letter-spacing:.04em; text-transform:uppercase; z-index:1}
+  .pub-sec{padding:48px clamp(16px,4vw,48px); max-width:1120px; margin:0 auto}
+  .pub-sec h2{margin:0 0 8px; font-size:clamp(24px,3.5vw,32px); letter-spacing:-.02em}
+  .pub-sec .sec-sub{margin:0 0 24px; color:#5b7aa6; max-width:52ch}
+  .pub-grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+  @media (max-width:800px){.pub-grid3{grid-template-columns:1fr}}
+  .pub-card{padding:18px; border-radius:16px; border:1px solid #e6ebf2; background:#fff; box-shadow:0 10px 28px -24px rgba(15,58,95,.3)}
+  html[data-theme="dark"] .pub-card{background:#121a2c; border-color:#243149}
+  .pub-card h3{margin:0 0 6px; font-size:17px}
+  .pub-card p{margin:0; color:#64748b; font-size:14px; line-height:1.5}
+  .pub-steps{display:grid; gap:12px}
+  .pub-step{display:flex; gap:14px; align-items:flex-start; padding:14px 16px; border-radius:14px; border:1px solid #e6ebf2; background:#fff}
+  html[data-theme="dark"] .pub-step{background:#121a2c; border-color:#243149}
+  .pub-step .n{flex:none; width:28px; height:28px; border-radius:999px; background:#eef5ff; color:#0a63e0; font-weight:800; display:grid; place-items:center; font-size:13px}
+  .pub-pricing{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+  .pub-price{padding:20px; border-radius:18px; border:1px solid #e6ebf2; background:#fff; display:flex; flex-direction:column; gap:8px}
+  html[data-theme="dark"] .pub-price{background:#121a2c; border-color:#243149}
+  .pub-price.is-featured{border-color:#0a63e0; box-shadow:0 0 0 2px rgba(10,99,224,.15)}
+  .pub-price .amt{font-size:32px; font-weight:800; color:#0a63e0; letter-spacing:-.03em}
+  .pub-price .cyc{font-size:13px; color:#64748b; font-weight:650}
+  .pub-price ul{margin:8px 0 0; padding-left:18px; color:#64748b; font-size:13px; line-height:1.55}
+  .pub-faq details{border:1px solid #e6ebf2; border-radius:12px; background:#fff; padding:12px 14px; margin-bottom:8px}
+  html[data-theme="dark"] .pub-faq details{background:#121a2c; border-color:#243149}
+  .pub-faq summary{cursor:pointer; font-weight:750}
+  .pub-faq p{margin:8px 0 0; color:#64748b; font-size:14px; line-height:1.5}
+  .pub-foot{border-top:1px solid #e6ebf2; padding:28px clamp(16px,4vw,48px); display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; color:#64748b; font-size:13px}
+  html[data-theme="dark"] .pub-foot{border-top-color:#243149}
+  .pub-foot a{color:#0a63e0; font-weight:650; text-decoration:none}
+  .legal-page{max-width:720px; margin:0 auto; padding:40px 20px 64px}
+  .legal-page h1{margin:0 0 8px}
+  .legal-page .note{padding:12px 14px; border-radius:12px; background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; font-size:14px; margin:16px 0}
+  html[data-theme="dark"] .legal-page .note{background:rgba(251,146,60,.12); border-color:rgba(251,146,60,.35); color:#fdba74}
+  .legal-page .body{white-space:pre-wrap; line-height:1.6; color:#334155}
+  html[data-theme="dark"] .legal-page .body{color:#cbd5e1}
+  .sub-banner,.exp-banner{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 14px; border-radius:12px; margin:0 0 12px; font-size:14px; font-weight:650}
+  .sub-banner.warn{background:#fff7ed; border:1px solid #fed7aa; color:#9a3412}
+  .sub-banner.bad,.exp-banner{background:#fef2f2; border:1px solid #fecaca; color:#991b1b}
+  html[data-theme="dark"] .sub-banner.warn{background:rgba(251,146,60,.12); border-color:rgba(251,146,60,.35); color:#fdba74}
+  html[data-theme="dark"] .sub-banner.bad,html[data-theme="dark"] .exp-banner{background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.35); color:#fca5a5}
+  .app.shop-readonly .btn-primary:not(.allow-readonly),
+  .app.shop-readonly [data-edit],
+  .app.shop-readonly [data-del],
+  .app.shop-readonly [data-stock-adj],
+  .app.shop-readonly [data-stock-set],
+  .app.shop-readonly #add-product,
+  .app.shop-readonly #add-expense,
+  .app.shop-readonly #staff-add,
+  .app.shop-readonly #cat-add,
+  .app.shop-readonly #new-sale-btn,
+  .app.shop-readonly .tile,
+  .app.shop-readonly #take-payment,
+  .app.shop-readonly [data-void],
+  .app.shop-readonly [data-cancel]{opacity:.45; pointer-events:none; cursor:not-allowed}
+  .usage-pill{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:#eef5ff; color:#0a4fc0; font-size:12px; font-weight:750; border:1px solid #d6e6ff}
+  html[data-theme="dark"] .usage-pill{background:rgba(10,99,224,.18); color:#8ec2ff; border-color:rgba(10,99,224,.35)}
+  .st-badge.cancel{background:#fef2f2; color:#b91c1c}
+  html[data-theme="dark"] .st-badge.cancel{background:rgba(239,68,68,.18); color:#fca5a5}
+  body.paper-58 #print-area{width:58mm}
+  body.paper-80 #print-area{width:80mm}
+  body.paper-a4 #print-area{width:180mm; max-width:100%}
+  @page paper58{size:58mm auto; margin:2mm}
+  @page paper80{size:80mm auto; margin:3mm}
+  @page paperA4{size:A4; margin:12mm}
+  @media print{
+    body.paper-58 #print-area{width:54mm; page:paper58}
+    body.paper-80 #print-area{width:74mm; page:paper80}
+    body.paper-a4 #print-area{width:100%; max-width:180mm; page:paperA4}
+  }
+  .pub-mark{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#0a63e0,#0b1f5c);color:#fff;font-weight:800;font-size:12px;letter-spacing:-.02em;flex:none}
+  .seg button.is-on,.seg button[aria-pressed="true"]{background:#0a63e0;color:#fff;border-color:#0a63e0}
+
 </style>
 </head>
 <body>
@@ -3299,6 +3393,129 @@
   <span id="storage-banner-text">We couldn't save your data. Your browser storage may be full or turned off.</span>
   <button type="button" id="storage-banner-close">Dismiss</button>
 </div>
+
+  <!-- PUBLIC FRONT PAGE -->
+  <div id="public-view" class="pub" hidden>
+    <header class="pub-nav">
+      <a class="brand" href="#/">
+        <span class="pub-mark" aria-hidden="true">TB</span>
+        <span>TrackBook</span>
+      </a>
+      <div class="pub-nav-acts">
+        <button type="button" class="btn btn-ghost" id="pub-theme" title="Toggle theme">Theme</button>
+        <a class="btn btn-ghost" href="#/login">Log in</a>
+        <a class="btn btn-primary" href="#/trial">Start free trial</a>
+      </div>
+    </header>
+    <section class="pub-hero">
+      <div>
+        <h1 id="pub-headline">Run your shop with clarity</h1>
+        <p class="lead" id="pub-subheadline">TrackBook is a calm POS, inventory, expenses, and finances workspace for growing shops — with Super Admin tools when you need them.</p>
+        <div class="pub-ctas">
+          <a class="btn btn-primary" href="#/trial">Start free trial</a>
+          <a class="btn btn-ghost" href="#/login">Log in</a>
+        </div>
+      </div>
+      <div class="pub-visual" aria-hidden="true"><span class="pv-label">POS · Inventory · Finances</span></div>
+    </section>
+    <section class="pub-sec" id="pub-about">
+      <h2>What TrackBook does</h2>
+      <p class="sec-sub" id="pub-about-text">One workspace for selling, stocking, spending, and seeing profit — without bolting on five apps.</p>
+      <div class="pub-grid3">
+        <article class="pub-card"><h3>POS</h3><p>Fast sales on desktop or phone, with a customer-facing display for the second screen.</p></article>
+        <article class="pub-card"><h3>Inventory</h3><p>Products, categories, stock levels, and a live view of total stock value.</p></article>
+        <article class="pub-card"><h3>Expenses &amp; finances</h3><p>Track spend, COGS, and profit in one place — day, week, or month.</p></article>
+      </div>
+      <div class="pub-grid3" style="margin-top:14px">
+        <article class="pub-card"><h3>Shop management</h3><p>Staff roles, shop profile, subscription, and Telegram support link.</p></article>
+        <article class="pub-card"><h3>Super Admin</h3><p>Platform plans, shops, billing, and the public front page content.</p></article>
+        <article class="pub-card"><h3>Receipts</h3><p>Print or download PDFs sized for 58mm, 80mm, or A4 paper.</p></article>
+      </div>
+    </section>
+    <section class="pub-sec">
+      <h2>How it works</h2>
+      <p class="sec-sub">Three steps from empty shop to daily sales.</p>
+      <div class="pub-steps">
+        <div class="pub-step"><span class="n">1</span><div><strong>Start a trial</strong><p class="muted" style="margin:4px 0 0">Create your shop account and pick a plan that fits.</p></div></div>
+        <div class="pub-step"><span class="n">2</span><div><strong>Add products &amp; staff</strong><p class="muted" style="margin:4px 0 0">Set categories, stock, and roles (Owner, Manager, Cashier).</p></div></div>
+        <div class="pub-step"><span class="n">3</span><div><strong>Sell &amp; review</strong><p class="muted" style="margin:4px 0 0">Take payments, print receipts, and check profit on the dashboard.</p></div></div>
+      </div>
+    </section>
+    <section class="pub-sec" id="pub-pricing">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+        <div>
+          <h2 style="margin:0">Pricing</h2>
+          <p class="sec-sub" style="margin:8px 0 0">Plans are managed by Super Admin — what you see here is live.</p>
+        </div>
+        <div class="seg" id="pub-cycle" role="group" aria-label="Billing cycle">
+          <button type="button" class="is-on" data-cycle="monthly">Monthly</button>
+          <button type="button" data-cycle="annual">Annual</button>
+        </div>
+      </div>
+      <div class="pub-pricing" id="pub-plans"></div>
+    </section>
+    <section class="pub-sec pub-faq">
+      <h2>FAQ</h2>
+      <p class="sec-sub">Short answers for shop owners evaluating TrackBook.</p>
+      <details open><summary>Is this a prototype or production software?</summary><p>This build is an interactive UI prototype. Data stays in your browser (localStorage).</p></details>
+      <details><summary>Can I change plans later?</summary><p>Yes. Shop owners manage subscription from Settings → Subscription. Super Admin can also assign plans and extend billing.</p></details>
+      <details><summary>What happens when a plan limit is reached?</summary><p>You can still use the shop. Adding another product or staff account shows a friendly upgrade message with a link to Subscription.</p></details>
+      <details><summary>What if my subscription expires?</summary><p>The shop becomes read-only: you can view data, but selling and edits are paused until you renew.</p></details>
+    </section>
+    <footer class="pub-foot">
+      <div>
+        <strong style="color:inherit">TrackBook</strong>
+        <div id="pub-contact" style="margin-top:6px"></div>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="#/privacy">Privacy Policy</a>
+        <a href="#/terms">Terms of Service</a>
+        <a href="#/login">Log in</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="legal-view" class="pub" hidden>
+    <header class="pub-nav">
+      <a class="brand" href="#/">
+        <span class="pub-mark" aria-hidden="true">TB</span>
+        <span>TrackBook</span>
+      </a>
+      <div class="pub-nav-acts">
+        <a class="btn btn-ghost" href="#/">Home</a>
+        <a class="btn btn-primary" href="#/login">Log in</a>
+      </div>
+    </header>
+    <article class="legal-page">
+      <h1 id="legal-title">Privacy Policy</h1>
+      <div class="note">Policy text to be provided by the business owner</div>
+      <div class="body" id="legal-body"></div>
+    </article>
+  </div>
+
+  <div id="trial-view" class="auth" hidden>
+    <div class="auth-card" style="margin:40px auto;max-width:440px">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+        <span class="pub-mark" aria-hidden="true">TB</span>
+        <div>
+          <div style="font-weight:800">TrackBook</div>
+          <div class="muted">Start free trial</div>
+        </div>
+      </div>
+      <h1 style="margin:0 0 6px;font-size:24px">Create your shop</h1>
+      <p class="muted">A short demo sign-up. No payment required in this prototype.</p>
+      <form id="trial-form" class="form">
+        <div class="field"><label for="trial-shop">Shop name</label><input id="trial-shop" required placeholder="Sunrise Market" maxlength="80"></div>
+        <div class="field"><label for="trial-name">Your name</label><input id="trial-name" required placeholder="Alex Owner" maxlength="80"></div>
+        <div class="field"><label for="trial-email">Email</label><input id="trial-email" type="email" required placeholder="you@shop.com"></div>
+        <div class="field"><label for="trial-pass">Password</label><input id="trial-pass" type="password" required minlength="6" placeholder="At least 6 characters"></div>
+        <p class="msg bad" id="trial-msg" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit">Start free trial</button>
+      </form>
+      <p class="muted" style="margin-top:14px">Already have an account? <a href="#/login">Log in</a></p>
+      <p class="muted"><a href="#/">← Back to home</a></p>
+    </div>
+  </div>
 
 <!-- ======================= AUTH ======================= -->
 <section class="auth" id="auth-view" aria-labelledby="auth-title">
@@ -3510,6 +3727,7 @@
     </header>
 
     <main class="content" id="content">
+      <div id="sub-banners"></div>
       <!-- DASHBOARD -->
       <section id="view-dashboard" data-view hidden aria-labelledby="dash-title">
         <div class="page-head">
@@ -3528,6 +3746,7 @@
           <a class="kpi kpi-link" id="kpi-link-revenue" href="#/orders"><div class="k"><i class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg></i>Sales total<span class="go" aria-hidden="true">→</span></div><div class="v num" id="kpi-revenue">$0.00</div><div class="s" id="kpi-revenue-sub">Voided sales are not counted</div><svg class="spark" id="kpi-spark-revenue" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"></svg></a>
           <a class="kpi kpi-link" id="kpi-link-expenses" href="#/expenses"><div class="k"><i class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6"/></svg></i>Expenses<span class="go" aria-hidden="true">→</span></div><div class="v num" id="kpi-expenses">$0.00</div><div class="s" id="kpi-expenses-sub">Costs you have entered</div><svg class="spark" id="kpi-spark-expenses" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"></svg></a>
           <a class="kpi kpi-link" id="kpi-link-profit" href="#/reports"><div class="k"><i class="ok" id="kpi-profit-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M16.5 7.5A3 3 0 0 0 13.5 6h-3a2.5 2.5 0 0 0 0 5h3a2.5 2.5 0 0 1 0 5h-3a3 3 0 0 1-3-1.5"/></svg></i>Profit<span class="go" aria-hidden="true">→</span></div><div class="v num" id="kpi-profit">$0.00</div><div class="s" id="kpi-profit-sub">Sales total minus recorded expenses</div><svg class="spark" id="kpi-spark-profit" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"></svg></a>
+          <div class="kpi" id="kpi-stock-value-card"><div class="k"><i class="info">$</i>Total stock value</div><div class="v num" id="kpi-stock-value">$0.00</div><div class="s">Qty × purchase cost</div></div>
           <a class="kpi kpi-link" id="kpi-link-sales" href="#/orders"><div class="k"><i class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg></i>Number of sales<span class="go" aria-hidden="true">→</span></div><div class="v num" id="kpi-sales">0</div><div class="s" id="kpi-period">Today</div><svg class="spark" id="kpi-spark-sales" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"></svg></a>
         </div>
         <div class="dash-grid">
@@ -3654,7 +3873,7 @@
           <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="orders-search" type="search" placeholder="Order #, item, customer, or note" aria-label="Search orders by number, item, customer, or note"></div>
           <label class="fl date-fl"><span class="fl-lab">From</span><input type="date" id="orders-from"><span class="date-pretty" data-for="orders-from"></span><span class="date-hint">e.g. 17 Dec 2026</span></label>
           <label class="fl date-fl"><span class="fl-lab">To</span><input type="date" id="orders-to"><span class="date-pretty" data-for="orders-to"></span><span class="date-hint">e.g. 17 Dec 2026</span></label>
-          <div class="seg seg-lg" id="orders-status" role="group" aria-label="Status"><button type="button" data-status="all" aria-pressed="true">All</button><button type="button" data-status="completed" aria-pressed="false">Completed</button><button type="button" data-status="voided" aria-pressed="false">Voided</button></div>
+          <div class="seg seg-lg" id="orders-status" role="group" aria-label="Status"><button type="button" data-status="all" aria-pressed="true">All</button><button type="button" data-status="completed" aria-pressed="false">Completed</button><button type="button" data-status="cancelled" aria-pressed="false">Cancelled</button></div>
           <div class="chips" id="orders-pay" role="group" aria-label="Payment method"></div>
           <label class="fl">Sort<select id="orders-sort" aria-label="Sort orders"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="high">Highest total</option><option value="low">Lowest total</option></select></label>
         </div>
@@ -3828,6 +4047,7 @@
               <tr><td>Products (edit)</td><td>✓</td><td>✓</td><td>—</td></tr>
               <tr><td>Expenses &amp; Finances</td><td>✓</td><td>✓</td><td>—</td></tr>
               <tr><td>Categories / Staff / Shop</td><td>✓</td><td>Limited</td><td>—</td></tr>
+              <tr><td>Cancel order</td><td>✓</td><td>✓</td><td>—</td></tr>
               <tr><td>Subscription &amp; billing</td><td>✓</td><td>—</td><td>—</td></tr>
             </tbody>
           </table></div>
@@ -3860,6 +4080,14 @@
             </div>
             <div class="field"><label for="shop-address2">Shop address</label><input id="shop-address2" maxlength="160"></div>
             <div class="field"><label for="shop-footer2">Receipt footer text</label><input id="shop-footer2" maxlength="120"></div>
+            <div class="field"><label for="shop-paper">Receipt paper size</label>
+              <select id="shop-paper">
+                <option value="58">58mm (thermal)</option>
+                <option value="80" selected>80mm (thermal)</option>
+                <option value="a4">A4</option>
+              </select>
+              <span class="hint">Used for Reprint and Download PDF via the print dialog.</span>
+            </div>
             <div class="set-actions"><button class="btn btn-primary" type="submit">Save shop profile</button></div>
           </div>
         </form>
@@ -3868,6 +4096,8 @@
       <section id="view-subscription" data-view hidden aria-labelledby="sub-title">
         <div class="page-head"><div><h1 id="sub-title">Subscription</h1><p>Your TrackBook plan, billing cycle, and payment history.</p></div></div>
         <div id="sub-current" class="panel set-card" style="margin-bottom:14px"></div>
+        <div id="sub-usage" class="panel set-card" style="margin-bottom:14px"></div>
+        <div id="sub-demo-expire" class="panel set-card" style="margin-bottom:14px"></div>
         <div class="bill-tog" role="group" aria-label="Billing cycle" id="sub-cycle-tog">
           <button type="button" data-cycle="monthly" aria-pressed="true">Monthly</button>
           <button type="button" data-cycle="yearly" aria-pressed="false">Yearly</button>
@@ -3968,6 +4198,7 @@
       <a href="#/admin/overview" data-aroute="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Overview</span></a>
       <a href="#/admin/businesses" data-aroute="businesses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V7l2-3h12l2 3v2a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-6 0A2.5 2.5 0 0 1 4 9Z"/><path d="M5 11v9h14v-9M10 20v-5h4v5"/></svg><span>Businesses</span></a>
       <a href="#/admin/plans" data-aroute="plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Plans</span></a>
+      <a href="#/admin/frontpage" data-aroute="frontpage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 20V9"/></svg><span>Front page</span></a>
       <a href="#/admin/billing" data-aroute="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M7 15h4"/></svg><span>Billing</span></a>
       <a href="#/admin/reports" data-aroute="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Platform reports</span></a>
     </nav>
@@ -4038,6 +4269,23 @@
           <button type="button" data-ap-cycle="yearly" aria-pressed="false">Yearly</button>
         </div>
         <div class="plan-cards" id="ap-cards"></div>
+      </section>
+      <section id="aview-frontpage" data-aview hidden aria-labelledby="afp-title">
+        <div class="page-head"><div><h1 id="afp-title">Front page</h1><p>Headline, about text, contact, and legal pages shown on the public site.</p></div></div>
+        <form class="form panel set-card" id="afp-form" novalidate>
+          <div class="set-body">
+            <div class="field"><label for="afp-headline">Hero headline</label><input id="afp-headline" maxlength="120"></div>
+            <div class="field"><label for="afp-sub">Hero subheadline</label><textarea id="afp-sub" rows="2" maxlength="400"></textarea></div>
+            <div class="field"><label for="afp-about">About / what TrackBook does</label><textarea id="afp-about" rows="3" maxlength="600"></textarea></div>
+            <div class="row-2">
+              <div class="field"><label for="afp-contact">Contact email or phone</label><input id="afp-contact" maxlength="120" placeholder="hello@trackbook.app"></div>
+              <div class="field"><label for="afp-telegram">Telegram link</label><input id="afp-telegram" maxlength="160" placeholder="https://t.me/trackbook"></div>
+            </div>
+            <div class="field"><label for="afp-privacy">Privacy Policy</label><textarea id="afp-privacy" rows="6"></textarea><span class="hint">Shown on #/privacy. Keep the placeholder until the business owner provides final text.</span></div>
+            <div class="field"><label for="afp-terms">Terms of Service</label><textarea id="afp-terms" rows="6"></textarea><span class="hint">Shown on #/terms.</span></div>
+            <div class="set-actions"><button class="btn btn-primary" type="submit">Save front page</button></div>
+          </div>
+        </form>
       </section>
       <section id="aview-billing" data-aview hidden aria-labelledby="abl-title">
         <div class="page-head"><div><h1 id="abl-title">Billing</h1><p>Subscription invoices and manual payments (ABA / KHQR, cash, or bank transfer).</p></div>
@@ -4265,6 +4513,10 @@
   <div class="dlg">
     <div class="dlg-head"><h2 id="confirm-title">Are you sure?</h2><button class="dlg-close" type="button" data-close aria-label="Close">×</button></div>
     <p class="dlg-sub" id="confirm-text"></p>
+    <div class="field" id="confirm-reason-wrap" hidden style="padding:0 4px 10px">
+      <label for="confirm-reason">Reason <span class="opt">(optional)</span></label>
+      <input id="confirm-reason" maxlength="200" placeholder="e.g. Customer changed mind">
+    </div>
     <div class="dlg-actions"><button class="btn btn-outline" type="button" data-close id="confirm-no">Cancel</button><button class="btn btn-danger-solid" type="button" id="confirm-yes">Delete</button></div>
   </div>
 </dialog>
@@ -4337,6 +4589,7 @@
         <button class="btn btn-outline btn-sm" type="button" id="abd-ext7">+7 days</button>
         <button class="btn btn-outline btn-sm" type="button" id="abd-ext14">+14 days</button>
         <button class="btn btn-outline btn-sm" type="button" id="abd-ext30">+30 days</button>
+        <button class="btn btn-danger btn-sm" type="button" id="abd-expire" title="Set renewal to yesterday">Mark expired</button>
       </div>
       <div class="row-2">
         <div class="field"><label for="abd-ext-date">Custom renewal date</label><input type="date" id="abd-ext-date"></div>
@@ -4376,6 +4629,7 @@
         <div class="field"><label for="apd-date">Payment date</label><input type="date" id="apd-date"></div>
         <div class="field"><label for="apd-ref">Reference / receipt no. <span class="opt">(optional)</span></label><input id="apd-ref" maxlength="120" placeholder="e.g. ABA Txn 104523"></div>
       </div>
+      <div class="field"><label for="apd-note">Note / discount reason <span class="opt">(optional)</span></label><input id="apd-note" maxlength="240" placeholder="e.g. 20% launch discount"></div>
       <label class="check-line" id="apd-react-row" hidden><input type="checkbox" id="apd-reactivate" checked><span>Reactivate this business upon saving payment</span></label>
       <div class="apd-preview" id="apd-preview"></div>
       <p class="msg bad" id="apd-msg" role="alert" hidden></p>
@@ -4440,12 +4694,20 @@
     <div class="dlg-head"><div><h2 id="apl-title">Edit plan</h2><p class="dlg-sub2">Price changes apply to new invoices and payments. Recorded amounts stay as they were.</p></div><button class="dlg-close" type="button" data-close aria-label="Close">×</button></div>
     <form class="form" id="apl-form" novalidate>
       <div class="field" id="apl-name-field"><label for="apl-name">Plan name</label><input id="apl-name" maxlength="40" required><span class="err" id="apl-name-err" hidden></span></div>
+      <div class="field"><label for="apl-desc">Description</label><textarea id="apl-desc" rows="2" maxlength="240" placeholder="Short plan blurb for the public pricing page"></textarea></div>
       <div class="row-2">
         <div class="field" id="apl-price-field"><label for="apl-price">Monthly price ($)</label><input id="apl-price" inputmode="decimal" autocomplete="off"><span class="err" id="apl-price-err" hidden></span></div>
-        <div class="field" id="apl-yearly-field"><label for="apl-yearly">Yearly price ($)</label><input id="apl-yearly" inputmode="decimal" autocomplete="off"><span class="hint">Usually ~10× monthly.</span></div>
+        <div class="field" id="apl-yearly-field"><label for="apl-yearly">Annual price ($)</label><input id="apl-yearly" inputmode="decimal" autocomplete="off"><span class="hint">Usually ~10× monthly.</span></div>
       </div>
-      <div class="field"><label for="apl-cycle">Billing cycle / trial days</label><input id="apl-cycle" maxlength="40"></div>
-      <div class="field"><label for="apl-features">Feature bullets <span class="opt">(one per line)</span></label><textarea id="apl-features" rows="5"></textarea></div>
+      <div class="row-2">
+        <div class="field"><label for="apl-trial-days">Trial length (days)</label><input id="apl-trial-days" inputmode="numeric" placeholder="7"><span class="hint">Used for Free Trial.</span></div>
+        <div class="field"><label for="apl-cycle">Cycle label</label><input id="apl-cycle" maxlength="40" placeholder="Monthly or annual"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label for="apl-max-products">Max products</label><input id="apl-max-products" inputmode="numeric" placeholder="Blank = unlimited"><span class="hint">Leave blank for unlimited.</span></div>
+        <div class="field"><label for="apl-max-users">Max user accounts</label><input id="apl-max-users" inputmode="numeric" placeholder="Blank = unlimited"><span class="hint">Leave blank for unlimited.</span></div>
+      </div>
+      <div class="field"><label for="apl-features">Feature bullets <span class="opt">(one per line)</span></label><textarea id="apl-features" rows="4"></textarea></div>
       <div class="dlg-actions dlg-foot"><button class="btn btn-outline" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" id="apl-save">Save plan</button></div>
     </form>
   </div>
@@ -4684,9 +4946,17 @@
     $('#confirm-text').textContent = opts.text || '';
     $('#confirm-yes').textContent = opts.label || 'Confirm';
     $('#confirm-no').textContent = opts.cancel || 'Cancel';
+    $('#confirm-yes').className = opts.primary ? 'btn btn-primary' : 'btn btn-danger-solid';
+    var wrap = $('#confirm-reason-wrap'), rin = $('#confirm-reason');
+    if (wrap) { wrap.hidden = !opts.reason; if (rin) rin.value = ''; }
     confirmCb = cb; openDlg('confirm-dialog');
   }
-  $('#confirm-yes').addEventListener('click', function () { closeDlg($('#confirm-dialog')); var cb = confirmCb; confirmCb = null; if (cb) cb(); });
+  $('#confirm-yes').addEventListener('click', function () {
+    closeDlg($('#confirm-dialog'));
+    var cb = confirmCb; confirmCb = null;
+    var reason = ($('#confirm-reason') && $('#confirm-reason-wrap') && !$('#confirm-reason-wrap').hidden) ? $('#confirm-reason').value.trim() : '';
+    if (cb) cb(reason);
+  });
   document.addEventListener('click', function (e) {
     var o = e.target.closest('[data-open]');
     if (o) {
@@ -4782,7 +5052,8 @@
       $('#restored-text').textContent = 'We restored your unfinished cart (' + n + (n === 1 ? ' item' : ' items') + ') from last time.';
       setTimeout(function () { toast('Your unfinished cart was restored (' + n + (n === 1 ? ' item' : ' items') + ').'); }, 50);
     }
-    if (!location.hash || location.hash === '#/login') location.hash = '#/dashboard';
+    if (typeof hidePublicShell === 'function') hidePublicShell();
+    if (!location.hash || location.hash === '#/login' || location.hash === '#/' || location.hash === '#/home' || location.hash === '#/trial') location.hash = '#/dashboard';
     route();
     if (!isCdisp()) publishPos();
   }
@@ -4795,8 +5066,10 @@
     } catch (e) {}
     leaveCustomerDisplay();
     scrubShopDom();
-    $('#app-view').hidden = true; $('#auth-view').hidden = false;
-    location.hash = ''; setTab('login');
+    $('#app-view').hidden = true; $('#auth-view').hidden = true;
+    if (typeof hidePublicShell === 'function') hidePublicShell();
+    location.hash = '#/';
+    if (typeof routePublic === 'function') routePublic();
   }
 
   /* ---------- auth tabs ---------- */
@@ -5392,7 +5665,7 @@
       var save = round2((Number(payload.itemDisc) || 0) + (Number(payload.orderDisc) || 0));
       var pulse = prev.total !== null && prev.total !== payload.total;
       var liveCount = lines.filter(function (it) { return outing.indexOf(it.id || it.name) === -1; }).length;
-      var hint = liveCount < 4 ? '<div class="cdisp-list-hint" aria-hidden="true"><strong>Your items will appear here</strong><span>New lines slide in as they’re scanned</span></div>' : '';
+      var hint = liveCount === 0 ? '<div class="cdisp-list-hint" aria-hidden="true"><strong>Your items will appear here</strong><span>New lines slide in as they’re scanned</span></div>' : '';
       var list = '<section class="cdisp-order" aria-label="Your order"><div class="cdisp-order-h"><h2>Your order</h2><span class="cdisp-count">' + payload.count + (payload.count === 1 ? ' item' : ' items') + '</span></div>' +
         '<div class="cdisp-list-wrap"><div class="cdisp-list">' + rows + hint + '</div></div></section>';
       var tot = '<div class="cdisp-total' + (pulse ? ' pulse' : '') + '"><div class="cdisp-k">Total due</div><div class="cdisp-usd">' + money(payload.total) + '</div><div class="cdisp-khr">' + khrStr(payload.totalKhr) + '</div><div class="cdisp-rate">' + esc(rate) + '</div>' +
@@ -5539,12 +5812,15 @@
     if (isCdisp()) { enterCustomerDisplay(); return; }
     leaveCustomerDisplay();
     if (adminMode) return routeAdmin();
+    if (!current) { if (typeof routePublic === 'function') routePublic(); return; }
+    if (typeof hidePublicShell === 'function') hidePublicShell();
+    $('#auth-view').hidden = true;
     if (current) $('#app-view').hidden = false;
     var h0 = parseHash();
     if (h0.route.indexOf('admin') === 0) {
       $('#admin-view').hidden = true;
       if (current) { if (location.hash !== '#/dashboard') location.hash = '#/dashboard'; }
-      else { $('#app-view').hidden = true; $('#auth-view').hidden = false; if (location.hash) location.hash = ''; }
+      else { $('#app-view').hidden = true; if (typeof routePublic === 'function') routePublic(); }
       return;
     }
     if (!current) return;
@@ -5569,6 +5845,7 @@
     if (r === 'shop') renderShopProfile();
     if (r === 'subscription') renderSubscription();
     if (typeof applyRoleUI === 'function') applyRoleUI();
+    if (typeof window.__tbAfterShopRoute === 'function') window.__tbAfterShopRoute();
     window.scrollTo(0, 0);
     var hl = document.querySelector('[data-view]:not([hidden]) tr.row-hl');
     if (hl) setTimeout(function () { hl.scrollIntoView({ block: 'center' }); }, 30);
@@ -5580,7 +5857,7 @@
   function product(id) { return data.products.filter(function (p) { return p.id === id; })[0]; }
   function stockStatus(p) { return p.stock <= 0 ? 'out' : (p.stock <= p.low ? 'low' : 'ok'); }
   function statusTag(p) { var s = stockStatus(p); return s === 'out' ? '<span class="tag out">Out of stock</span>' : s === 'low' ? '<span class="tag low">Low stock</span>' : '<span class="tag ok">In stock</span>'; }
-  function isVoid(o) { return o.status === 'voided'; }
+  function isVoid(o) { return o && (o.status === 'voided' || o.status === 'cancelled'); }
   function cartTotals() {
     var gross = 0, itemDisc = 0, count = 0;
     Object.keys(cart.items).forEach(function (id) {
@@ -5755,7 +6032,7 @@
   }
   function itemCount(o) { return o.items.reduce(function (s, i) { return s + i.qty; }, 0); }
   function orderRowSmall(o) {
-    return '<tr class="clickable' + (isVoid(o) ? ' is-voided' : '') + '" data-receipt="' + o.id + '"><td><strong>#' + o.number + '</strong>' + (isVoid(o) ? ' <span class="tag out">Voided</span>' : '') + '</td><td>' + fmtDateTime(o.createdAt) + '</td><td><span class="tag">' + esc(o.payment) + '</span></td><td class="r" data-label="Items">' + itemCount(o) + '</td><td class="r' + (isVoid(o) ? ' voided' : '') + '"><strong>' + money(o.total) + '</strong></td></tr>';
+    return '<tr class="clickable' + (isVoid(o) ? ' is-voided' : '') + '" data-receipt="' + o.id + '"><td><strong>#' + o.number + '</strong>' + (isVoid(o) ? ' <span class="tag out">Cancelled</span>' : '') + '</td><td>' + fmtDateTime(o.createdAt) + '</td><td><span class="tag">' + esc(o.payment) + '</span></td><td class="r" data-label="Items">' + itemCount(o) + '</td><td class="r' + (isVoid(o) ? ' voided' : '') + '"><strong>' + money(o.total) + '</strong></td></tr>';
   }
   $('#period').addEventListener('click', function (e) { var b = e.target.closest('[data-period]'); if (b) { period = b.getAttribute('data-period'); renderDashboard(); } });
   $('#recent-orders').addEventListener('click', function (e) { var tr = e.target.closest('[data-receipt]'); if (tr) showReceipt(tr.getAttribute('data-receipt'), false); });
@@ -5868,11 +6145,13 @@
     if (pbar) { pbar.hidden = !chips.length; pbar.innerHTML = chips.map(function (c) { return '<span class="tag">' + esc(c) + '</span>'; }).join('') + (chips.length ? '<button type="button" class="btn btn-ghost btn-sm" data-reset="products">Clear filters</button>' : ''); }
     var parts = []; if (q) parts.push('"' + $('#products-search').value.trim() + '"'); if (prodF.category) parts.push(prodF.category === UNCAT ? 'Uncategorized' : prodF.category); if (prodF.stock !== 'all') parts.push(prodF.stock === 'low' ? 'Low stock' : prodF.stock === 'in' ? 'In stock' : 'Out of stock');
     var cnt = { ok: 0, low: 0, out: 0 }; data.products.forEach(function (p) { cnt[stockStatus(p)]++; });
+    var stockVal = typeof totalStockValue === 'function' ? totalStockValue() : 0;
     $('#products-kpis').innerHTML =
       kpiCard({ btn: 'all', on: prodF.stock === 'all', icon: KI.box, tone: 'info', label: 'Total products', value: data.products.length, sub: categories().length + (categories().length === 1 ? ' category' : ' categories') }) +
       kpiCard({ btn: 'in', on: prodF.stock === 'in', icon: KI.check, label: 'In stock', value: cnt.ok, sub: 'Healthy stock levels' }) +
       kpiCard({ btn: 'low', on: prodF.stock === 'low', icon: KI.alert, tone: 'warn', label: 'Low stock', value: cnt.low, sub: 'At or below alert level' }) +
-      kpiCard({ btn: 'out', on: prodF.stock === 'out', icon: KI.x, tone: 'bad', label: 'Out of stock', value: cnt.out, sub: 'Cannot be sold' });
+      kpiCard({ btn: 'out', on: prodF.stock === 'out', icon: KI.x, tone: 'bad', label: 'Out of stock', value: cnt.out, sub: 'Cannot be sold' }) +
+      kpiCard({ icon: KI.tag, tone: 'info', label: 'Total stock value', value: money(stockVal), sub: 'Qty × purchase cost' });
     filterPill($('#products-filter'), prodF.src, parts);
     $('#products-body').innerHTML = list.map(function (p) {
       var hl = prodF.src && (p.id === prodF.hl || (q && (norm(p.code) === q || norm(p.name) === q)));
@@ -6005,6 +6284,8 @@
     e.preventDefault();
     var f = e.target, msg = $('#product-msg'); showMsg(msg, ''); setErr('p-name-field', 'p-name-err', '');
     var name = f.name.value.trim().replace(/\s+/g, ' '), id = f.id.value, code = f.code.value.trim();
+    if (!id && typeof checkPlanLimit === 'function' && !checkPlanLimit('products')) return;
+    if (typeof isShopExpired === 'function' && isShopExpired()) return showMsg(msg, 'Subscription expired — shop is read-only.');
     var price = parseMoney(f.price.value), costRaw = (f.cost && f.cost.value || '').trim(), stockRaw = f.stock.value.trim(), lowRaw = f.low.value.trim();
     if (!name) { setErr('p-name-field', 'p-name-err', 'Enter a product name.'); return; }
     if (data.products.some(function (p) { return p.id !== id && nameKey(p.name) === nameKey(name); })) { setErr('p-name-field', 'p-name-err', 'You already have a product with this name. Use a different name.'); return; }
@@ -6417,7 +6698,7 @@
       '<div class="rc-kv"><span>Change</span><span>' + money(o.change || 0) + ' <small>(' + khrStr(khr(o.change || 0, r)) + ')</small></span></div>' : '';
     var who = (o.customer ? '<div class="rc-kv"><span>Customer</span><span>' + esc(o.customer) + '</span></div>' : '') + (o.note ? '<div class="rc-kv"><span>Note</span><span>' + esc(o.note) + '</span></div>' : '');
     return '<div class="receipt' + (v ? ' is-voided' : '') + '">' +
-      (v ? '<div class="void-flag">VOIDED</div>' : '') +
+      (v ? '<div class="void-flag">' + (o.status === 'cancelled' ? 'CANCELLED' : 'VOIDED') + '</div>' : '') +
       '<div class="rc-head">' + headMark + '<h3 class="rc-shop">' + esc(current.business) + '</h3>' + rcContact() +
         '<div class="rc-type">SALES RECEIPT</div><div class="rc-meta"><strong>#' + o.number + '</strong><span>' + fmtDateTime(o.createdAt) + '</span></div></div>' +
       '<div class="rc-cols"><span>ITEM</span><span>AMOUNT</span></div>' +
@@ -6429,7 +6710,7 @@
       '<div class="rc-pay">' + who + '<div class="rc-kv"><span>Payment method</span><span>' + esc(payLabel) + '</span></div>' + cash +
         '<div class="rc-kv rc-rate"><span>Exchange rate</span><span>' + rateStr(r) + '</span></div></div>' +
       '<div class="rc-foot"><div class="rc-count">' + n + (n === 1 ? ' item' : ' items') + '</div>' +
-        (v ? '<div class="rc-thanks void">Voided on ' + fmtDateTime(o.voidedAt) + '</div>' : '<div class="rc-thanks">' + esc(shopFooter()) + '</div>') +
+        (v ? '<div class="rc-thanks void">' + (o.status === 'cancelled' ? 'Cancelled' : 'Voided') + ' on ' + fmtDateTime(o.cancelledAt || o.voidedAt) + (o.cancelReason ? ' · ' + esc(o.cancelReason) : '') + '</div>' : '<div class="rc-thanks">' + esc(shopFooter()) + '</div>') +
         '<div class="rc-ref">REF · #' + o.number + '</div></div></div>';
   }
   function showReceipt(id, justSaved) {
@@ -6490,7 +6771,7 @@
     var from = cleanDate(p.from), to = cleanDate(p.to);
     var period = (p.period === 'today' || p.period === 'last7' || p.period === 'month' || p.period === 'all' || p.period === 'custom') ? p.period : ((from || to) ? 'custom' : 'all');
     var sort = (p.sort === 'oldest' || p.sort === 'high' || p.sort === 'low' || p.sort === 'newest') ? p.sort : 'newest';
-    ordF = { from: from, to: to, status: (p.status === 'completed' || p.status === 'voided') ? p.status : 'all', src: p.src || '', hl: p.hl || '', period: period, sort: sort, hint: '' };
+    ordF = { from: from, to: to, status: (p.status === 'completed' || p.status === 'voided' || p.status === 'cancelled') ? (p.status === 'voided' ? 'cancelled' : p.status) : 'all', src: p.src || '', hl: p.hl || '', period: period, sort: sort, hint: '' };
     if (period === 'today' || period === 'last7' || period === 'month' || period === 'all') { var rng = orderPeriodRange(period); ordF.from = rng[0]; ordF.to = rng[1]; }
     else { var c = clampOrderDates(from, to); ordF.from = c.from; ordF.to = c.to; ordF.hint = c.hint; }
     var pay = p.pay === 'KHQR' ? 'ABA / KHQR' : (p.pay || 'All');
@@ -6508,7 +6789,7 @@
     var hintEl = $('#orders-date-hint'); if (hintEl) { hintEl.hidden = !ordF.hint; hintEl.textContent = ordF.hint || ''; }
     var q = norm($('#orders-search').value).replace(/^#/, '');
     var list = data.orders.filter(function (o) {
-      return payMatches(o.payment, ordersPay) && inDay(dayOf(o.createdAt), ordF.from, ordF.to) && (ordF.status === 'all' || (ordF.status === 'voided' ? isVoid(o) : isDone(o))) &&
+      return payMatches(o.payment, ordersPay) && inDay(dayOf(o.createdAt), ordF.from, ordF.to) && (ordF.status === 'all' || ((ordF.status === 'cancelled' || ordF.status === 'voided') ? isVoid(o) : isDone(o))) &&
         (!q || (ordF.hl ? String(o.number) === q : String(o.number).indexOf(q) !== -1 || norm(o.customer).indexOf(q) !== -1 || norm(o.note).indexOf(q) !== -1 || o.items.some(function (it) { return norm(it.name).indexOf(q) !== -1 || norm(it.lineNote).indexOf(q) !== -1; })));
     });
     var sort = ordF.sort || 'newest';
@@ -6520,7 +6801,7 @@
     });
     var chips = [];
     if (ordF.period && ordF.period !== 'all') chips.push({ today: 'Today', last7: 'Last 7 days', month: 'This month', custom: 'Custom' }[ordF.period] || 'Custom');
-    if (ordF.status !== 'all') chips.push(ordF.status === 'voided' ? 'Voided' : 'Completed');
+    if (ordF.status !== 'all') chips.push((ordF.status === 'cancelled' || ordF.status === 'voided') ? 'Cancelled' : 'Completed');
     if (ordersPay !== 'All') chips.push(ordersPay);
     if (sort === 'oldest') chips.push('Oldest');
     if (sort === 'high') chips.push('Highest total');
@@ -6538,12 +6819,12 @@
       kpiCard({ icon: KI.list, tone: 'info', label: 'Orders shown', value: list.length, sub: filtered ? 'Matching your filters' : 'All orders' }) +
       kpiCard({ icon: ICON.sales, label: 'Completed sales', value: money(doneT), sub: nDone + (nDone === 1 ? ' completed order' : ' completed orders') }) +
       kpiCard({ icon: ICON.profit, label: 'Average order', value: money(nDone ? round2(doneT / nDone) : 0), sub: 'Per completed order in this view' }) +
-      kpiCard({ icon: KI.ban, tone: nVoid ? 'warn' : '', label: 'Voided', value: nVoid, sub: nVoid ? money(voidAmt) + ' excluded from sales' : 'None in this view' });
+      kpiCard({ icon: KI.ban, tone: nVoid ? 'warn' : '', label: 'Cancelled', value: nVoid, sub: nVoid ? money(voidAmt) + ' excluded from sales' : 'None in this view' });
     $('#orders-body').innerHTML = list.map(function (o) {
       var v = isVoid(o), hl = ordF.hl && String(o.number) === ordF.hl, lab = canonPay(o.payment) || o.payment;
       var extra = (o.customer || o.note) ? '<span class="sub">' + esc([o.customer, o.note].filter(Boolean).join(' · ')) + '</span>' : '';
       return '<tr class="' + (v ? 'is-voided' : '') + (hl ? ' row-hl' : '') + '"><td><span class="ord-no">#' + o.number + '</span>' + extra + '</td><td>' + fmtDateTime(o.createdAt) + '</td><td><span class="pay-pill" style="--c:' + (PAYC[lab] || PAYC[o.payment] || '#64748b') + '">' + esc(lab) + '</span></td><td data-label="Status">' + (v ? '<span class="st-badge void">Voided</span>' : '<span class="st-badge done">Completed</span>') + '</td><td class="r" data-label="Items">' + itemCount(o) + '</td><td class="r" data-label="Discount">' + (o.discount > 0 ? '<span style="color:var(--pos)">−' + money(o.discount) + '</span>' : '<span class="muted">—</span>') + '</td><td class="r amt' + (v ? ' voided' : '') + '"><strong>' + money(o.total) + '</strong></td>' +
-        '<td class="r"><span class="acts"><button class="btn btn-outline btn-sm" type="button" data-receipt="' + o.id + '">Receipt</button>' + (v || !can('voidOrder') ? '' : '<button class="btn btn-danger btn-sm" type="button" data-void="' + o.id + '">Void</button>') + '</span></td></tr>';
+        '<td class="r"><span class="acts"><button class="btn btn-outline btn-sm" type="button" data-receipt="' + o.id + '">Receipt</button>' + (v || !can('cancelOrder') ? '' : '<button class="btn btn-danger btn-sm" type="button" data-cancel="' + o.id + '">Cancel order</button>') + '</span></td></tr>';
     }).join('');
     $('#orders-empty').hidden = list.length > 0;
     $('#orders-empty').innerHTML = data.orders.length ? '<strong>No orders match these filters</strong>Try a wider date range or clear the filters.<br><button class="btn btn-outline btn-sm" type="button" data-reset="orders">Clear filters</button>' : '<strong>No orders yet</strong>Sales you record in Sell appear here.';
@@ -6562,18 +6843,22 @@
   });
   $('#orders-sort').addEventListener('change', function () { ordF.sort = this.value; ordF.src = ''; renderOrders(); });
     $('#orders-body').addEventListener('click', function (e) {
-    var r = e.target.closest('[data-receipt]'), v = e.target.closest('[data-void]');
+    var r = e.target.closest('[data-receipt]'), v = e.target.closest('[data-cancel], [data-void]');
     if (r) { showReceipt(r.getAttribute('data-receipt'), false); return; }
     if (!v) return;
-    if (!can('voidOrder')) return toast('Cashiers cannot void orders.', 'err');
-    var o = data.orders.filter(function (x) { return x.id === v.getAttribute('data-void'); })[0];
-    confirmAction({ title: 'Void order #' + o.number + '?', text: 'The ' + money(o.total) + ' sale will be cancelled, the items go back into stock, and it will no longer count in Sales total, Number of sales or Profit. This cannot be undone.', label: 'Void sale', cancel: 'Keep sale' }, function () {
+    if (!can('cancelOrder')) return toast('Only Owner or Manager can cancel orders.', 'err');
+    if (typeof isShopExpired === 'function' && isShopExpired()) return toast('Subscription expired — shop is read-only.', 'err');
+    var oid = v.getAttribute('data-cancel') || v.getAttribute('data-void');
+    var o = data.orders.filter(function (x) { return x.id === oid; })[0];
+    if (!o || isVoid(o)) return;
+    confirmAction({ title: 'Cancel order #' + o.number + '?', text: 'The ' + money(o.total) + ' sale will be cancelled, items go back into stock, and it will no longer count in Sales, COGS, or Profit. Whole order only — no partial refunds.', label: 'Cancel order', cancel: 'Keep order', reason: true }, function (reason) {
       var ok = commit(function () {
         var ord = data.orders.filter(function (x) { return x.id === o.id; })[0];
-        ord.status = 'voided'; ord.voidedAt = new Date().toISOString();
+        ord.status = 'cancelled'; ord.cancelledAt = new Date().toISOString(); ord.cancelReason = reason || '';
+        if (!ord.voidedAt) ord.voidedAt = ord.cancelledAt;
         ord.items.forEach(function (it) { var p = product(it.productId); if (p) p.stock += it.qty; });
       });
-      if (ok) { renderOrders(); toast('Order #' + o.number + ' voided. Stock was put back.'); }
+      if (ok) { renderOrders(); toast('Order #' + o.number + ' cancelled. Stock was put back.'); }
     });
   });
 
@@ -6673,7 +6958,7 @@
     $('#rep-custom').hidden = rep.period !== 'custom';
     if (rep.period === 'custom') { $('#rep-from').value = R.from; $('#rep-to').value = R.to; }
     $('#rep-sub').innerHTML = esc(current.business) + ' · <strong>' + rangeText(R.from, R.to) + '</strong>' + (current.demo ? ' <span class="tag">Demo data</span>' : '');
-    $('#rep-compare').textContent = 'Compared with ' + R.prevLabel + ' (' + rangeText(R.pf, R.pt) + '). Only completed orders count; voided orders are excluded.';
+    $('#rep-compare').textContent = 'Compared with ' + R.prevLabel + ' (' + rangeText(R.pf, R.pt) + '). Only completed orders count; cancelled orders are excluded.';
     var margin = S.sales > 0 ? (S.profit / S.sales * 100).toFixed(1) + '%' : '—';
     var discPct = S.gross > 0 ? (S.disc / S.gross * 100).toFixed(1) + '%' : '0.0%';
     var ordersHref = link('orders', { from: R.from, to: R.to, status: 'completed', src: 'Finances' });
@@ -6684,8 +6969,8 @@
       '<div class="kpi"><div class="k"><i class="info">' + ICON.disc + '</i>Discounts given</div><div class="v" id="rk-disc">' + money(S.disc) + '</div><div class="s" id="rs-disc">' + S.discCount + ' orders discounted · ' + discPct + ' of gross sales</div></div>';
     var vEl = $('#rep-void');
     vEl.className = 'sanity-void ' + (S.voided.length ? 'warn' : 'ok');
-    vEl.setAttribute('data-href', link('orders', { from: R.from, to: R.to, status: 'voided', src: 'Finances' }));
-    $('#rep-void-text').textContent = 'Voided orders: ' + S.voided.length + (S.voided.length === 1 ? ' order' : ' orders') + ' (' + money(S.voidAmt) + ' excluded from sales)';
+    vEl.setAttribute('data-href', link('orders', { from: R.from, to: R.to, status: 'cancelled', src: 'Finances' }));
+    $('#rep-void-text').textContent = 'Cancelled orders: ' + S.voided.length + (S.voided.length === 1 ? ' order' : ' orders') + ' (' + money(S.voidAmt) + ' excluded from sales)';
     $('#rep-khr').innerHTML = 'KHR reference: <strong>~៛' + Math.round(S.khr).toLocaleString('en-US') + '</strong> <small>Based on each order\'s saved KHR rate</small>';
     renderTrend(R, S); renderPayMix(R, S); renderTop(R, S); renderExpCats(R, S); renderDaily(R, S);
     if (typeof renderCompareTables === 'function') renderCompareTables(); renderCatSales(R, S);
@@ -7101,10 +7386,20 @@
   /* DEMO ONLY — replace with server-side auth (no secrets in the client). */
   var adminMode = false, KA = 'songhy_app_admin', ADMIN_EMAIL = 'admin@platform.com', ADMIN_PASS = 'admin123';
   var DEFAULT_PLANS = [
-    { id: 'trial', name: 'Free Trial', price: 0, yearlyPrice: 0, cycle: '14-day trial', trialDays: 14, color: '#64748b', features: ['All core features for 14 days', 'Up to 50 products', 'Sell, orders and expenses', 'Basic finances'] },
-    { id: 'starter', name: 'Starter', price: 15, yearlyPrice: 150, cycle: 'Monthly or yearly', trialDays: 0, color: '#0a63e0', features: ['Up to 300 products', 'Unlimited sales and receipts', 'Reports and Excel export', 'KHR receipts and daily rate'] },
-    { id: 'pro', name: 'Pro', price: 29, yearlyPrice: 290, cycle: 'Monthly or yearly', trialDays: 0, color: '#0b1f5c', features: ['Unlimited products', 'Unlimited sales and receipts', 'Advanced reports and Excel export', 'Priority Telegram support'] }
+    { id: 'trial', name: 'Free Trial', price: 0, yearlyPrice: 0, description: 'Try TrackBook free for 7 days with core POS, inventory, and finances.', cycle: '7-day trial', trialDays: 7, maxProducts: 50, maxUsers: 2, color: '#64748b', features: ['7-day free trial', 'Up to 50 products', 'Up to 2 user accounts', 'POS, orders and expenses'] },
+    { id: 'basic', name: 'Basic', price: 15, yearlyPrice: 150, description: 'For small shops getting started with TrackBook.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: 200, maxUsers: 3, color: '#0a63e0', features: ['Up to 200 products', 'Up to 3 user accounts', 'Sales, stock and expenses', 'Receipts and daily KHR rate'] },
+    { id: 'pro', name: 'Pro', price: 29, yearlyPrice: 290, description: 'More capacity for growing shops and managers.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: 1000, maxUsers: 10, color: '#0b1f5c', features: ['Up to 1,000 products', 'Up to 10 user accounts', 'Advanced finances and Excel export', 'Priority Telegram support'] },
+    { id: 'advanced', name: 'Advanced', price: 59, yearlyPrice: 590, description: 'Unlimited catalog and staff for larger operations.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: null, maxUsers: null, color: '#18b4f0', features: ['Unlimited products', 'Unlimited user accounts', 'Everything in Pro', 'Priority onboarding support'] }
   ];
+  var DEFAULT_FRONT = {
+    headline: 'Run your shop with clarity',
+    subheadline: 'TrackBook is a calm POS, inventory, expenses, and finances workspace for growing shops — with Super Admin tools when you need them.',
+    about: 'One workspace for selling, stocking, spending, and seeing profit — without bolting on five apps.',
+    contact: 'hello@trackbook.app',
+    telegram: '',
+    privacy: 'Policy text to be provided by the business owner',
+    terms: 'Policy text to be provided by the business owner'
+  };
   var adminPlanCycle = 'monthly';
   var PAY_METHODS = ['ABA / KHQR', 'Cash', 'Bank transfer'], PAYMC = { 'ABA / KHQR': '#0EA5E9', 'Cash': '#0a63e0', 'Bank transfer': '#d97706' };
   var AB_STATUS = ['active', 'trial', 'overdue', 'suspended', 'attention', 'expiring', 'expiring30', 'trialending'];
@@ -7113,14 +7408,25 @@
   var INV_LABEL = { unpaid: 'Unpaid', overdue: 'Overdue', paid: 'Paid', void: 'Void' };
   function adminStore() {
     var s = load(KA, null);
-    if (!s || !Array.isArray(s.plans) || !s.plans.length) s = { plans: JSON.parse(JSON.stringify(DEFAULT_PLANS)), subs: {}, payments: [], invoices: [] };
+    if (!s || !Array.isArray(s.plans) || !s.plans.length) s = { plans: JSON.parse(JSON.stringify(DEFAULT_PLANS)), subs: {}, payments: [], invoices: [], frontPage: JSON.parse(JSON.stringify(DEFAULT_FRONT)) };
     s.subs = s.subs || {};
     s.payments = Array.isArray(s.payments) ? s.payments : [];
     s.invoices = Array.isArray(s.invoices) ? s.invoices : [];
+    if (!s.frontPage) s.frontPage = JSON.parse(JSON.stringify(DEFAULT_FRONT));
+    s.plans.forEach(function (p) { if (p.id === 'starter') { p.id = 'basic'; if (p.name === 'Starter') p.name = 'Basic'; } });
+    Object.keys(s.subs).forEach(function (id) { if (s.subs[id] && s.subs[id].plan === 'starter') s.subs[id].plan = 'basic'; });
+    DEFAULT_PLANS.forEach(function (def) { if (!s.plans.some(function (p) { return p.id === def.id; })) s.plans.push(JSON.parse(JSON.stringify(def))); });
+    var order = { trial: 0, basic: 1, pro: 2, advanced: 3 };
+    s.plans.sort(function (a, b) { return (order[a.id] != null ? order[a.id] : 9) - (order[b.id] != null ? order[b.id] : 9); });
     s.plans.forEach(function (p, i) {
       var d = DEFAULT_PLANS.filter(function (x) { return x.id === p.id; })[0] || DEFAULT_PLANS[i];
       if (!p.color) p.color = (d && d.color) || '#64748b';
       if (p.yearlyPrice == null) p.yearlyPrice = d && d.yearlyPrice != null ? d.yearlyPrice : round2((p.price || 0) * 10);
+      if (p.description == null) p.description = (d && d.description) || '';
+      if (p.maxProducts === undefined) p.maxProducts = d ? d.maxProducts : null;
+      if (p.maxUsers === undefined) p.maxUsers = d ? d.maxUsers : null;
+      if (p.trialDays == null && d) p.trialDays = d.trialDays || 0;
+      if (!Array.isArray(p.features)) p.features = (d && d.features) || [];
     });
     return s;
   }
@@ -7139,8 +7445,8 @@
     }
     var created = acc.createdAt ? dayOf(acc.createdAt) : todayStr();
     S.subs[acc.id] = acc.id === 'biz_demo'
-      ? { plan: 'starter', status: 'active', renewal: addDays(todayStr(), 18), everTrial: true, converted: true, note: '' }
-      : { plan: 'trial', status: 'trial', renewal: addDays(created, (planOf(S, 'trial').trialDays || 14)), everTrial: true, converted: false, note: '' };
+      ? { plan: 'basic', status: 'active', renewal: addDays(todayStr(), 18), everTrial: true, converted: true, note: '' }
+      : { plan: 'trial', status: 'trial', renewal: addDays(created, (planOf(S, 'trial').trialDays || 7)), everTrial: true, converted: false, note: '' };
     return S.subs[acc.id];
   }
   function subStatus(sub) {
@@ -7354,7 +7660,7 @@
     enterAdmin();
     toast('Signed in as Super Admin (prototype · server-side auth in production)');
   });
-  var AROUTES = ['overview', 'businesses', 'plans', 'billing', 'reports'];
+  var AROUTES = ['overview', 'businesses', 'plans', 'frontpage', 'billing', 'reports'];
   function routeAdmin() {
     $('#auth-view').hidden = true; $('#app-view').hidden = true; $('#admin-view').hidden = false;
     scrubShopDom();
@@ -7375,6 +7681,7 @@
     if (r === 'overview') renderAdminOverview(S);
     if (r === 'businesses') { applyAbParams(h.params); renderAdminBusinesses(S); }
     if (r === 'plans') renderAdminPlans(S);
+    if (r === 'frontpage') renderAdminFrontPage(S);
     if (r === 'billing') { applyAblParams(h.params); renderAdminBilling(S); }
     if (r === 'reports') { applyArParams(h.params); renderAdminReports(S); }
     window.scrollTo(0, 0);
@@ -7386,6 +7693,7 @@
     if (r === 'overview') renderAdminOverview(S);
     if (r === 'businesses') renderAdminBusinesses(S);
     if (r === 'plans') renderAdminPlans(S);
+    if (r === 'frontpage') renderAdminFrontPage(S);
     if (r === 'billing') renderAdminBilling(S);
     if (r === 'reports') renderAdminReports(S);
   }
@@ -7652,7 +7960,7 @@
     var b = e.target.closest('[data-edit-plan]'); if (!b) return;
     var p = planOf(adminStore(), b.getAttribute('data-edit-plan')); aplId = p.id;
     $('#apl-title').textContent = 'Edit plan';
-    $('#apl-name').value = p.name; $('#apl-price').value = String(p.price); if ($('#apl-yearly')) $('#apl-yearly').value = String(p.yearlyPrice != null ? p.yearlyPrice : round2((p.price || 0) * 10)); $('#apl-cycle').value = p.cycle || ''; $('#apl-features').value = (p.features || []).join('\n');
+    $('#apl-name').value = p.name; $('#apl-price').value = String(p.price); if ($('#apl-yearly')) $('#apl-yearly').value = String(p.yearlyPrice != null ? p.yearlyPrice : round2((p.price || 0) * 10)); $('#apl-cycle').value = p.cycle || ''; if ($('#apl-desc')) $('#apl-desc').value = p.description || ''; if ($('#apl-trial-days')) $('#apl-trial-days').value = p.trialDays != null ? String(p.trialDays) : ''; if ($('#apl-max-products')) $('#apl-max-products').value = (p.maxProducts == null || p.maxProducts === '') ? '' : String(p.maxProducts); if ($('#apl-max-users')) $('#apl-max-users').value = (p.maxUsers == null || p.maxUsers === '') ? '' : String(p.maxUsers); $('#apl-features').value = (p.features || []).join('\n');
     setErr('apl-name-field', 'apl-name-err', ''); setErr('apl-price-field', 'apl-price-err', '');
     openDlg('admin-plan-dialog');
   });
@@ -7669,7 +7977,13 @@
     if (!isNaN(yv) && yv >= 0) p.yearlyPrice = round2(yv);
     else if (p.yearlyPrice == null) p.yearlyPrice = round2(v * 10);
     var cycle = $('#apl-cycle').value.trim(); if (cycle) p.cycle = cycle;
-    var m = /(\d+)\s*-?\s*day/i.exec(p.cycle || ''); if (p.id === 'trial' && m) p.trialDays = +m[1];
+    if ($('#apl-desc')) p.description = $('#apl-desc').value.trim();
+    var td = parseInt(($('#apl-trial-days') && $('#apl-trial-days').value) || '', 10);
+    if (!isNaN(td) && td >= 0) p.trialDays = td;
+    else if (p.id === 'trial') { var m = /(\d+)\s*-?\s*day/i.exec(p.cycle || ''); if (m) p.trialDays = +m[1]; }
+    function lim(sel) { var raw = ($(sel) && $(sel).value || '').trim(); if (!raw) return null; var n = parseInt(raw, 10); return isNaN(n) || n < 0 ? null : n; }
+    p.maxProducts = lim('#apl-max-products');
+    p.maxUsers = lim('#apl-max-users');
     p.features = $('#apl-features').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
     if (!persistAdmin(S)) return toast("Not saved. Your browser couldn't store this change.", 'err');
     closeDlg($('#admin-plan-dialog')); adminRefresh(); toast(p.name + ' saved. Existing invoices and payments keep their original amounts.');
@@ -7971,7 +8285,7 @@
       inv = (S.invoices || []).filter(function (x) { return x.id === invId && x.bizId === id; })[0];
       if (!inv || invoiceState(inv) === 'void' || inv.status === 'paid') return showMsg($('#apd-msg'), 'That invoice cannot be marked paid.');
     }
-    var pay = { id: uid('pay'), bizId: id, date: d, amount: round2(amt), method: $('#apd-method').value, months: m, plan: planId, planName: planOf(S, planId).name, ref: $('#apd-ref').value.trim(), from: calc.base, to: calc.next, invoiceId: inv ? inv.id : '' };
+    var pay = { id: uid('pay'), bizId: id, date: d, amount: round2(amt), method: $('#apd-method').value, months: m, plan: planId, planName: planOf(S, planId).name, ref: $('#apd-ref').value.trim(), note: ($('#apd-note') && $('#apd-note').value.trim()) || '', from: calc.base, to: calc.next, invoiceId: inv ? inv.id : '' };
     S.payments.push(pay);
     if (inv) { inv.status = 'paid'; inv.paidAt = new Date().toISOString(); inv.paymentId = pay.id; }
     var wasSuspended = sub.status === 'suspended';
@@ -8356,9 +8670,9 @@
 
   /* ================= Included extras: roles, shop mgmt, subscription ================= */
   var ROLE_PERMS = {
-    owner: { dashboard:1, pos:1, orders:1, products:1, expenses:1, reports:1, settings:1, categories:1, staff:1, shop:1, subscription:1, productEdit:1, expenseEdit:1, voidOrder:1, manageStaff:1 },
-    manager: { dashboard:1, pos:1, orders:1, products:1, expenses:1, reports:1, settings:1, categories:1, staff:1, shop:1, subscription:0, productEdit:1, expenseEdit:1, voidOrder:1, manageStaff:1 },
-    cashier: { dashboard:1, pos:1, orders:1, products:1, expenses:0, reports:0, settings:0, categories:0, staff:0, shop:0, subscription:0, productEdit:0, expenseEdit:0, voidOrder:0, manageStaff:0 }
+    owner: { dashboard:1, pos:1, orders:1, products:1, expenses:1, reports:1, settings:1, categories:1, staff:1, shop:1, subscription:1, productEdit:1, expenseEdit:1, voidOrder:1, cancelOrder:1, manageStaff:1 },
+    manager: { dashboard:1, pos:1, orders:1, products:1, expenses:1, reports:1, settings:1, categories:1, staff:1, shop:1, subscription:0, productEdit:1, expenseEdit:1, voidOrder:1, cancelOrder:1, manageStaff:1 },
+    cashier: { dashboard:1, pos:1, orders:1, products:1, expenses:0, reports:0, settings:0, categories:0, staff:0, shop:0, subscription:0, productEdit:0, expenseEdit:0, voidOrder:0, cancelOrder:0, manageStaff:0 }
   };
   var DEFAULT_PROD_CATS = ['Clothing', 'Accessories', 'Beauty'];
   var DEFAULT_EXP_CATS = ['Stock purchase', 'Rent', 'Electricity, water, internet', 'Delivery', 'Marketing', 'Other'];
@@ -8436,6 +8750,7 @@
     if (data.shopLogo === undefined) { data.shopLogo = null; changed = true; }
     if (data.telegramLink === undefined) { data.telegramLink = ''; changed = true; }
     if (data.subBillingCycle === undefined) { data.subBillingCycle = 'monthly'; changed = true; }
+    if (data.receiptPaper === undefined) { data.receiptPaper = '80'; changed = true; }
     if (!Array.isArray(data.billingHistory)) {
       data.billingHistory = seedShopBilling();
       changed = true;
@@ -8444,7 +8759,7 @@
   }
   function seedShopBilling() {
     var S = adminStore(), sub = S.subs && current ? S.subs[current.id] : null;
-    var plan = sub ? planOf(S, sub.plan) : planOf(S, 'starter');
+    var plan = sub ? planOf(S, sub.plan) : planOf(S, 'basic');
     var rows = [];
     if (current && current.id === 'biz_demo') {
       rows.push({ id: uid('bh'), date: addDays(todayStr(), -40), plan: plan.name, method: 'ABA / KHQR', status: 'Paid', amount: plan.price || 15 });
@@ -8712,6 +9027,8 @@
     e.preventDefault();
     if (!can('manageStaff')) return toast('You cannot manage staff with this role.', 'err');
     var id = $('#st-id').value, name = $('#st-name').value.trim(), contact = $('#st-contact').value.trim(), role = $('#st-role').value, active = $('#st-active').checked;
+    if (!id && typeof checkPlanLimit === 'function' && !checkPlanLimit('users')) return;
+    if (typeof isShopExpired === 'function' && isShopExpired()) return toast('Subscription expired — shop is read-only.', 'err');
     if (!name || !contact) return toast('Name and email/phone are required.', 'err');
     if (!commit(function () {
       if (id) data.staff.forEach(function (s) { if (s.id === id) { s.name = name; s.contact = contact; s.role = role; s.active = active; } });
@@ -8732,9 +9049,11 @@
       data.shopAddress = $('#shop-address2').value.trim();
       data.receiptFooter = $('#shop-footer2').value.trim() || 'Thank you for your purchase!';
       data.telegramLink = $('#shop-telegram').value.trim();
+      data.receiptPaper = ($('#shop-paper') && $('#shop-paper').value) || data.receiptPaper || '80';
       data.exchangeRateKhr = rateN;
       data.exchangeRateUpdatedAt = new Date().toISOString();
     })) return;
+    if (typeof applyPaperSize === 'function') applyPaperSize();
     current.business = name;
     $('#biz-name').textContent = name; $('#account-initial').textContent = name.charAt(0).toUpperCase();
     updateHelpLinks(); updateShopLogoUI(); renderRate();
@@ -8756,13 +9075,410 @@
     $('#print-receipt')._tbBound = 1;
   }
 
+  /* ================= Scope finalize: public site, plans, expiry, stock, receipts ================= */
+  var pubCycle = 'monthly';
+
+  function frontPage() {
+    var S = adminStore();
+    return Object.assign({}, DEFAULT_FRONT, S.frontPage || {});
+  }
+
+  function hidePublicShell() {
+    ['#public-view', '#legal-view', '#trial-view'].forEach(function (s) { var el = $(s); if (el) el.hidden = true; });
+  }
+
+  function fmtLimit(n) { return n == null || n === '' ? 'Unlimited' : String(n); }
+
+  function planLimitLines(p) {
+    var lines = [];
+    if (p.description) lines.push(p.description);
+    lines.push('Products: ' + fmtLimit(p.maxProducts));
+    lines.push('User accounts: ' + fmtLimit(p.maxUsers));
+    if (p.id === 'trial' && p.trialDays) lines.push(p.trialDays + '-day trial');
+    (p.features || []).forEach(function (f) { if (lines.indexOf(f) === -1) lines.push(f); });
+    return lines;
+  }
+
+  function renderPublicPricing() {
+    var S = adminStore(), host = $('#pub-plans'); if (!host) return;
+    $$('#pub-cycle [data-cycle]').forEach(function (b) {
+      var on = b.getAttribute('data-cycle') === pubCycle;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    host.innerHTML = S.plans.map(function (p) {
+      var annual = p.yearlyPrice != null ? p.yearlyPrice : round2((p.price || 0) * 10);
+      var amt = pubCycle === 'annual' ? annual : (p.price || 0);
+      var feat = p.id === 'pro' || p.id === 'advanced';
+      var lines = planLimitLines(p);
+      return '<article class="pub-price' + (feat ? ' is-featured' : '') + '"><h3>' + esc(p.name) + '</h3>' +
+        '<div class="amt">' + (amt ? money(amt) : 'Free') + '</div>' +
+        '<div class="cyc">' + (amt ? (pubCycle === 'annual' ? 'per year' : 'per month') : (p.trialDays ? p.trialDays + '-day trial' : 'Included')) + '</div>' +
+        '<ul>' + lines.slice(0, 6).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+        '<a class="btn btn-outline btn-block" style="margin-top:auto" href="#/trial">Start free trial</a></article>';
+    }).join('');
+  }
+
+  function renderPublicHome() {
+    var fp = frontPage();
+    if ($('#pub-headline')) $('#pub-headline').textContent = fp.headline || DEFAULT_FRONT.headline;
+    if ($('#pub-subheadline')) $('#pub-subheadline').textContent = fp.subheadline || DEFAULT_FRONT.subheadline;
+    if ($('#pub-about-text')) $('#pub-about-text').textContent = fp.about || DEFAULT_FRONT.about;
+    var contact = [];
+    if (fp.contact) contact.push(esc(fp.contact));
+    if (fp.telegram) contact.push('<a href="' + esc(fp.telegram) + '" target="_blank" rel="noopener">Telegram</a>');
+    if ($('#pub-contact')) $('#pub-contact').innerHTML = contact.join(' · ') || 'Contact via Super Admin front page settings.';
+    renderPublicPricing();
+  }
+
+  function renderLegal(kind) {
+    var fp = frontPage();
+    var title = kind === 'terms' ? 'Terms of Service' : 'Privacy Policy';
+    var body = kind === 'terms' ? (fp.terms || DEFAULT_FRONT.terms) : (fp.privacy || DEFAULT_FRONT.privacy);
+    if ($('#legal-title')) $('#legal-title').textContent = title;
+    if ($('#legal-body')) $('#legal-body').textContent = body;
+  }
+
+  function showAuthLogin() {
+    hidePublicShell();
+    $('#admin-view').hidden = true; $('#app-view').hidden = true;
+    $('#auth-view').hidden = false;
+    setTab('login');
+  }
+
+  function routePublic() {
+    if (adminMode || current) return false;
+    if (isCdisp()) { enterCustomerDisplay(); return true; }
+    var h = parseHash(), r = (h.route || '').replace(/\/$/, '');
+    hidePublicShell();
+    $('#admin-view').hidden = true; $('#app-view').hidden = true;
+    if (!r || r === 'home') {
+      $('#auth-view').hidden = true;
+      $('#public-view').hidden = false;
+      renderPublicHome();
+      if (!location.hash || location.hash === '#') location.hash = '#/';
+      return true;
+    }
+    if (r === 'login' || r === 'register') {
+      showAuthLogin();
+      if (r === 'register') setTab('register');
+      return true;
+    }
+    if (r === 'trial') {
+      $('#auth-view').hidden = true;
+      $('#trial-view').hidden = false;
+      return true;
+    }
+    if (r === 'privacy' || r === 'terms') {
+      $('#auth-view').hidden = true;
+      $('#legal-view').hidden = false;
+      renderLegal(r);
+      return true;
+    }
+    if (r.indexOf('admin') === 0) {
+      showAuthLogin();
+      location.hash = '#/login';
+      return true;
+    }
+    // unknown public route → home
+    $('#auth-view').hidden = true;
+    $('#public-view').hidden = false;
+    renderPublicHome();
+    return true;
+  }
+
+  function currentSub() {
+    if (!current) return null;
+    var S = adminStore();
+    return ensureSub(S, current);
+  }
+  function currentPlan() {
+    var S = adminStore(), sub = currentSub();
+    return sub ? planOf(S, sub.plan) : planOf(S, 'basic');
+  }
+  function isShopExpired() {
+    if (!current) return false;
+    var sub = currentSub();
+    if (!sub) return false;
+    if (sub.status === 'suspended') return true;
+    return !sub.renewal || sub.renewal < todayStr();
+  }
+  function daysToExpiry() {
+    var sub = currentSub();
+    if (!sub || !validYmd(sub.renewal)) return null;
+    return daysTo(sub.renewal);
+  }
+
+  function updateSubBanners() {
+    var host = $('#sub-banners'); if (!host || !current) { if (host) host.innerHTML = ''; return; }
+    var d = daysToExpiry(), expired = isShopExpired();
+    var html = '';
+    if (expired) {
+      html = '<div class="exp-banner" role="alert"><span><strong>Subscription expired.</strong> This shop is read-only until you renew.</span><a class="btn btn-outline btn-sm allow-readonly" href="#/subscription">Renew</a></div>';
+    } else if (d === 1 || d === 3 || d === 7) {
+      html = '<div class="sub-banner warn" role="status"><span>Your plan renews in <strong>' + d + (d === 1 ? ' day' : ' days') + '</strong> (' + fmtDay(currentSub().renewal) + ').</span><a class="btn btn-ghost btn-sm" href="#/subscription">View subscription</a></div>';
+    }
+    host.innerHTML = html;
+  }
+
+  function applyShopReadonly() {
+    var app = $('#app-view'); if (!app) return;
+    var on = !!(current && isShopExpired());
+    app.classList.toggle('shop-readonly', on);
+    app.title = on ? 'Subscription expired — view only. Renew to sell or edit.' : '';
+  }
+
+  function applyPaperSize() {
+    var paper = (data && data.receiptPaper) || '80';
+    document.body.classList.remove('paper-58', 'paper-80', 'paper-a4');
+    document.body.classList.add(paper === '58' ? 'paper-58' : paper === 'a4' ? 'paper-a4' : 'paper-80');
+  }
+
+  function totalStockValue() {
+    if (!data || !data.products) return 0;
+    return round2(data.products.reduce(function (s, p) {
+      var q = Number(p.stock) || 0, c = p.cost == null || p.cost === '' ? 0 : Number(p.cost) || 0;
+      return s + q * c;
+    }, 0));
+  }
+
+  function updateStockValueKpis() {
+    var v = totalStockValue();
+    if ($('#kpi-stock-value')) $('#kpi-stock-value').textContent = money(v);
+  }
+
+  function activeStaffCount() {
+    return (data && data.staff ? data.staff : []).filter(function (s) { return s.active !== false; }).length;
+  }
+
+  function planUsage() {
+    var plan = currentPlan();
+    return {
+      plan: plan,
+      products: (data && data.products ? data.products.length : 0),
+      maxProducts: plan.maxProducts,
+      users: activeStaffCount(),
+      maxUsers: plan.maxUsers
+    };
+  }
+
+  function limitMessage(kind) {
+    var u = planUsage(), max = kind === 'products' ? u.maxProducts : u.maxUsers;
+    var label = kind === 'products' ? 'products' : 'user accounts';
+    return 'Your plan allows ' + max + ' ' + label + '. Upgrade to add more.';
+  }
+
+  function checkPlanLimit(kind) {
+    if (isShopExpired()) { toast('Subscription expired — shop is read-only. Renew to make changes.', 'err'); return false; }
+    var u = planUsage(), max = kind === 'products' ? u.maxProducts : u.maxUsers;
+    var cur = kind === 'products' ? u.products : u.users;
+    if (max != null && max !== '' && cur >= max) {
+      var msg = limitMessage(kind);
+      toast(msg, 'err');
+      confirmAction({
+        title: 'Plan limit reached',
+        text: msg + ' Open Subscription to compare plans and upgrade.',
+        label: 'Go to Subscription',
+        cancel: 'Not now',
+        primary: true
+      }, function () { location.hash = '#/subscription'; });
+      return false;
+    }
+    return true;
+  }
+
+  // Wrap add product / staff
+  var addProdBtn = $('#add-product');
+  if (addProdBtn) {
+    addProdBtn.addEventListener('click', function (e) {
+      if (!checkPlanLimit('products')) { e.stopImmediatePropagation(); e.preventDefault(); }
+    }, true);
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#staff-add')) {
+      if (!checkPlanLimit('users')) { e.stopImmediatePropagation(); e.preventDefault(); }
+    }
+    if (e.target.closest('.app.shop-readonly .tile, .app.shop-readonly #take-payment, .app.shop-readonly #new-sale-btn')) {
+      e.preventDefault(); e.stopPropagation();
+      toast('Subscription expired — renew to sell or edit.', 'err');
+    }
+  }, true);
+
+  function appendProductsStockValue() {
+    var host = $('#products-kpis'); if (!host) return;
+    host.querySelectorAll('[data-stock-value-kpi]').forEach(function (n) { n.remove(); });
+    var el = document.createElement('div');
+    el.setAttribute('data-stock-value-kpi', '1');
+    el.innerHTML = kpiCard({ icon: ICON.profit, label: 'Total stock value', value: money(totalStockValue()), sub: 'Qty × purchase cost' });
+    while (el.firstChild) host.appendChild(el.firstChild);
+  }
+
+  function fillSubscriptionExtras() {
+    var u = planUsage();
+    var usage = $('#sub-usage');
+    if (usage) {
+      usage.innerHTML = '<div class="set-body"><h2 style="margin:0 0 8px;font-size:16px">Plan usage</h2>' +
+        '<p><span class="usage-pill">Products ' + u.products + ' / ' + fmtLimit(u.maxProducts) + '</span> ' +
+        '<span class="usage-pill">Users ' + u.users + ' / ' + fmtLimit(u.maxUsers) + '</span></p>' +
+        '<p class="hint" style="margin:8px 0 0">Limits come from your Super Admin plan. Blank limits mean unlimited.</p></div>';
+    }
+    var demo = $('#sub-demo-expire');
+    if (demo) {
+      var sub = currentSub(), expired = isShopExpired();
+      demo.innerHTML = '<div class="set-body"><h2 style="margin:0 0 8px;font-size:16px">Demo: expiry</h2>' +
+        '<p class="hint">Preview renew banners and read-only mode. Super Admin can also Mark expired on a business.</p>' +
+        '<div class="abd-actions" style="margin-top:8px">' +
+        '<button type="button" class="btn btn-outline btn-sm" id="demo-set-expired">' + (expired ? 'Clear expired (extend 14 days)' : 'Set shop expired') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" id="demo-set-remind-7">Remind in 7 days</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" id="demo-set-remind-3">Remind in 3 days</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" id="demo-set-remind-1">Remind in 1 day</button>' +
+        '</div><p class="muted" style="margin:8px 0 0">Current renewal: ' + (sub && sub.renewal ? fmtDay(sub.renewal) : '—') + '</p></div>';
+    }
+  }
+
+  // Hook into existing renders via MutationObserver-free post-route hooks already in patched route()
+  window.__tbAfterShopRoute = function () {
+    updateSubBanners();
+    applyShopReadonly();
+    applyPaperSize();
+    updateStockValueKpis();
+    if (currentRoute() === 'subscription') fillSubscriptionExtras();
+    if (currentRoute() === 'shop' && $('#shop-paper')) $('#shop-paper').value = (data && data.receiptPaper) || '80';
+  };
+
+  // Patch shop save to include paper (capture phase after handlers run value into DOM)
+  document.addEventListener('submit', function (e) {
+    if (e.target && e.target.id === 'shop-profile-form' && data && $('#shop-paper')) {
+      setTimeout(function () {
+        data.receiptPaper = $('#shop-paper').value || '80';
+        saveData();
+        applyPaperSize();
+      }, 30);
+    }
+  }, false);
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#demo-set-expired')) {
+      var S = adminStore(), sub = ensureSub(S, current);
+      if (isShopExpired()) sub.renewal = addDays(todayStr(), 14);
+      else sub.renewal = addDays(todayStr(), -1);
+      if (sub.renewal < todayStr()) sub.status = sub.plan === 'trial' ? 'trial' : 'overdue';
+      else sub.status = sub.plan === 'trial' ? 'trial' : 'active';
+      persistAdmin(S); renderSubscription(); toast(isShopExpired() ? 'Shop set to expired (read-only).' : 'Expiry cleared.');
+      return;
+    }
+    var rem = e.target.closest('#demo-set-remind-7, #demo-set-remind-3, #demo-set-remind-1');
+    if (rem) {
+      var days = rem.id.indexOf('7') >= 0 ? 7 : rem.id.indexOf('3') >= 0 ? 3 : 1;
+      var S2 = adminStore(), sub2 = ensureSub(S2, current);
+      sub2.renewal = addDays(todayStr(), days);
+      if (sub2.status === 'overdue' || sub2.status === 'suspended') sub2.status = sub2.plan === 'trial' ? 'trial' : 'active';
+      persistAdmin(S2); renderSubscription(); toast('Renewal set to ' + days + ' day(s) from today.');
+      return;
+    }
+    var cy = e.target.closest('#pub-cycle [data-cycle]');
+    if (cy) { pubCycle = cy.getAttribute('data-cycle') || 'monthly'; renderPublicPricing(); return; }
+    if (e.target.closest('#pub-theme')) {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', cur);
+      try { localStorage.setItem('trackbook_theme', cur); } catch (err) {}
+      return;
+    }
+    if (e.target.closest('#abd-expire') && typeof abdId !== 'undefined' && abdId) {
+      var S3 = adminStore(), sub3 = S3.subs[abdId];
+      if (!sub3) return;
+      sub3.renewal = addDays(todayStr(), -1);
+      if (sub3.status !== 'suspended') sub3.status = 'overdue';
+      if (!persistAdmin(S3)) return toast("Not saved.", 'err');
+      adminRefresh(); if (typeof openBizDetail === 'function') openBizDetail(abdId, true);
+      toast('Shop marked expired (renewal yesterday).');
+      return;
+    }
+  });
+
+  function renderAdminFrontPage(S) {
+    var fp = Object.assign({}, DEFAULT_FRONT, (S && S.frontPage) || {});
+    $('#afp-headline').value = fp.headline || '';
+    $('#afp-sub').value = fp.subheadline || '';
+    $('#afp-about').value = fp.about || '';
+    $('#afp-contact').value = fp.contact || '';
+    $('#afp-telegram').value = fp.telegram || '';
+    $('#afp-privacy').value = fp.privacy || DEFAULT_FRONT.privacy;
+    $('#afp-terms').value = fp.terms || DEFAULT_FRONT.terms;
+  }
+
+  if ($('#afp-form')) {
+    $('#afp-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var S = adminStore();
+      S.frontPage = {
+        headline: $('#afp-headline').value.trim() || DEFAULT_FRONT.headline,
+        subheadline: $('#afp-sub').value.trim() || DEFAULT_FRONT.subheadline,
+        about: $('#afp-about').value.trim() || DEFAULT_FRONT.about,
+        contact: $('#afp-contact').value.trim(),
+        telegram: $('#afp-telegram').value.trim(),
+        privacy: $('#afp-privacy').value.trim() || DEFAULT_FRONT.privacy,
+        terms: $('#afp-terms').value.trim() || DEFAULT_FRONT.terms
+      };
+      if (!persistAdmin(S)) return toast("Not saved.", 'err');
+      toast('Front page settings saved. Public site will show the new copy.');
+    });
+  }
+
+  if ($('#trial-form')) {
+    $('#trial-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var shop = $('#trial-shop').value.trim(), name = $('#trial-name').value.trim();
+      var email = normContact($('#trial-email').value), pass = $('#trial-pass').value;
+      var msg = $('#trial-msg');
+      if (!shop || !name || !email || !pass) return showMsg(msg, 'Please fill in every field.');
+      if (!validContact(email)) return showMsg(msg, CONTACT_HELP);
+      if (pass.length < 6) return showMsg(msg, 'Password needs at least 6 characters.');
+      var list = accounts();
+      if (list.some(function (a) { return normContact(a.contact) === email; })) return showMsg(msg, 'That email is already registered. Log in instead.');
+      var acc = { id: uid('biz'), business: shop, owner: name, contact: email, password: pass, createdAt: new Date().toISOString(), source: 'trial' };
+      list.push(acc);
+      if (!save(K.accounts, list)) return showMsg(msg, "Couldn't save your account.");
+      var S = adminStore();
+      ensureSub(S, acc);
+      var trial = planOf(S, 'trial');
+      S.subs[acc.id] = { plan: 'trial', status: 'trial', renewal: addDays(todayStr(), trial.trialDays || 7), everTrial: true, converted: false, note: 'Self-serve trial' };
+      persistAdmin(S);
+      signIn(acc);
+      toast('Welcome! Your free trial is active.');
+    });
+  }
+
+  // Print uses paper class already on body
+  var _printClick = $('#print-receipt');
+  if (_printClick) {
+    _printClick.addEventListener('click', function () { applyPaperSize(); }, true);
+  }
+
+  // Clear public scrub
+  var _scrub = typeof scrubShopDom === 'function' ? scrubShopDom : null;
+  // no-op
+
+  // Auth login link from public already uses #/login
+
+  // Patch featured plan cards
+  // (already in renderAdminPlans via featured class)
+
+  console.info('[TrackBook] scope finalize module ready');
+
+
   (function init() {
     var s = load(K.session, null);
     if (s && s.admin) { enterAdmin(); return; }
     var acc = s ? accounts().filter(function (a) { return a.id === s.accountId; })[0] : null;
     if (acc && isSuspended(acc.id)) { acc = null; }
     if (acc) signIn(acc);
-    else { if (s) del(K.session); $('#auth-view').hidden = false; setTab('login'); if ((location.hash || '').indexOf('#/admin') === 0) location.hash = ''; }
+    else {
+      if (s) del(K.session);
+      $('#app-view').hidden = true; $('#admin-view').hidden = true;
+      if (!location.hash || location.hash === '#') location.hash = '#/';
+      routePublic();
+    }
   })();
 })();
 </script>

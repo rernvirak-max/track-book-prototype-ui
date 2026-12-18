@@ -618,7 +618,10 @@
   dialog{width:min(480px, calc(100% - 28px)); max-height:90vh; overflow:auto; overscroll-behavior:contain; border-radius:18px; border:1px solid var(--line)}
   #product-dialog{width:min(680px, calc(100% - 28px))}
   #payment-dialog{width:min(640px, calc(100% - 28px))}
-  #receipt-dialog{width:min(520px, calc(100% - 28px))}
+  #receipt-dialog{width:min(460px, calc(100% - 28px))}
+  #receipt-dialog.paper-dlg-58{width:min(360px, calc(100% - 28px))}
+  #receipt-dialog.paper-dlg-80{width:min(460px, calc(100% - 28px))}
+  #receipt-dialog.paper-dlg-a4{width:min(640px, calc(100% - 28px))}
   #expense-dialog{width:min(580px, calc(100% - 28px))}
   #rate-dialog,#account-dialog,#forgot-dialog{width:min(500px, calc(100% - 28px))}
   #confirm-dialog{width:min(460px, calc(100% - 28px))}
@@ -650,8 +653,6 @@
   .receipt .tot{padding:1px 0}
   .receipt a.r-link{color:inherit; text-decoration:underline dotted; text-underline-offset:3px}
   .receipt a.r-link:hover{color:var(--primary)}
-  .receipt-actions{justify-content:space-between}
-  .receipt-actions #receipt-view-orders{margin-left:auto}
   @media (min-width: 1101px){ .rep-kpis{grid-template-columns:repeat(4, minmax(0,1fr))} }
   @media (max-width: 1100px){ .rep-grid{grid-template-columns:1fr} }
   @media (max-width: 700px){
@@ -675,7 +676,6 @@
     .row-2,.pay-grid{grid-template-columns:1fr}
     .pay-grid{gap:14px}
     .pay-left .pay-total strong{font-size:26px}
-    .receipt-actions{flex-wrap:wrap} .receipt-actions .btn{flex:1 1 auto}
   }
 
   /* ================= v3 cohesive polish ================= */
@@ -815,48 +815,68 @@
   .kpi .v.sm{white-space:normal}
 
 
-  /* ============ Receipt v4 ============ */
-  .receipt{font-family:var(--font, inherit); font-size:13.5px; color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:22px 22px 18px; background:var(--surface); box-shadow:0 1px 2px rgba(16,24,40,.04); font-variant-numeric:tabular-nums}
+  /* ============ Receipt v5 (thermal preview) ============ */
+  .receipt{font-family:var(--font, inherit); font-size:12.5px; line-height:1.35; color:var(--ink); border:1px solid #e6ebf2; border-radius:10px; padding:16px 14px 14px; background:#fff; box-shadow:0 8px 24px -18px rgba(15,58,95,.35); font-variant-numeric:tabular-nums}
+  html[data-theme="dark"] .receipt{background:#121a2c; border-color:#243149; color:#eef3ff}
   .receipt .c{text-align:center}
-  .rc-head{text-align:center; padding-bottom:14px}
-  .rc-logo{width:56px; height:56px; object-fit:contain; margin:0 auto 8px; display:block; border-radius:12px; background:#fff; border:1px solid #e6ebf2}
-  .rc-mono{width:44px; height:44px; margin:0 auto 8px; border-radius:12px; background:var(--primary); color:#fff; display:grid; place-items:center; font-size:19px; font-weight:800; letter-spacing:-.02em; box-shadow:0 6px 14px -8px rgba(10,99,224,.4)}
-  .receipt .rc-shop{font-size:18px; font-weight:750; letter-spacing:-.015em; margin:0 0 2px}
-  .rc-type{font-size:10.5px; font-weight:700; letter-spacing:.16em; color:var(--muted)}
-  .rc-meta{display:flex; justify-content:center; gap:10px; margin-top:8px; font-size:12.5px; color:var(--muted)}
+  .rc-stamp{display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 0 10px; text-align:center}
+  .rc-stamp-pill{display:inline-flex; align-items:center; justify-content:center; padding:3px 10px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; font-size:10.5px; font-weight:800; letter-spacing:.14em}
+  html[data-theme="dark"] .rc-stamp-pill{background:rgba(239,68,68,.16); border-color:rgba(239,68,68,.35); color:#fca5a5}
+  .rc-stamp-meta{font-size:11px; color:#64748b; line-height:1.4; max-width:28ch}
+  html[data-theme="dark"] .rc-stamp-meta{color:#94a3b8}
+  .rc-head{text-align:center; padding-bottom:10px}
+  .rc-logo{width:48px; height:48px; object-fit:contain; margin:0 auto 8px; display:block; border-radius:10px; background:#fff; border:1px solid #e6ebf2; padding:3px; box-sizing:border-box}
+  html[data-theme="dark"] .rc-logo{background:#182236; border-color:#243149}
+  .receipt .rc-shop{font-size:15px; font-weight:750; letter-spacing:-.015em; margin:0 0 2px}
+  .rc-type{font-size:10px; font-weight:700; letter-spacing:.14em; color:var(--muted); margin-top:6px}
+  .rc-meta{display:flex; justify-content:center; flex-wrap:wrap; gap:6px 10px; margin-top:6px; font-size:11.5px; color:var(--muted)}
   .rc-meta strong{color:var(--ink); font-weight:700}
-  .receipt .void-flag{margin:0 0 12px; padding:7px 10px; text-align:center; font-weight:800; font-size:14px; letter-spacing:.22em; color:#b91c1c; border:2px solid #dc2626; border-radius:8px; background:#fef2f2}
-  .receipt.is-voided .rc-grand .rc-usd span:last-child{text-decoration:line-through}
-  .rc-cols{display:flex; justify-content:space-between; padding:8px 0 6px; border-top:1px dashed #c7cfd6; border-bottom:1px dashed #c7cfd6; font-size:10.5px; font-weight:700; letter-spacing:.1em; color:#7a8591}
-  .rc-item{display:flex; justify-content:space-between; gap:14px; padding:9px 0; border-bottom:1px dashed #e3e8ee}
+  .receipt .void-flag{display:none}
+  .receipt.is-voided .rc-grand .rc-usd span:last-child{text-decoration:line-through; text-decoration-thickness:1.5px; color:#94a3b8; font-size:16px; font-weight:700}
+  .receipt.is-voided .rc-grand .rc-khr span:last-child{text-decoration:line-through; color:#94a3b8}
+  html[data-theme="dark"] .receipt.is-voided .rc-grand .rc-usd span:last-child,
+  html[data-theme="dark"] .receipt.is-voided .rc-grand .rc-khr span:last-child{color:#64748b}
+  .rc-cols{display:flex; justify-content:space-between; padding:7px 0 5px; border-top:1px dashed #94a3b8; border-bottom:1px dashed #94a3b8; font-size:10px; font-weight:700; letter-spacing:.1em; color:#7a8591}
+  .rc-item{display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px dashed #e3e8ee}
   .rc-item:last-child{border-bottom:0}
   .rc-it-main{min-width:0}
-  .rc-it-name{font-weight:650; line-height:1.3; overflow-wrap:anywhere}
+  .rc-it-name{font-weight:650; font-size:12.5px; line-height:1.3; overflow-wrap:anywhere}
   .receipt a.r-link{color:inherit; text-decoration:none}
-  .receipt a.r-link:hover{color:var(--primary); text-decoration:underline dotted; text-underline-offset:3px}
-  .rc-it-sub{margin-top:2px; font-size:12px; color:var(--muted)}
-  .rc-code{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:11.5px}
-  .rc-it-amt{font-weight:650; white-space:nowrap; text-align:right}
-  .rc-totals{padding:8px 0 6px; border-top:1px dashed #c7cfd6}
-  .rc-kv{display:flex; justify-content:space-between; gap:12px; padding:3px 0; font-size:13px}
+  .receipt a.r-link:hover{color:#0a63e0; text-decoration:underline dotted; text-underline-offset:3px}
+  .rc-it-sub{margin-top:2px; font-size:11px; color:var(--muted)}
+  .rc-code{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:10.5px}
+  .rc-it-amt{font-weight:650; white-space:nowrap; text-align:right; font-size:12.5px}
+  .rc-it-amt .was{display:block; font-size:10.5px; color:#94a3b8; text-decoration:line-through; font-weight:500}
+  .rc-totals{padding:7px 0 4px; border-top:1px dashed #c7cfd6}
+  .rc-kv{display:flex; justify-content:space-between; gap:12px; padding:2px 0; font-size:12.5px}
   .rc-kv > span:first-child{color:var(--muted)}
   .rc-kv > span:last-child{font-weight:600; text-align:right; white-space:nowrap}
-  .rc-kv small{font-weight:500; color:var(--muted); font-size:11.5px}
-  .rc-disc > span:last-child{color:var(--pos)}
-  .rc-disc > span:first-child{color:var(--pos)}
-  .rc-grand{margin:6px 0 10px; padding:10px 14px; border-radius:11px; background:#eef7f4; border:1px solid #cfe6df}
+  .rc-kv small{font-weight:500; color:var(--muted); font-size:10.5px}
+  .rc-disc > span:last-child,.rc-disc > span:first-child{color:#0a63e0}
+  .rc-grand{margin:8px 0 10px; padding:10px 12px; border-radius:10px; background:#f5f9ff; border:1px solid #e6ebf2}
+  html[data-theme="dark"] .rc-grand{background:rgba(10,99,224,.12); border-color:#243149}
   .rc-grand .rc-usd{align-items:baseline}
-  .rc-grand .rc-usd > span:first-child{color:var(--primary-ink); font-weight:700; font-size:13.5px}
-  .rc-grand .rc-usd > span:last-child{font-size:21px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
-  .rc-grand .rc-khr > span:first-child{color:var(--primary-ink); font-weight:650}
-  .rc-grand .rc-khr > span:last-child{color:var(--primary-ink); font-weight:750; font-size:14.5px}
-  .rc-pay{padding:8px 0 4px; border-top:1px dashed #c7cfd6}
+  .rc-grand .rc-usd > span:first-child{color:#0b1f5c; font-weight:700; font-size:12.5px}
+  html[data-theme="dark"] .rc-grand .rc-usd > span:first-child{color:#cbd5e1}
+  .rc-grand .rc-usd > span:last-child{font-size:18px; font-weight:800; letter-spacing:-.02em; color:#0b1f5c}
+  html[data-theme="dark"] .rc-grand .rc-usd > span:last-child{color:#eef3ff}
+  .rc-grand .rc-khr > span:first-child{color:#64748b; font-weight:600; font-size:12px}
+  .rc-grand .rc-khr > span:last-child{color:#0a63e0; font-weight:700; font-size:13px}
+  .rc-pay{padding:7px 0 2px; border-top:1px dashed #c7cfd6}
   .rc-pay .rc-kv:first-child > span:last-child{display:inline-flex}
-  .rc-foot{margin-top:8px; padding-top:12px; border-top:1px dashed #c7cfd6; text-align:center}
-  .rc-count{font-size:12px; color:var(--muted)}
-  .rc-thanks{margin-top:4px; font-weight:650; font-size:13.5px}
-  .rc-thanks.void{color:#b91c1c; font-weight:600; font-size:12.5px}
-  .rc-ref{margin-top:6px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:11px; letter-spacing:.12em; color:#98a2ad}
+  .rc-foot{margin-top:6px; padding-top:10px; border-top:1px dashed #c7cfd6; text-align:center}
+  .rc-count{font-size:11.5px; color:var(--muted)}
+  .rc-thanks{margin-top:4px; font-weight:650; font-size:12.5px}
+  .rc-ref{margin-top:6px; font-size:10.5px; letter-spacing:.08em; color:#98a2ad}
+  .receipt-actions{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .receipt-actions .rc-act-left,.receipt-actions .rc-act-right{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .receipt-actions .rc-act-right{margin-left:auto}
+  .receipt-actions .btn{white-space:nowrap}
+  @media (max-width:640px){
+    .receipt-actions{flex-direction:column; align-items:stretch}
+    .receipt-actions .rc-act-left,.receipt-actions .rc-act-right{width:100%; margin-left:0; flex-direction:column}
+    .receipt-actions .btn,.receipt-actions a.btn{width:100%; justify-content:center}
+  }
 
   /* ---------- Print receipt ---------- */
   /* ===== v5: settings ===== */
@@ -1303,8 +1323,8 @@
   html[data-theme="dark"] .rc-totals,
   html[data-theme="dark"] .rc-pay,
   html[data-theme="dark"] .rc-foot{ border-color:#2A4270; }
-  html[data-theme="dark"] .rc-grand{ background:rgba(59,140,255,.14); border-color:#1E3356; }
-  html[data-theme="dark"] .rc-mono,
+  html[data-theme="dark"] .rc-grand{ background:rgba(10,99,224,.14); border-color:#243149; }
+  html[data-theme="dark"] .rc-logo,
   html[data-theme="dark"] .sp-mono,
   html[data-theme="dark"] .done-badge{ background:#3b8cff; color:#fff; }
   html[data-theme="dark"] .filter-pill,
@@ -1696,9 +1716,9 @@
     #receipt-dialog::backdrop{display:none !important; background:transparent !important}
     #receipt-dialog .dlg{padding:0 !important}
     #receipt-dialog .dlg-head,#receipt-dialog .done-badge,#receipt-dialog .dlg-foot,#receipt-dialog .receipt-actions{display:none !important}
-    #print-area{position:static !important; max-width:100%; margin:0 auto; padding:0}
+    #print-area{position:static !important; max-width:100%; width:auto !important; margin:0 auto; padding:0 !important; background:transparent !important; display:block !important; border-radius:0 !important}
     .receipt{break-inside:avoid; page-break-inside:avoid; border:0; box-shadow:none; border-radius:0; padding:0}
-    .rc-grand,.rc-mono,.void-flag{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .rc-grand,.rc-stamp-pill,.rc-logo{-webkit-print-color-adjust:exact; print-color-adjust:exact}
     .receipt a.r-link{text-decoration:none; color:inherit}
     body.print-invoice #saas-invoice-dialog[open]{position:static !important; display:block !important; width:100% !important; max-width:none !important; height:auto !important; max-height:none !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; background:#fff !important; overflow:visible !important; inset:auto !important}
     body.print-invoice #saas-invoice-dialog::backdrop{display:none !important}
@@ -1727,7 +1747,7 @@
     html[data-theme="dark"] dialog{
       background:#fff !important; color:#0b1f5c !important;
     }
-    html[data-theme="dark"] .rc-grand{ background:#eef7f4 !important; border-color:#cfe6df !important; color:#0b1f5c !important; }
+    html[data-theme="dark"] .rc-grand{ background:#f5f9ff !important; border-color:#e6ebf2 !important; color:#0b1f5c !important; }
     html[data-theme="dark"] .brand-logo,
     html[data-theme="dark"] .top-logo,
     html[data-theme="dark"] .auth-logo,
@@ -3406,9 +3426,17 @@
   html[data-theme="dark"] .usage-pill{background:rgba(10,99,224,.18); color:#8ec2ff; border-color:rgba(10,99,224,.35)}
   .st-badge.cancel{background:#fef2f2; color:#b91c1c}
   html[data-theme="dark"] .st-badge.cancel{background:rgba(239,68,68,.18); color:#fca5a5}
-  body.paper-58 #print-area{width:58mm}
-  body.paper-80 #print-area{width:80mm}
-  body.paper-a4 #print-area{width:180mm; max-width:100%}
+  body.paper-58 #print-area .receipt{width:100%; max-width:58mm}
+  body.paper-80 #print-area .receipt{width:100%; max-width:80mm}
+  body.paper-a4 #print-area .receipt{width:100%; max-width:180mm}
+  #print-area{width:100%; margin:0; padding:16px 14px 18px; border-radius:14px; background:#e2e8f0; display:flex; justify-content:center; align-items:flex-start; box-sizing:border-box}
+  html[data-theme="dark"] #print-area{background:#0b1220}
+  #print-area .receipt{margin:0 auto; width:100%; max-width:80mm; box-sizing:border-box}
+  #receipt-dialog.paper-dlg-58 .receipt-actions{flex-direction:column; align-items:stretch}
+  #receipt-dialog.paper-dlg-58 .receipt-actions .rc-act-left,
+  #receipt-dialog.paper-dlg-58 .receipt-actions .rc-act-right{width:100%; margin-left:0; flex-direction:column}
+  #receipt-dialog.paper-dlg-58 .receipt-actions .btn,
+  #receipt-dialog.paper-dlg-58 .receipt-actions a.btn{width:100%; justify-content:center}
   @page paper58{size:58mm auto; margin:2mm}
   @page paper80{size:80mm auto; margin:3mm}
   @page paperA4{size:A4; margin:12mm}
@@ -4543,10 +4571,14 @@
     <div class="done-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></div>
     <div id="print-area"></div>
     <div class="dlg-actions dlg-foot receipt-actions">
-      <button class="btn btn-outline" type="button" id="print-receipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>Reprint receipt</button>
-      <button class="btn btn-outline" type="button" id="download-receipt-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download PDF</button>
-      <a class="btn btn-ghost" id="receipt-view-orders" href="#/orders">View in Orders →</a>
-      <button class="btn btn-primary" type="button" id="receipt-primary">New sale</button>
+      <div class="rc-act-left">
+        <button class="btn btn-outline" type="button" id="print-receipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>Reprint receipt</button>
+        <button class="btn btn-outline" type="button" id="download-receipt-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download PDF</button>
+        <a class="btn btn-ghost" id="receipt-view-orders" href="#/orders">View in Orders →</a>
+      </div>
+      <div class="rc-act-right">
+        <button class="btn btn-primary" type="button" id="receipt-primary">Close</button>
+      </div>
     </div>
   </div>
 </dialog>
@@ -6747,12 +6779,30 @@
   });
 
   /* ================= receipt ================= */
+  function trackbookLogoUrl() {
+    var el = document.querySelector('img.brand-logo');
+    return el && el.getAttribute('src') ? el.getAttribute('src') : '';
+  }
+  function receiptLogoUrl() {
+    var shop = (typeof shopLogoUrl === 'function' && shopLogoUrl()) || '';
+    return shop || trackbookLogoUrl() || '';
+  }
   function receiptHtml(o) {
     var r = orderRate(o), v = isVoid(o), n = itemCount(o);
     var payLabel = canonPay(o.payment) === 'ABA / KHQR' ? 'ABA / KHQR' : o.payment;
-    var mono = esc((String(current.business || 'S').trim().charAt(0) || 'S').toUpperCase());
-    var logo = (typeof shopLogoUrl === 'function' && shopLogoUrl()) || '';
-    var headMark = logo ? '<img class="rc-logo" src="' + logo + '" alt="">' : '<div class="rc-mono" aria-hidden="true">' + mono + '</div>';
+    var logo = receiptLogoUrl();
+    var headMark = logo ? '<img class="rc-logo" src="' + logo + '" alt="">' : '';
+    var stamp = '';
+    if (v) {
+      var label = 'CANCELLED';
+      var when = o.cancelledAt || o.voidedAt;
+      var metaBits = [];
+      if (when) metaBits.push(fmtDateTime(when));
+      if (o.cancelReason) metaBits.push(esc(o.cancelReason));
+      if (o.cancelledBy) metaBits.push('by ' + esc(o.cancelledBy));
+      stamp = '<div class="rc-stamp"><span class="rc-stamp-pill">' + label + '</span>' +
+        (metaBits.length ? '<div class="rc-stamp-meta">' + metaBits.join(' · ') + '</div>' : '') + '</div>';
+    }
     var items = o.items.map(function (it) {
       var gross = round2(it.qty * it.price), disc = it.lineDisc || 0, net = disc ? round2(gross - disc) : (it.lineTotal != null ? it.lineTotal : gross);
       return '<div class="rc-item"><div class="rc-it-main"><div class="rc-it-name"><a class="r-link" href="' + link('products', { search: it.code || it.name, src: 'Receipt #' + o.number }) + '">' + esc(it.name) + '</a></div>' +
@@ -6764,8 +6814,7 @@
       (o.cashKhr ? '<div class="rc-kv"><span>KHR received</span><span>' + khrStr(o.cashKhr) + '</span></div>' : '') +
       '<div class="rc-kv"><span>Change</span><span>' + money(o.change || 0) + ' <small>(' + khrStr(khr(o.change || 0, r)) + ')</small></span></div>' : '';
     var who = (o.customer ? '<div class="rc-kv"><span>Customer</span><span>' + esc(o.customer) + '</span></div>' : '') + (o.note ? '<div class="rc-kv"><span>Note</span><span>' + esc(o.note) + '</span></div>' : '');
-    return '<div class="receipt' + (v ? ' is-voided' : '') + '">' +
-      (v ? '<div class="void-flag">' + (o.status === 'cancelled' ? 'CANCELLED' : 'VOIDED') + '</div>' : '') +
+    return '<div class="receipt' + (v ? ' is-voided' : '') + '">' + stamp +
       '<div class="rc-head">' + headMark + '<h3 class="rc-shop">' + esc(current.business) + '</h3>' + rcContact() +
         '<div class="rc-type">SALES RECEIPT</div><div class="rc-meta"><strong>#' + o.number + '</strong><span>' + fmtDateTime(o.createdAt) + '</span></div></div>' +
       '<div class="rc-cols"><span>ITEM</span><span>AMOUNT</span></div>' +
@@ -6777,14 +6826,22 @@
       '<div class="rc-pay">' + who + '<div class="rc-kv"><span>Payment method</span><span>' + esc(payLabel) + '</span></div>' + cash +
         '<div class="rc-kv rc-rate"><span>Exchange rate</span><span>' + rateStr(r) + '</span></div></div>' +
       '<div class="rc-foot"><div class="rc-count">' + n + (n === 1 ? ' item' : ' items') + '</div>' +
-        (v ? '<div class="rc-thanks void">' + (o.status === 'cancelled' ? 'Cancelled' : 'Voided') + ' on ' + fmtDateTime(o.cancelledAt || o.voidedAt) + (o.cancelReason ? ' · ' + esc(o.cancelReason) : '') + '</div>' : '<div class="rc-thanks">' + esc(shopFooter()) + '</div>') +
+        (v ? '' : '<div class="rc-thanks">' + esc(shopFooter()) + '</div>') +
         '<div class="rc-ref">REF · #' + o.number + '</div></div></div>';
+  }
+  function syncReceiptDialogPaper() {
+    var dlg = $('#receipt-dialog'); if (!dlg) return;
+    var paper = (data && data.receiptPaper) || '80';
+    dlg.classList.remove('paper-dlg-58', 'paper-dlg-80', 'paper-dlg-a4');
+    dlg.classList.add(paper === '58' ? 'paper-dlg-58' : paper === 'a4' ? 'paper-dlg-a4' : 'paper-dlg-80');
   }
   function showReceipt(id, justSaved) {
     var o = data.orders.filter(function (x) { return x.id === id; })[0]; if (!o) return;
     receiptJustSaved = !!justSaved;
     $('#receipt-title').textContent = justSaved ? 'Sale saved' : 'Receipt #' + o.number;
     $('.done-badge').hidden = !justSaved;
+    if (typeof applyPaperSize === 'function') applyPaperSize();
+    syncReceiptDialogPaper();
     $('#print-area').innerHTML = receiptHtml(o);
     $('#receipt-primary').textContent = justSaved ? 'New sale' : 'Close';
     $('#receipt-view-orders').href = link('orders', { q: String(o.number), hl: String(o.number), src: 'Receipt #' + o.number });
@@ -6890,7 +6947,7 @@
     $('#orders-body').innerHTML = list.map(function (o) {
       var v = isVoid(o), hl = ordF.hl && String(o.number) === ordF.hl, lab = canonPay(o.payment) || o.payment;
       var extra = (o.customer || o.note) ? '<span class="sub">' + esc([o.customer, o.note].filter(Boolean).join(' · ')) + '</span>' : '';
-      return '<tr class="' + (v ? 'is-voided' : '') + (hl ? ' row-hl' : '') + '"><td><span class="ord-no">#' + o.number + '</span>' + extra + '</td><td>' + fmtDateTime(o.createdAt) + '</td><td><span class="pay-pill" style="--c:' + (PAYC[lab] || PAYC[o.payment] || '#64748b') + '">' + esc(lab) + '</span></td><td data-label="Status">' + (v ? '<span class="st-badge void">Voided</span>' : '<span class="st-badge done">Completed</span>') + '</td><td class="r" data-label="Items">' + itemCount(o) + '</td><td class="r" data-label="Discount">' + (o.discount > 0 ? '<span style="color:var(--pos)">−' + money(o.discount) + '</span>' : '<span class="muted">—</span>') + '</td><td class="r amt' + (v ? ' voided' : '') + '"><strong>' + money(o.total) + '</strong></td>' +
+      return '<tr class="' + (v ? 'is-voided' : '') + (hl ? ' row-hl' : '') + '"><td><span class="ord-no">#' + o.number + '</span>' + extra + '</td><td>' + fmtDateTime(o.createdAt) + '</td><td><span class="pay-pill" style="--c:' + (PAYC[lab] || PAYC[o.payment] || '#64748b') + '">' + esc(lab) + '</span></td><td data-label="Status">' + (v ? '<span class="st-badge cancel">Cancelled</span>' : '<span class="st-badge done">Completed</span>') + '</td><td class="r" data-label="Items">' + itemCount(o) + '</td><td class="r" data-label="Discount">' + (o.discount > 0 ? '<span style="color:var(--pos)">−' + money(o.discount) + '</span>' : '<span class="muted">—</span>') + '</td><td class="r amt' + (v ? ' voided' : '') + '"><strong>' + money(o.total) + '</strong></td>' +
         '<td class="r"><span class="acts"><button class="btn btn-outline btn-sm" type="button" data-receipt="' + o.id + '">Receipt</button>' + (v || !can('cancelOrder') ? '' : '<button class="btn btn-danger btn-sm" type="button" data-cancel="' + o.id + '">Cancel order</button>') + '</span></td></tr>';
     }).join('');
     $('#orders-empty').hidden = list.length > 0;
@@ -6921,7 +6978,7 @@
     confirmAction({ title: 'Cancel order #' + o.number + '?', text: 'The ' + money(o.total) + ' sale will be cancelled, items go back into stock, and it will no longer count in Sales, COGS, or Profit. Whole order only — no partial refunds.', label: 'Cancel order', cancel: 'Keep order', reason: true }, function (reason) {
       var ok = commit(function () {
         var ord = data.orders.filter(function (x) { return x.id === o.id; })[0];
-        ord.status = 'cancelled'; ord.cancelledAt = new Date().toISOString(); ord.cancelReason = reason || '';
+        ord.status = 'cancelled'; ord.cancelledAt = new Date().toISOString(); ord.cancelReason = reason || ''; ord.cancelledBy = (current && (current.owner || current.name || current.contact)) || 'Owner';
         if (!ord.voidedAt) ord.voidedAt = ord.cancelledAt;
         ord.items.forEach(function (it) { var p = product(it.productId); if (p) p.stock += it.qty; });
       });
@@ -9325,6 +9382,7 @@
     var paper = (data && data.receiptPaper) || '80';
     document.body.classList.remove('paper-58', 'paper-80', 'paper-a4');
     document.body.classList.add(paper === '58' ? 'paper-58' : paper === 'a4' ? 'paper-a4' : 'paper-80');
+    if (typeof syncReceiptDialogPaper === 'function') syncReceiptDialogPaper();
   }
 
   function totalStockValue() {

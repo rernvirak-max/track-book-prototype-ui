@@ -1425,6 +1425,26 @@
   .was{text-decoration:line-through; color:var(--muted); font-weight:550; margin-right:6px}
   .sale-sum{background:var(--primary-soft); border:1px solid var(--line); border-radius:12px; padding:12px 14px}
   .due-khr{font-size:20px !important; font-weight:800 !important; color:var(--primary) !important; text-align:right}
+  .cash-due{display:grid; gap:4px; margin:0 0 10px; padding:10px 12px; border-radius:12px; background:#f5f9ff; border:1px solid #e6ebf2}
+  html[data-theme="dark"] .cash-due{background:rgba(10,99,224,.12); border-color:#243149}
+  .cash-due-row{display:flex; justify-content:space-between; gap:10px; font-size:13px}
+  .cash-due-row span{color:var(--muted)}
+  .cash-due-row strong{font-variant-numeric:tabular-nums; color:#0b1f5c}
+  html[data-theme="dark"] .cash-due-row strong{color:#eef3ff}
+  .quick-khr{margin-top:6px}
+  .quick-khr button{font-size:12.5px}
+  .change{display:grid; gap:4px; margin-top:10px; padding:10px 12px; border-radius:12px; background:#f8fafc; border:1px solid #e6ebf2}
+  .change.short{background:#fef2f2; border-color:#fecaca}
+  .change .chg-right{display:flex; flex-direction:column; align-items:flex-end; gap:2px}
+  .chg-note{font-size:11.5px; color:#64748b; line-height:1.35}
+  html[data-theme="dark"] .change{background:#152038; border-color:#243149}
+  html[data-theme="dark"] .chg-note{color:#94a3b8}
+  .sub-banner.limit{background:#eef5ff; border:1px solid #d6e6ff; color:#0a4fc0}
+  html[data-theme="dark"] .sub-banner.limit{background:rgba(10,99,224,.14); border-color:rgba(10,99,224,.35); color:#8ec2ff}
+  .sub-banner.over{background:#fff7ed; border:1px solid #fed7aa; color:#9a3412}
+  html[data-theme="dark"] .sub-banner.over{background:rgba(251,146,60,.12); border-color:rgba(251,146,60,.35); color:#fdba74}
+  .tag.overlimit,.st-badge.overlimit{background:#fff7ed; color:#c2410c; border:1px solid #fed7aa; font-size:11px; font-weight:750; padding:2px 8px; border-radius:999px; margin-left:6px; vertical-align:middle}
+  html[data-theme="dark"] .tag.overlimit,html[data-theme="dark"] .st-badge.overlimit{background:rgba(251,146,60,.16); color:#fdba74; border-color:rgba(251,146,60,.35)}
   .cash-duo{display:grid; grid-template-columns:1fr 1fr; gap:8px; min-width:0}
   .cash-duo .field{min-width:0}
   #pay-customer,#pay-note{width:100%}
@@ -4542,6 +4562,10 @@
         <label><input type="radio" name="method" value="Bank transfer"><span>Bank transfer<small>From a bank app</small></span></label>
       </fieldset>
       <div class="cash-box" id="cash-box">
+        <div class="cash-due" id="cash-due" aria-live="polite">
+          <div class="cash-due-row"><span>Amount due (USD)</span><strong id="cash-due-usd">$0.00</strong></div>
+          <div class="cash-due-row"><span>Amount due (KHR)</span><strong id="cash-due-khr">0 ៛</strong></div>
+        </div>
         <div class="cash-duo">
           <div class="field"><label for="cash-received">USD received <span class="opt">(optional)</span></label>
             <input class="cash-input" id="cash-received" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off">
@@ -4550,11 +4574,22 @@
             <input class="cash-input" id="cash-khr" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
           </div>
         </div>
-        <span class="hint">Leave both empty if the customer paid the exact amount. Change is the combined tender minus the total.</span>
-        <div class="quick-cash" id="quick-cash" role="group" aria-label="Quick cash amounts">
-          <button type="button" data-cash="exact">Exact</button><button type="button" data-cash="5">$5</button><button type="button" data-cash="10">$10</button><button type="button" data-cash="20">$20</button><button type="button" data-cash="50">$50</button><button type="button" data-cash="100">$100</button>
+        <span class="hint">Enter USD, KHR, or both. Leave empty for exact payment. Change uses the shop rate; KHR change rounds to the nearest 100៛.</span>
+        <div class="quick-cash" id="quick-cash" role="group" aria-label="Quick USD amounts">
+          <button type="button" data-cash="exact">Exact $</button><button type="button" data-cash="5">$5</button><button type="button" data-cash="10">$10</button><button type="button" data-cash="20">$20</button><button type="button" data-cash="50">$50</button><button type="button" data-cash="100">$100</button>
         </div>
-        <div class="change" id="cash-change-row" hidden><span id="cash-change-label">Change to give back</span><span class="chg-right"><strong id="cash-change">$0.00</strong><small id="cash-change-khr"></small></span></div>
+        <div class="quick-cash quick-khr" id="quick-khr" role="group" aria-label="Quick KHR amounts">
+          <button type="button" data-cash-khr="exact">Exact ៛</button>
+          <button type="button" data-cash-khr="10000">10,000៛</button>
+          <button type="button" data-cash-khr="20000">20,000៛</button>
+          <button type="button" data-cash-khr="50000">50,000៛</button>
+          <button type="button" data-cash-khr="100000">100,000៛</button>
+        </div>
+        <div class="change" id="cash-change-row" hidden>
+          <span id="cash-change-label">Change due</span>
+          <span class="chg-right"><strong id="cash-change">$0.00</strong><small id="cash-change-khr"></small></span>
+          <span class="chg-note" id="cash-change-note" hidden>KHR change rounded to the nearest 100៛ (no coins below 100).</span>
+        </div>
       </div>
       <div class="notice warn" id="verify-note" hidden><span id="verify-text">Check your banking app and make sure the money has arrived before you continue.</span></div>
             <p class="msg bad" id="payment-msg" role="alert" hidden></p>
@@ -4960,6 +4995,19 @@
   function orderRate(o) { return validRate(o.exchangeRateKhr) ? Number(o.exchangeRateKhr) : DEFAULT_RATE; }
   function khr(usd, rate) { return Math.round((Number(usd) || 0) * rate); }
   function khrStr(n) { return Math.round(Number(n) || 0).toLocaleString('en-US') + ' ៛'; }
+  function roundKhr100(n) { return Math.round((Number(n) || 0) / 100) * 100; }
+  function cashChange(ten, dueUsd, rate) {
+    rate = rate || shopRate() || DEFAULT_RATE;
+    var due = Number(dueUsd) || 0;
+    if (ten.empty) return { changeUsd: 0, changeKhr: 0, rounded: false, short: false, still: 0 };
+    if (ten.bad || isNaN(ten.total)) return { changeUsd: 0, changeKhr: 0, rounded: false, short: true, still: due };
+    var diff = round2(ten.total - due);
+    if (diff < 0) return { changeUsd: round2(-diff), changeKhr: khr(-diff, rate), rounded: false, short: true, still: round2(-diff) };
+    var changeUsd = diff;
+    var rawKhr = changeUsd * rate;
+    var changeKhr = roundKhr100(rawKhr);
+    return { changeUsd: changeUsd, changeKhr: changeKhr, rounded: Math.abs(changeKhr - rawKhr) >= 0.5, short: false, still: 0 };
+  }
   function rateStr(rate) { return '$1 = ' + Number(rate).toLocaleString('en-US') + ' ៛'; }
   function uid(p) { return p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function pad(n) { return String(n).padStart(2, '0'); }
@@ -5581,15 +5629,19 @@
       orderDisc: t.orderDisc,
       total: t.total,
       totalKhr: khr(t.total, rate),
-      pay: {
-        method: canonPay(method),
-        usd: ten.usd, khr: ten.khr,
-        tendered: ten.empty ? t.total : ten.total,
-        change: ten.empty ? 0 : (isNaN(ten.total) ? null : round2(ten.total - t.total)),
-        short: !ten.empty && !ten.bad && ten.total < t.total,
-        customer: ($('#pay-customer') && $('#pay-customer').value || '').trim(),
-        note: ($('#pay-note') && $('#pay-note').value || '').trim()
-      },
+      pay: (function () {
+        var ch = cashChange(ten, t.total, rate);
+        return {
+          method: canonPay(method),
+          usd: ten.usd, khr: ten.khr,
+          tendered: ten.empty ? t.total : ten.total,
+          change: ten.empty ? 0 : (ch.short ? null : ch.changeUsd),
+          changeKhr: ten.empty ? 0 : (ch.short ? null : ch.changeKhr),
+          short: !ten.empty && !ten.bad && ten.total < t.total,
+          customer: ($('#pay-customer') && $('#pay-customer').value || '').trim(),
+          note: ($('#pay-note') && $('#pay-note').value || '').trim()
+        };
+      })(),
       paid: posPaid
     };
   }
@@ -6683,28 +6735,39 @@
   /* ================= payment ================= */
   function payMethod() { return $('input[name="method"]:checked').value; }
   function updatePay() {
-    var m = payMethod(), cash = m === 'Cash', t = cartTotals(), ten = cashTender();
+    var m = payMethod(), cash = m === 'Cash', t = cartTotals(), ten = cashTender(), rate = shopRate();
     $('#cash-box').hidden = !cash; $('#verify-note').hidden = cash;
     $('#confirm-sale').textContent = cash ? 'Complete sale' : 'Confirm payment received';
+    if ($('#cash-due-usd')) $('#cash-due-usd').textContent = money(t.total);
+    if ($('#cash-due-khr')) $('#cash-due-khr').textContent = khrStr(khr(t.total, rate));
     if (!cash) {
       var label = m === 'Card' ? 'card payment' : (canonPay(m) === 'ABA / KHQR' ? 'ABA / KHQR payment' : 'bank transfer');
       $('#verify-text').textContent = m === 'Card'
         ? 'Confirm the card payment of ' + money(t.total) + ' was approved before you continue.'
         : 'Check your banking app and make sure the ' + label + ' of ' + money(t.total) + ' has arrived before you continue.';
     }
-    var row = $('#cash-change-row'), pm = $('#payment-msg');
+    var row = $('#cash-change-row'), pm = $('#payment-msg'), note = $('#cash-change-note');
     var covered = ten.empty || (!ten.bad && ten.total >= t.total);
     if (pm && !pm.hidden && pm.getAttribute('data-kind') === 'short') {
       if (!cash || covered) { showMsg(pm, ''); pm.removeAttribute('data-kind'); }
-      else showMsg(pm, 'The amount received (' + money(ten.total) + ') is less than the total (' + money(t.total) + ').');
+      else showMsg(pm, 'The amount received (' + money(ten.total) + ') is less than the total (' + money(t.total) + '). Enter more USD and/or KHR.');
     } else if (pm && !pm.hidden && (!cash || covered)) showMsg(pm, '');
-    if (!cash || ten.bad || ten.empty) { row.hidden = true; publishPos(); return; }
+    if (!cash || ten.bad || ten.empty) { row.hidden = true; if (note) note.hidden = true; publishPos(); return; }
     row.hidden = false;
-    var diff = round2(ten.total - t.total);
-    if (diff >= 0) { row.classList.remove('short'); $('#cash-change-label').textContent = 'Change due'; }
-    else { row.classList.add('short'); $('#cash-change-label').textContent = 'Still to pay'; diff = round2(t.total - ten.total); }
-    $('#cash-change').textContent = money(diff);
-    $('#cash-change-khr').textContent = khrStr(khr(diff, shopRate()));
+    var ch = cashChange(ten, t.total, rate);
+    if (ch.short) {
+      row.classList.add('short');
+      $('#cash-change-label').textContent = 'Still to pay';
+      $('#cash-change').textContent = money(ch.still);
+      $('#cash-change-khr').textContent = khrStr(khr(ch.still, rate));
+      if (note) note.hidden = true;
+    } else {
+      row.classList.remove('short');
+      $('#cash-change-label').textContent = 'Change due';
+      $('#cash-change').textContent = money(ch.changeUsd);
+      $('#cash-change-khr').textContent = khrStr(ch.changeKhr);
+      if (note) note.hidden = !ch.rounded;
+    }
     publishPos();
   }
   $('#charge-btn').addEventListener('click', function () {
@@ -6728,7 +6791,14 @@
     var b = e.target.closest('[data-cash]'); if (!b) return;
     var v = b.getAttribute('data-cash');
     $('#cash-received').value = v === 'exact' ? cartTotals().total.toFixed(2) : v;
-    if ($('#cash-khr')) $('#cash-khr').value = '';
+    updatePay();
+  });
+  if ($('#quick-khr')) $('#quick-khr').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cash-khr]'); if (!b) return;
+    var v = b.getAttribute('data-cash-khr');
+    if (!$('#cash-khr')) return;
+    if (v === 'exact') $('#cash-khr').value = String(khr(cartTotals().total, shopRate()));
+    else $('#cash-khr').value = v;
     updatePay();
   });
   $('#quick-notes').addEventListener('click', function (e) {
@@ -6746,12 +6816,17 @@
     var method = payMethod(), received = null, change = null, msg = $('#payment-msg');
     showMsg(msg, ''); msg.removeAttribute('data-kind');
     var usdPart = null, khrPart = null;
+    var changeKhrPart = 0, changeRounded = false;
     if (method === 'Cash') {
-      var ten = cashTender();
+      var ten = cashTender(), rateNow = shopRate();
       if (ten.bad) return showMsg(msg, 'Enter the USD amount as a number, like 20 or 12.50.');
-      if (ten.empty) { received = t.total; usdPart = t.total; khrPart = 0; change = 0; }
-      else if (ten.total < t.total) { showMsg(msg, 'The amount received (' + money(ten.total) + ') is less than the total (' + money(t.total) + ').'); msg.setAttribute('data-kind', 'short'); return; }
-      else { received = ten.total; usdPart = ten.usd; khrPart = ten.khr; change = round2(ten.total - t.total); }
+      if (ten.empty) { received = t.total; usdPart = t.total; khrPart = 0; change = 0; changeKhrPart = 0; }
+      else if (ten.total < t.total) { showMsg(msg, 'The amount received (' + money(ten.total) + ') is less than the total (' + money(t.total) + '). Enter more USD and/or KHR.'); msg.setAttribute('data-kind', 'short'); return; }
+      else {
+        var ch = cashChange(ten, t.total, rateNow);
+        received = ten.total; usdPart = ten.usd; khrPart = ten.khr;
+        change = ch.changeUsd; changeKhrPart = ch.changeKhr; changeRounded = !!ch.rounded;
+      }
     }
     var cust = ($('#pay-customer').value || '').trim().slice(0, 80), saleNote = ($('#pay-note').value || '').trim().slice(0, 160);
     var items = Object.keys(cart.items).map(function (id) {
@@ -6762,7 +6837,7 @@
     var order;
     var ok = commit(function () {
       items.forEach(function (it) { product(it.productId).stock -= it.qty; });
-      order = { id: uid('o'), number: data.nextOrder++, createdAt: new Date().toISOString(), items: items, subtotal: t.gross, discount: t.totalDisc, itemDiscount: t.itemDisc, orderDiscount: t.orderDisc, discountInput: { value: Number(cart.discount) || 0, type: cart.dtype }, total: t.total, payment: method, cashReceived: received, cashUsd: usdPart, cashKhr: khrPart, change: change, customer: cust, note: saleNote, status: 'completed', exchangeRateKhr: shopRate() };
+      order = { id: uid('o'), number: data.nextOrder++, createdAt: new Date().toISOString(), items: items, subtotal: t.gross, discount: t.totalDisc, itemDiscount: t.itemDisc, orderDiscount: t.orderDisc, discountInput: { value: Number(cart.discount) || 0, type: cart.dtype }, total: t.total, payment: method, cashReceived: received, cashUsd: usdPart, cashKhr: khrPart, change: change, changeKhr: changeKhrPart, changeKhrRounded: changeRounded, customer: cust, note: saleNote, status: 'completed', exchangeRateKhr: shopRate() };
       data.orders.push(order);
       cart = { items: {}, discount: 0, dtype: cart.dtype };
     });
@@ -6809,10 +6884,17 @@
         '<div class="rc-it-sub">' + it.qty + ' × ' + money(it.price) + (it.code ? ' · <span class="rc-code">' + esc(it.code) + '</span>' : '') + (it.lineNote ? ' · ' + esc(it.lineNote) : '') + '</div></div><div class="rc-it-amt">' + (disc ? '<span class="was">' + money(gross) + '</span>' : '') + money(net) + '</div></div>';
     }).join('');
     var itemD = o.itemDiscount || 0, orderD = o.orderDiscount != null ? o.orderDiscount : (itemD ? Math.max(0, round2((o.discount || 0) - itemD)) : (o.discount || 0));
-    var cash = o.cashReceived != null ?
-      '<div class="rc-kv"><span>USD received</span><span>' + money(o.cashUsd != null ? o.cashUsd : o.cashReceived) + '</span></div>' +
-      (o.cashKhr ? '<div class="rc-kv"><span>KHR received</span><span>' + khrStr(o.cashKhr) + '</span></div>' : '') +
-      '<div class="rc-kv"><span>Change</span><span>' + money(o.change || 0) + ' <small>(' + khrStr(khr(o.change || 0, r)) + ')</small></span></div>' : '';
+    var cash = '';
+    if (o.cashReceived != null) {
+      var cUsd = o.cashUsd != null ? o.cashUsd : o.cashReceived;
+      var cKhr = o.cashKhr || 0;
+      var chUsd = o.change || 0;
+      var chKhr = o.changeKhr != null ? o.changeKhr : roundKhr100(khr(chUsd, r));
+      cash = (cUsd ? '<div class="rc-kv"><span>USD received</span><span>' + money(cUsd) + '</span></div>' : '') +
+        (cKhr ? '<div class="rc-kv"><span>KHR received</span><span>' + khrStr(cKhr) + '</span></div>' : '') +
+        '<div class="rc-kv"><span>Change (USD)</span><span>' + money(chUsd) + '</span></div>' +
+        '<div class="rc-kv"><span>Change (KHR)</span><span>' + khrStr(chKhr) + (o.changeKhrRounded ? ' <small>rounded</small>' : '') + '</span></div>';
+    }
     var who = (o.customer ? '<div class="rc-kv"><span>Customer</span><span>' + esc(o.customer) + '</span></div>' : '') + (o.note ? '<div class="rc-kv"><span>Note</span><span>' + esc(o.note) + '</span></div>' : '');
     return '<div class="receipt' + (v ? ' is-voided' : '') + '">' + stamp +
       '<div class="rc-head">' + headMark + '<h3 class="rc-shop">' + esc(current.business) + '</h3>' + rcContact() +
@@ -7903,7 +7985,8 @@
     filterPill($('#ab-filter'), abF.src, parts);
     $('#ab-body').innerHTML = list.map(function (r) {
       var s = r.st === 'suspended', joined = r.acc.createdAt ? fmtDay(dayOf(r.acc.createdAt)) : '—';
-      return '<tr><td><div class="p-cell"><span class="p-badge" style="--accent:' + r.plan.color + '">' + esc((r.acc.business || '?').charAt(0).toUpperCase()) + '</span><div><strong>' + esc(r.acc.business) + (r.acc.demo ? '<span class="tag">Demo</span>' : '') + '</strong><span class="sub">' + esc(r.acc.id) + ' · Joined ' + joined + '</span></div></div></td>' +
+      var lim = shopLimitStatus(r.acc.id, S);
+      return '<tr><td><div class="p-cell"><span class="p-badge" style="--accent:' + r.plan.color + '">' + esc((r.acc.business || '?').charAt(0).toUpperCase()) + '</span><div><strong>' + esc(r.acc.business) + (r.acc.demo ? '<span class="tag">Demo</span>' : '') + (lim.over ? '<span class="tag overlimit">Over limit</span>' : '') + '</strong><span class="sub">' + esc(r.acc.id) + ' · Joined ' + joined + (lim.over ? ' · ' + lim.products + '/' + fmtLimit(lim.maxProducts) + ' products · ' + lim.users + '/' + fmtLimit(lim.maxUsers) + ' users' : '') + '</span></div></div></td>' +
         '<td data-label="Owner"><strong>' + esc(r.acc.owner) + '</strong><span class="sub">' + esc(r.acc.contact) + '</span></td>' +
         '<td data-label="Plan">' + planPill(r.plan) + '</td><td data-label="Status">' + stBadge(r.st) + '</td>' +
         '<td data-label="Renewal">' + fmtDay(r.sub.renewal) + '<span class="sub ' + (r.st === 'overdue' ? 'neg-t' : '') + '">' + renewText(r) + '</span></td>' +
@@ -8007,6 +8090,27 @@
     sub.plan = planId; sub.renewal = d;
     if (sub.status !== 'suspended') sub.status = d < todayStr() ? 'overdue' : (planId === 'trial' ? 'trial' : 'active');
     if (!persistAdmin(S)) return showMsg($('#abd-msg'), "Not saved. Your browser couldn't store this change.", 'bad');
+    try {
+      var shopData = load(K.data(abdId), null);
+      if (shopData && Array.isArray(shopData.staff)) {
+        var maxU = planOf(S, planId).maxUsers;
+        if (maxU != null && maxU !== '') {
+          var active = shopData.staff.filter(function (s) { return s.active !== false; });
+          if (active.length > Number(maxU)) {
+            var rank = { owner: 0, manager: 1, cashier: 2 };
+            active.sort(function (a, b) {
+              var ra = rank[a.role] != null ? rank[a.role] : 9, rb = rank[b.role] != null ? rank[b.role] : 9;
+              if (ra !== rb) return ra - rb;
+              return String(a.id).localeCompare(String(b.id));
+            });
+            var keep = {};
+            active.slice(0, Number(maxU)).forEach(function (s) { keep[s.id] = true; });
+            shopData.staff.forEach(function (s) { if (s.active !== false && !keep[s.id]) s.active = false; });
+            save(K.data(abdId), shopData);
+          }
+        }
+      }
+    } catch (eCap) {}
     adminRefresh(); openBizDetail(abdId, true); showMsg($('#abd-msg'), 'Saved. Plan and renewal updated. Recorded payments were not changed.', 'ok');
   });
   function quickExtend(days) {
@@ -9040,6 +9144,8 @@
     }).join('');
     $('#sub-hist-empty').hidden = hist.length > 0;
     var table = $('#sub-hist-body').closest('table'); if (table) table.hidden = !hist.length;
+    fillSubscriptionExtras();
+    updateSubBanners();
   }
 
   function cmpRow(label, a, b, moneyish) {
@@ -9107,7 +9213,12 @@
     var stg = e.target.closest('[data-staff-toggle]');
     if (stg) {
       var id = stg.getAttribute('data-staff-toggle');
-      if (commit(function () { data.staff.forEach(function (s) { if (s.id === id) s.active = !s.active; }); })) { renderStaff(); toast('Staff account updated.'); }
+      var target = data.staff.filter(function (s) { return s.id === id; })[0];
+      if (target && target.active === false) {
+        // turning on
+        if (!checkPlanLimit('users')) return;
+      }
+      if (commit(function () { data.staff.forEach(function (s) { if (s.id === id) s.active = !s.active; }); })) { renderStaff(); updateSubBanners(); toast('Staff account updated.'); }
       return;
     }
     var cy = e.target.closest('#sub-cycle-tog [data-cycle]');
@@ -9362,13 +9473,26 @@
   function updateSubBanners() {
     var host = $('#sub-banners'); if (!host || !current) { if (host) host.innerHTML = ''; return; }
     var d = daysToExpiry(), expired = isShopExpired();
-    var html = '';
+    var bits = [];
     if (expired) {
-      html = '<div class="exp-banner" role="alert"><span><strong>Subscription expired.</strong> This shop is read-only until you renew.</span><a class="btn btn-outline btn-sm allow-readonly" href="#/subscription">Renew</a></div>';
+      bits.push('<div class="exp-banner" role="alert"><span><strong>Subscription expired.</strong> This shop is read-only until you renew.</span><a class="btn btn-outline btn-sm allow-readonly" href="#/subscription">Renew</a></div>');
     } else if (d === 1 || d === 3 || d === 7) {
-      html = '<div class="sub-banner warn" role="status"><span>Your plan renews in <strong>' + d + (d === 1 ? ' day' : ' days') + '</strong> (' + fmtDay(currentSub().renewal) + ').</span><a class="btn btn-ghost btn-sm" href="#/subscription">View subscription</a></div>';
+      bits.push('<div class="sub-banner warn" role="status"><span>Your plan renews in <strong>' + d + (d === 1 ? ' day' : ' days') + '</strong> (' + fmtDay(currentSub().renewal) + ').</span><a class="btn btn-ghost btn-sm" href="#/subscription">View subscription</a></div>');
     }
-    host.innerHTML = html;
+    if (!expired) {
+      var u = planUsage(), planName = (u.plan && u.plan.name) || 'your plan';
+      if (isOverCap(u.products, u.maxProducts)) {
+        bits.push('<div class="sub-banner over" role="status"><span>You have <strong>' + u.products + ' products</strong>; your ' + esc(planName) + ' plan allows <strong>' + u.maxProducts + '</strong>. Archive products or upgrade to add more.</span><a class="btn btn-outline btn-sm" href="#/subscription">Upgrade</a></div>');
+      } else if (usageRatio(u.products, u.maxProducts) >= 0.8) {
+        bits.push('<div class="sub-banner limit" role="status"><span>You\'re using <strong>' + u.products + ' of ' + u.maxProducts + ' products</strong> on ' + esc(planName) + '.</span><a class="btn btn-outline btn-sm" href="#/subscription">Upgrade</a></div>');
+      }
+      if (isOverCap(u.usersTotal, u.maxUsers) || isOverCap(u.users, u.maxUsers)) {
+        bits.push('<div class="sub-banner over" role="status"><span>You have <strong>' + u.usersTotal + ' user accounts</strong>; your ' + esc(planName) + ' plan allows <strong>' + u.maxUsers + '</strong> active. Extra accounts stay on file but are switched off — choose who stays active under Staff &amp; roles.</span><a class="btn btn-outline btn-sm" href="#/staff">Manage staff</a></div>');
+      } else if (usageRatio(u.users, u.maxUsers) >= 0.8) {
+        bits.push('<div class="sub-banner limit" role="status"><span>You\'re using <strong>' + u.users + ' of ' + u.maxUsers + ' user accounts</strong> on ' + esc(planName) + '.</span><a class="btn btn-outline btn-sm" href="#/subscription">Upgrade</a></div>');
+      }
+    }
+    host.innerHTML = bits.join('');
   }
 
   function applyShopReadonly() {
@@ -9402,20 +9526,48 @@
     return (data && data.staff ? data.staff : []).filter(function (s) { return s.active !== false; }).length;
   }
 
+  function effectivePlanMax(plan, kind) {
+    var demo = data && data.limitDemo;
+    if (demo) {
+      if (kind === 'products' && demo.maxProducts != null) return demo.maxProducts;
+      if (kind === 'users' && demo.maxUsers != null) return demo.maxUsers;
+    }
+    if (!plan) return null;
+    return kind === 'products' ? plan.maxProducts : plan.maxUsers;
+  }
+
   function planUsage() {
     var plan = currentPlan();
     return {
       plan: plan,
       products: (data && data.products ? data.products.length : 0),
-      maxProducts: plan.maxProducts,
+      maxProducts: effectivePlanMax(plan, 'products'),
       users: activeStaffCount(),
-      maxUsers: plan.maxUsers
+      usersTotal: data && data.staff ? data.staff.length : 0,
+      maxUsers: effectivePlanMax(plan, 'users')
     };
+  }
+
+  function isOverCap(cur, max) {
+    return max != null && max !== '' && Number(max) >= 0 && cur > Number(max);
+  }
+  function isAtCap(cur, max) {
+    return max != null && max !== '' && Number(max) >= 0 && cur >= Number(max);
+  }
+  function usageRatio(cur, max) {
+    if (max == null || max === '' || !(Number(max) > 0)) return 0;
+    return cur / Number(max);
   }
 
   function limitMessage(kind) {
     var u = planUsage(), max = kind === 'products' ? u.maxProducts : u.maxUsers;
+    var cur = kind === 'products' ? u.products : u.users;
     var label = kind === 'products' ? 'products' : 'user accounts';
+    var planName = (u.plan && u.plan.name) || 'your plan';
+    if (isOverCap(cur, max)) {
+      if (kind === 'products') return 'You have ' + cur + ' products; your ' + planName + ' allows ' + max + '. Archive products or upgrade to add more.';
+      return 'You have ' + cur + ' active user accounts; your ' + planName + ' allows ' + max + '. Turn off extra accounts or upgrade.';
+    }
     return 'Your plan allows ' + max + ' ' + label + '. Upgrade to add more.';
   }
 
@@ -9423,11 +9575,11 @@
     if (isShopExpired()) { toast('Subscription expired — shop is read-only. Renew to make changes.', 'err'); return false; }
     var u = planUsage(), max = kind === 'products' ? u.maxProducts : u.maxUsers;
     var cur = kind === 'products' ? u.products : u.users;
-    if (max != null && max !== '' && cur >= max) {
+    if (isAtCap(cur, max)) {
       var msg = limitMessage(kind);
       toast(msg, 'err');
       confirmAction({
-        title: 'Plan limit reached',
+        title: isOverCap(cur, max) ? 'Over your plan limit' : 'Plan limit reached',
         text: msg + ' Open Subscription to compare plans and upgrade.',
         label: 'Go to Subscription',
         cancel: 'Not now',
@@ -9436,6 +9588,48 @@
       return false;
     }
     return true;
+  }
+
+  function enforceStaffCap() {
+    if (!data || !Array.isArray(data.staff)) return false;
+    var max = effectivePlanMax(currentPlan(), 'users');
+    if (max == null || max === '') return false;
+    max = Number(max);
+    var active = data.staff.filter(function (s) { return s.active !== false; });
+    if (active.length <= max) return false;
+    // Keep owners first, then managers, then cashiers; within role keep earlier entries
+    var rank = { owner: 0, manager: 1, cashier: 2 };
+    active.sort(function (a, b) {
+      var ra = rank[a.role] != null ? rank[a.role] : 9, rb = rank[b.role] != null ? rank[b.role] : 9;
+      if (ra !== rb) return ra - rb;
+      return String(a.id).localeCompare(String(b.id));
+    });
+    var keep = {};
+    active.slice(0, max).forEach(function (s) { keep[s.id] = true; });
+    var changed = false;
+    data.staff.forEach(function (s) {
+      if (s.active !== false && !keep[s.id]) { s.active = false; changed = true; }
+    });
+    return changed;
+  }
+
+  function shopLimitStatus(accId, S) {
+    S = S || adminStore();
+    var sub = S.subs && S.subs[accId];
+    var plan = planOf(S, (sub && sub.plan) || 'trial');
+    var d = null;
+    try { d = load(K.data(accId), null); } catch (e) { d = null; }
+    if (!d) return { over: false, products: 0, users: 0, maxProducts: plan.maxProducts, maxUsers: plan.maxUsers, plan: plan };
+    var maxP = plan.maxProducts, maxU = plan.maxUsers;
+    if (d.limitDemo) {
+      if (d.limitDemo.maxProducts != null) maxP = d.limitDemo.maxProducts;
+      if (d.limitDemo.maxUsers != null) maxU = d.limitDemo.maxUsers;
+    }
+    var products = Array.isArray(d.products) ? d.products.length : 0;
+    var users = Array.isArray(d.staff) ? d.staff.filter(function (s) { return s.active !== false; }).length : 0;
+    var usersTotal = Array.isArray(d.staff) ? d.staff.length : 0;
+    var over = isOverCap(products, maxP) || isOverCap(usersTotal, maxU) || isOverCap(users, maxU);
+    return { over: over, products: products, users: users, usersTotal: usersTotal, maxProducts: maxP, maxUsers: maxU, plan: plan };
   }
 
   // Wrap add product / staff
@@ -9468,32 +9662,43 @@
     var u = planUsage();
     var usage = $('#sub-usage');
     if (usage) {
+      var overP = isOverCap(u.products, u.maxProducts), overU = isOverCap(u.users, u.maxUsers);
       usage.innerHTML = '<div class="set-body"><h2 style="margin:0 0 8px;font-size:16px">Plan usage</h2>' +
-        '<p><span class="usage-pill">Products ' + u.products + ' / ' + fmtLimit(u.maxProducts) + '</span> ' +
-        '<span class="usage-pill">Users ' + u.users + ' / ' + fmtLimit(u.maxUsers) + '</span></p>' +
-        '<p class="hint" style="margin:8px 0 0">Limits come from your Super Admin plan. Blank limits mean unlimited.</p></div>';
+        '<p><span class="usage-pill">Products ' + u.products + ' / ' + fmtLimit(u.maxProducts) + (overP ? ' · over' : '') + '</span> ' +
+        '<span class="usage-pill">Users ' + u.users + ' / ' + fmtLimit(u.maxUsers) + (overU ? ' · over' : '') + '</span></p>' +
+        '<p class="hint" style="margin:8px 0 0">Limits come from your Super Admin plan. Blank limits mean unlimited. Over-limit shops keep existing data; you just can\'t add more.</p></div>';
     }
     var demo = $('#sub-demo-expire');
     if (demo) {
-      var sub = currentSub(), expired = isShopExpired();
-      demo.innerHTML = '<div class="set-body"><h2 style="margin:0 0 8px;font-size:16px">Demo: expiry</h2>' +
-        '<p class="hint">Preview renew banners and read-only mode. Super Admin can also Mark expired on a business.</p>' +
+      var sub = currentSub(), expired = isShopExpired(), hasDemo = !!(data && data.limitDemo);
+      demo.innerHTML = '<div class="set-body"><h2 style="margin:0 0 8px;font-size:16px">Demo: expiry &amp; limits</h2>' +
+        '<p class="hint">Preview renew banners, read-only mode, 80% warnings, and over-limit after a downgrade. Super Admin can also Mark expired.</p>' +
         '<div class="abd-actions" style="margin-top:8px">' +
         '<button type="button" class="btn btn-outline btn-sm" id="demo-set-expired">' + (expired ? 'Clear expired (extend 14 days)' : 'Set shop expired') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" id="demo-set-remind-7">Remind in 7 days</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" id="demo-set-remind-3">Remind in 3 days</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" id="demo-set-remind-1">Remind in 1 day</button>' +
-        '</div><p class="muted" style="margin:8px 0 0">Current renewal: ' + (sub && sub.renewal ? fmtDay(sub.renewal) : '—') + '</p></div>';
+        '</div>' +
+        '<div class="abd-actions" style="margin-top:8px">' +
+        '<button type="button" class="btn btn-outline btn-sm" id="demo-limit-80">Simulate 80% product usage</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" id="demo-limit-over">Simulate over-limit downgrade</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" id="demo-limit-clear"' + (hasDemo ? '' : ' disabled') + '>Clear limit demo</button>' +
+        '</div><p class="muted" style="margin:8px 0 0">Current renewal: ' + (sub && sub.renewal ? fmtDay(sub.renewal) : '—') + (hasDemo ? ' · Limit demo on' : '') + '</p></div>';
     }
   }
 
   // Hook into existing renders via MutationObserver-free post-route hooks already in patched route()
   window.__tbAfterShopRoute = function () {
+    if (current && data && enforceStaffCap()) {
+      saveData();
+      toast('Extra staff accounts were switched off to fit your plan limit.', 'err');
+    }
     updateSubBanners();
     applyShopReadonly();
     applyPaperSize();
     updateStockValueKpis();
     if (currentRoute() === 'subscription') fillSubscriptionExtras();
+    if (currentRoute() === 'staff') renderStaff();
     if (currentRoute() === 'shop' && $('#shop-paper')) $('#shop-paper').value = (data && data.receiptPaper) || '80';
   };
 
@@ -9525,6 +9730,31 @@
       sub2.renewal = addDays(todayStr(), days);
       if (sub2.status === 'overdue' || sub2.status === 'suspended') sub2.status = sub2.plan === 'trial' ? 'trial' : 'active';
       persistAdmin(S2); renderSubscription(); toast('Renewal set to ' + days + ' day(s) from today.');
+      return;
+    }
+    if (e.target.closest('#demo-limit-80')) {
+      var n = (data.products || []).length;
+      var maxP = Math.max(1, Math.ceil(n / 0.85));
+      if (n / maxP < 0.8) maxP = Math.max(1, Math.floor(n / 0.8));
+      data.limitDemo = { maxProducts: maxP, maxUsers: Math.max(activeStaffCount(), 2) };
+      saveData(); updateSubBanners(); fillSubscriptionExtras();
+      toast('Demo: product usage near 80% of a lowered limit.');
+      return;
+    }
+    if (e.target.closest('#demo-limit-over')) {
+      var np = (data.products || []).length;
+      data.limitDemo = { maxProducts: Math.max(1, np - Math.max(1, Math.floor(np * 0.2))), maxUsers: 1 };
+      if (enforceStaffCap()) saveData();
+      else saveData();
+      updateSubBanners(); fillSubscriptionExtras();
+      if (currentRoute() === 'staff') renderStaff();
+      toast('Demo: shop over product/user limit after a downgrade.');
+      return;
+    }
+    if (e.target.closest('#demo-limit-clear')) {
+      if (data) delete data.limitDemo;
+      saveData(); updateSubBanners(); fillSubscriptionExtras();
+      toast('Limit demo cleared.');
       return;
     }
     var cy = e.target.closest('#pub-cycle [data-cycle]');

@@ -3475,12 +3475,56 @@
 
   #sub-banners:empty{display:none}
   #sub-banners{margin:0 0 8px}
-  #sub-banners .sub-banner{font-size:13.5px; padding:8px 12px}
-  #sub-banners .sub-banner .banner-x{border:0; background:transparent; color:inherit; cursor:pointer; font-size:18px; line-height:1; padding:2px 6px; opacity:.7}
-  #sub-banners .sub-banner .banner-x:hover{opacity:1}
+  #sub-banners .sub-banner,#sub-banners .exp-banner{font-size:13.5px; padding:10px 14px; gap:10px}
+  #sub-banners .sub-banner .banner-acts,#sub-banners .exp-banner .banner-acts{
+    display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap
+  }
+  #sub-banners .sub-banner .banner-x{
+    border:0; background:transparent; color:inherit; cursor:pointer;
+    font-size:20px; line-height:1; width:36px; height:36px; border-radius:10px;
+    display:inline-grid; place-items:center; opacity:.72; flex-shrink:0
+  }
+  #sub-banners .sub-banner .banner-x:hover,#sub-banners .sub-banner .banner-x:focus-visible{opacity:1; background:rgba(11,31,92,.06)}
+  #sub-banners .sub-banner.renew-soon{
+    background:#fff8eb; border:1px solid #e6ebf2; color:#7a3a05;
+    box-shadow:0 1px 0 rgba(11,31,92,.03)
+  }
+  #sub-banners .sub-banner.renew-urgent{
+    background:#fef2f2; border:1px solid #fecaca; color:#991b1b
+  }
+  #sub-banners .sub-banner.renew-soon .btn,#sub-banners .sub-banner.renew-urgent .btn,#sub-banners .exp-banner .btn{
+    border-color:currentColor; color:inherit; background:transparent
+  }
+  #sub-banners .sub-banner.renew-soon .btn:hover,#sub-banners .sub-banner.renew-urgent .btn:hover,#sub-banners .exp-banner .btn:hover{
+    background:rgba(10,99,224,.08); border-color:#0a63e0; color:#0a63e0
+  }
+  html[data-theme="dark"] #sub-banners .sub-banner.renew-soon{
+    background:rgba(251,191,36,.12); border-color:#243149; color:#fbbf24
+  }
+  html[data-theme="dark"] #sub-banners .sub-banner.renew-urgent{
+    background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.35); color:#fca5a5
+  }
+  html[data-theme="dark"] #sub-banners .sub-banner .banner-x:hover,
+  html[data-theme="dark"] #sub-banners .sub-banner .banner-x:focus-visible{background:rgba(255,255,255,.08)}
+  .sub-days-left{
+    margin:10px 0 0; padding:10px 12px; border-radius:12px; border:1px solid #e6ebf2;
+    background:linear-gradient(180deg,#f8fbff,#fff); color:#0b1f5c; font-size:13.5px; font-weight:650
+  }
+  .sub-days-left.soon{background:#fff8eb; border-color:#e6ebf2; color:#7a3a05}
+  .sub-days-left.urgent{background:#fef2f2; border-color:#fecaca; color:#991b1b}
+  .sub-days-left .muted-part{font-weight:550; opacity:.78}
+  html[data-theme="dark"] .sub-days-left{background:#121a2c; border-color:#243149; color:#e8eefc}
+  html[data-theme="dark"] .sub-days-left.soon{background:rgba(251,191,36,.12); border-color:#243149; color:#fbbf24}
+  html[data-theme="dark"] .sub-days-left.urgent{background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.35); color:#fca5a5}
   @media (max-width:700px){
-    #sub-banners .sub-banner{font-size:12.5px; padding:8px 10px; gap:8px}
-    #sub-banners .sub-banner .btn{padding:6px 10px; font-size:12px}
+    #sub-banners .sub-banner,#sub-banners .exp-banner{font-size:13px; padding:10px 12px; gap:8px}
+    #sub-banners .sub-banner .btn,#sub-banners .exp-banner .btn{
+      min-height:44px; padding:10px 14px; font-size:13px
+    }
+    #sub-banners .sub-banner .banner-x{width:44px; height:44px; font-size:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #sub-banners .sub-banner,#sub-banners .exp-banner,.sub-days-left{transition:none !important}
   }
 
   #public-view[hidden],#legal-view[hidden],#trial-view[hidden]{display:none !important}
@@ -3830,11 +3874,12 @@
   .trial-brand .t{font-weight:800; font-size:16px}
   .trial-brand .s{font-size:13px; color:#64748b}
 
-  .sub-banner,.exp-banner{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 14px; border-radius:12px; margin:0 0 12px; font-size:14px; font-weight:650}
-  .sub-banner.warn{background:#fff7ed; border:1px solid #fed7aa; color:#9a3412}
-  .sub-banner.bad,.exp-banner{background:#fef2f2; border:1px solid #fecaca; color:#991b1b}
-  html[data-theme="dark"] .sub-banner.warn{background:rgba(251,146,60,.12); border-color:rgba(251,146,60,.35); color:#fdba74}
+  .sub-banner,.exp-banner{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 14px; border-radius:12px; margin:0 0 12px; font-size:14px; font-weight:650; border:1px solid #e6ebf2}
+  .sub-banner.warn{background:#fff8eb; border-color:#e6ebf2; color:#7a3a05}
+  .sub-banner.bad,.exp-banner{background:#fef2f2; border-color:#fecaca; color:#991b1b}
+  html[data-theme="dark"] .sub-banner.warn{background:rgba(251,191,36,.12); border-color:#243149; color:#fbbf24}
   html[data-theme="dark"] .sub-banner.bad,html[data-theme="dark"] .exp-banner{background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.35); color:#fca5a5}
+  html[data-theme="dark"] .exp-banner{border-color:rgba(239,68,68,.35)}
   .app.shop-readonly .btn-primary:not(.allow-readonly),
   .app.shop-readonly [data-edit],
   .app.shop-readonly [data-del],
@@ -11041,6 +11086,46 @@
     else { prev.textContent = (current.business || 'TB').charAt(0).toUpperCase(); $('#shop-logo-clear').hidden = true; }
   }
 
+  function isTrialSub(sub) {
+    return !!(sub && (sub.plan === 'trial' || sub.status === 'trial'));
+  }
+  function renewalCopy(d, plan, sub) {
+    var date = fmtDay(sub.renewal);
+    var dayWord = d === 1 ? 'day' : 'days';
+    if (isTrialSub(sub)) {
+      if (d === 0) return 'Your free trial ends today, on ' + date + '.';
+      return 'Your free trial ends in ' + d + ' ' + dayWord + ', on ' + date + '.';
+    }
+    var name = (plan && plan.name) ? plan.name : 'plan';
+    if (d === 0) return 'Your ' + name + ' plan renews today, on ' + date + '.';
+    return 'Your ' + name + ' plan renews in ' + d + ' ' + dayWord + ', on ' + date + '.';
+  }
+  function subscriptionDaysLeftHtml(sub, plan) {
+    if (!sub || !validYmd(sub.renewal)) return '';
+    var d = daysTo(sub.renewal);
+    var date = fmtDay(sub.renewal);
+    var cls = 'sub-days-left';
+    var text;
+    if (d < 0) {
+      cls += ' urgent';
+      text = isTrialSub(sub)
+        ? 'Your free trial ended on ' + date + '.'
+        : 'Your ' + esc(plan.name) + ' plan expired on ' + date + '.';
+    } else if (d === 0) {
+      cls += ' urgent';
+      text = isTrialSub(sub)
+        ? '<strong>0 days left</strong> <span class="muted-part">· free trial ends today, on ' + date + '</span>'
+        : '<strong>0 days left</strong> <span class="muted-part">· ' + esc(plan.name) + ' renews today, on ' + date + '</span>';
+    } else {
+      if (d <= 3) cls += ' urgent';
+      else if (d <= 7) cls += ' soon';
+      var dayWord = d === 1 ? 'day' : 'days';
+      text = isTrialSub(sub)
+        ? '<strong>' + d + ' ' + dayWord + ' left</strong> <span class="muted-part">· free trial ends on ' + date + '</span>'
+        : '<strong>' + d + ' ' + dayWord + ' left</strong> <span class="muted-part">· ' + esc(plan.name) + ' renews on ' + date + '</span>';
+    }
+    return '<p class="' + cls + '" role="status">' + text + '</p>';
+  }
   function renderSubscription() {
     ensureShopExtras();
     var S = adminStore();
@@ -11051,6 +11136,7 @@
     var st = subStatus(sub);
     $('#sub-current').innerHTML = '<div class="set-body"><div class="panel-head" style="padding:0;border:0"><div><h2>Current plan</h2><p class="ph-sub">' + esc(plan.name) + ' · ' + esc(st) + ' · renews ' + fmtDay(sub.renewal) + '</p></div></div>' +
       '<p class="sub-price">' + money(cycle === 'yearly' ? round2(plan.yearlyPrice != null ? plan.yearlyPrice : (plan.price || 0) * 10) : (plan.price || 0)) + ' <span class="sub-cycle">/ ' + (cycle === 'yearly' ? 'year' : 'month') + (cycle === 'yearly' && plan.price ? ' (2 months free)' : '') + '</span></p>' +
+      subscriptionDaysLeftHtml(sub, plan) +
       '<p class="hint">Manual payment status is shown in billing history. Request a plan below, then pay via Telegram. Super Admin marks the order paid.</p></div>';
     var subList = visiblePlans(S);
     if (subList.every(function (p) { return p.id !== plan.id; })) subList = [plan].concat(subList);
@@ -11500,11 +11586,20 @@
     return daysTo(sub.renewal);
   }
 
-    function bannerDismissed(key) {
-    try { return sessionStorage.getItem('tb_banner_dismiss_' + key) === '1'; } catch (e) { return false; }
+  function renewDayDismissKey() {
+    return 'renew-day-' + (current && current.id ? current.id : 'x') + '-' + todayStr();
+  }
+  function bannerDismissed(key) {
+    try {
+      if (String(key).indexOf('renew-day-') === 0) return localStorage.getItem('tb_banner_dismiss_' + key) === '1';
+      return sessionStorage.getItem('tb_banner_dismiss_' + key) === '1';
+    } catch (e) { return false; }
   }
   function dismissBanner(key) {
-    try { sessionStorage.setItem('tb_banner_dismiss_' + key, '1'); } catch (e) {}
+    try {
+      if (String(key).indexOf('renew-day-') === 0) localStorage.setItem('tb_banner_dismiss_' + key, '1');
+      else sessionStorage.setItem('tb_banner_dismiss_' + key, '1');
+    } catch (e) {}
     updateSubBanners();
   }
   function updateSubBanners() {
@@ -11517,21 +11612,30 @@
       return '<button type="button" class="banner-x" data-dismiss-banner="' + key + '" aria-label="Dismiss">×</button>';
     }
     if (expired) {
-      bits.push('<div class="exp-banner" role="alert"><span><strong>Subscription expired.</strong> This shop is read-only until you renew.</span><a class="btn btn-outline btn-sm allow-readonly" href="#/subscription">Renew</a></div>');
-    } else if ((d === 1 || d === 3 || d === 7) && !bannerDismissed('renew-' + d)) {
-      bits.push('<div class="sub-banner warn" role="status"><span>Your plan renews in <strong>' + d + (d === 1 ? ' day' : ' days') + '</strong> (' + fmtDay(currentSub().renewal) + ').</span><span style="display:flex;gap:6px;align-items:center"><a class="btn btn-ghost btn-sm" href="#/subscription">View subscription</a>' + xbtn('renew-' + d) + '</span></div>');
+      bits.push('<div class="exp-banner" role="alert"><span><strong>Subscription expired.</strong> This shop is read-only until you renew.</span><span class="banner-acts"><a class="btn btn-outline btn-sm allow-readonly" href="#/subscription">Renew</a></span></div>');
+    } else if (d != null && d >= 0 && d <= 7) {
+      var sub = currentSub(), plan = currentPlan();
+      var urgent = d <= 3;
+      var dismissKey = renewDayDismissKey();
+      if (urgent || !bannerDismissed(dismissKey)) {
+        var cls = urgent ? 'sub-banner renew-urgent' : 'sub-banner renew-soon';
+        var role = urgent ? 'alert' : 'status';
+        var acts = '<span class="banner-acts"><a class="btn btn-outline btn-sm" href="#/subscription">Renew now</a>' +
+          (urgent ? '' : xbtn(dismissKey)) + '</span>';
+        bits.push('<div class="' + cls + '" role="' + role + '"><span>' + esc(renewalCopy(d, plan, sub)) + '</span>' + acts + '</div>');
+      }
     }
     if (!expired && showLimits) {
       var u = planUsage(), planName = (u.plan && u.plan.name) || 'your plan';
       if (isOverCap(u.products, u.maxProducts) && !bannerDismissed('over-p')) {
-        bits.push('<div class="sub-banner over" role="status"><span>You have <strong>' + u.products + ' products</strong>; your ' + esc(planName) + ' plan allows <strong>' + u.maxProducts + '</strong>. Archive products or upgrade to add more.</span><span style="display:flex;gap:6px;align-items:center"><a class="btn btn-outline btn-sm" href="#/subscription">Upgrade</a>' + xbtn('over-p') + '</span></div>');
+        bits.push('<div class="sub-banner over" role="status"><span>You have <strong>' + u.products + ' products</strong>; your ' + esc(planName) + ' plan allows <strong>' + u.maxProducts + '</strong>. Archive products or upgrade to add more.</span><span class="banner-acts"><a class="btn btn-outline btn-sm" href="#/subscription">Upgrade</a>' + xbtn('over-p') + '</span></div>');
       } else if (usageRatio(u.products, u.maxProducts) >= 0.8 && !bannerDismissed('lim-p')) {
-        bits.push('<div class="sub-banner limit" role="status"><span>You\'re using <strong>' + u.products + ' of ' + u.maxProducts + ' products</strong> on ' + esc(planName) + '.</span><span style="display:flex;gap:6px;align-items:center"><a class="btn btn-outline btn-sm" href="#/subscription">Upgrade</a>' + xbtn('lim-p') + '</span></div>');
+        bits.push('<div class="sub-banner limit" role="status"><span>You\'re using <strong>' + u.products + ' of ' + u.maxProducts + ' products</strong> on ' + esc(planName) + '.</span><span class="banner-acts"><a class="btn btn-outline btn-sm" href="#/subscription">Upgrade</a>' + xbtn('lim-p') + '</span></div>');
       }
       if ((isOverCap(u.usersTotal, u.maxUsers) || isOverCap(u.users, u.maxUsers)) && !bannerDismissed('over-u')) {
-        bits.push('<div class="sub-banner over" role="status"><span>You have <strong>' + u.usersTotal + ' user accounts</strong>; your ' + esc(planName) + ' plan allows <strong>' + u.maxUsers + '</strong> active. Extra accounts stay on file but are switched off — choose who stays active under Staff &amp; roles.</span><span style="display:flex;gap:6px;align-items:center"><a class="btn btn-outline btn-sm" href="#/staff">Manage staff</a>' + xbtn('over-u') + '</span></div>');
+        bits.push('<div class="sub-banner over" role="status"><span>You have <strong>' + u.usersTotal + ' user accounts</strong>; your ' + esc(planName) + ' plan allows <strong>' + u.maxUsers + '</strong> active. Extra accounts stay on file but are switched off — choose who stays active under Staff &amp; roles.</span><span class="banner-acts"><a class="btn btn-outline btn-sm" href="#/staff">Manage staff</a>' + xbtn('over-u') + '</span></div>');
       } else if (usageRatio(u.users, u.maxUsers) >= 0.8 && !bannerDismissed('lim-u')) {
-        bits.push('<div class="sub-banner limit" role="status"><span>You\'re using <strong>' + u.users + ' of ' + u.maxUsers + ' user accounts</strong> on ' + esc(planName) + '.</span><span style="display:flex;gap:6px;align-items:center"><a class="btn btn-outline btn-sm" href="#/subscription">Upgrade</a>' + xbtn('lim-u') + '</span></div>');
+        bits.push('<div class="sub-banner limit" role="status"><span>You\'re using <strong>' + u.users + ' of ' + u.maxUsers + ' user accounts</strong> on ' + esc(planName) + '.</span><span class="banner-acts"><a class="btn btn-outline btn-sm" href="#/subscription">Upgrade</a>' + xbtn('lim-u') + '</span></div>');
       }
     }
     host.innerHTML = bits.join('');

@@ -945,7 +945,24 @@
   .pc-feat li::before{content:"✓"; position:absolute; left:0; color:var(--c); font-weight:800}
   #admin-biz-dialog{width:min(680px, calc(100% - 28px))}
   #admin-pay-dialog{width:min(600px, calc(100% - 28px))}
-  #admin-plan-dialog{width:min(540px, calc(100% - 28px))}
+  #admin-plan-dialog{width:min(620px, calc(100% - 28px))}
+  .apl-modules{display:grid; gap:8px; margin:0; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2)}
+  .apl-modules label{display:flex; align-items:flex-start; gap:10px; font-size:13.5px; font-weight:550; color:var(--text); cursor:pointer}
+  .apl-modules label input{margin-top:3px; flex-shrink:0}
+  .apl-modules .hm{display:block; font-size:12px; font-weight:450; color:var(--muted); margin-top:1px}
+  .apl-core-note{font-size:12.5px; color:var(--muted); margin:0 0 8px}
+  .apl-visible{display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2); font-size:13.5px; font-weight:550}
+  .pc-meta{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+  .pc-meta .tag{font-size:11px}
+  .pc-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto}
+  .pc-actions .btn{flex:1; min-width:110px}
+  .plan-gate{max-width:520px; margin:48px auto; text-align:center; padding:36px 28px; border-radius:20px; border:1px solid var(--line); background:var(--surface); box-shadow:0 16px 40px -28px rgba(15,58,95,.35)}
+  .plan-gate h2{margin:0 0 8px; font-size:22px; color:#0b1f5c}
+  .plan-gate p{margin:0 0 18px; color:var(--muted); font-size:14.5px; line-height:1.5}
+  html[data-theme="dark"] .plan-gate h2{color:#eef3ff}
+  html[data-theme="dark"] .apl-modules,
+  html[data-theme="dark"] .apl-visible{background:#0f172a; border-color:#243149}
+
   #admin-reset-dialog{width:min(480px, calc(100% - 28px))}
   #abd-body{padding:0}
   .abd-status{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:4px 0 14px; font-size:13px}
@@ -4332,8 +4349,8 @@
         <div class="page-head">
           <div><h1 id="reports-title">Financial reports</h1><p id="rep-sub"></p></div>
           <div class="page-actions">
-            <button class="btn btn-outline" type="button" id="rep-print-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>Export PDF</button>
-            <button class="btn btn-primary" type="button" id="rep-export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export Excel (.xlsx)</button>
+            <button class="btn btn-outline" type="button" id="rep-print-pdf" data-plan-mod="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>Export PDF</button>
+            <button class="btn btn-primary" type="button" id="rep-export" data-plan-mod="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export Excel (.xlsx)</button>
           </div>
         </div>
         <div class="rep-bar">
@@ -4443,7 +4460,7 @@
         <div class="page-head"><div><h1 id="shop-title">Shop profile</h1><p>Business name, logo, Telegram, currency, and receipt footer.</p></div></div>
         <form class="form panel set-card" id="shop-profile-form" novalidate>
           <div class="set-body">
-            <div class="field"><label>Business logo</label>
+            <div class="field" data-plan-mod="logo"><label>Business logo</label>
               <div class="logo-upload">
                 <div class="logo-prev" id="shop-logo-prev">TB</div>
                 <div>
@@ -4456,7 +4473,7 @@
             </div>
             <div class="row-2">
               <div class="field" id="shop-name-field"><label for="shop-name">Business name <span class="req">*</span></label><input id="shop-name" maxlength="80" required></div>
-              <div class="field"><label for="shop-telegram">Telegram support link</label><input id="shop-telegram" maxlength="160" placeholder="https://t.me/yourshop"></div>
+              <div class="field" data-plan-mod="telegram"><label for="shop-telegram">Telegram support link</label><input id="shop-telegram" maxlength="160" placeholder="https://t.me/yourshop"></div>
             </div>
             <div class="row-2">
               <div class="field"><label for="shop-phone2">Shop phone</label><input id="shop-phone2" maxlength="40"></div>
@@ -4475,6 +4492,14 @@
             <div class="set-actions"><button class="btn btn-primary" type="submit">Save shop profile</button></div>
           </div>
         </form>
+      </section>
+      <!-- PLAN GATE -->
+      <section id="view-plan-gate" data-view hidden aria-labelledby="plan-gate-title">
+        <div class="plan-gate">
+          <h2 id="plan-gate-title">Not in your plan</h2>
+          <p id="plan-gate-msg">This feature is not included in your current plan. Upgrade to unlock it for your shop.</p>
+          <a class="btn btn-primary" href="#/subscription">View plans &amp; upgrade</a>
+        </div>
       </section>
       <!-- SUBSCRIPTION -->
       <section id="view-subscription" data-view hidden aria-labelledby="sub-title">
@@ -4516,7 +4541,7 @@
               </div>
               <div class="field"><label for="s-address">Shop address <span class="opt">(optional)</span></label><input id="s-address" maxlength="160" placeholder="e.g. #12, St. 271, Toul Kork, Phnom Penh"></div>
               <div class="field"><label for="s-footer">Receipt footer note</label><input id="s-footer" maxlength="120" placeholder="Thank you for your purchase!"><span class="hint">Printed at the bottom of every receipt.</span></div>
-              <div class="field"><label for="s-telegram">Telegram support link</label><input id="s-telegram" maxlength="160" placeholder="https://t.me/yourshop"><span class="hint">Also available from Help in the sidebar. Manage logo and more in <a class="link" href="#/shop">Shop profile</a>.</span></div>
+              <div class="field" data-plan-mod="telegram"><label for="s-telegram">Telegram support link</label><input id="s-telegram" maxlength="160" placeholder="https://t.me/yourshop"><span class="hint">Also available from Help in the sidebar. Manage logo and more in <a class="link" href="#/shop">Shop profile</a>.</span></div>
               <div class="set-preview" aria-label="Receipt header preview">
                 <span class="sp-lbl">Receipt preview</span>
                 <div class="sp-mono" id="sp-mono">S</div>
@@ -4647,7 +4672,7 @@
         </section>
       </section>
       <section id="aview-plans" data-aview hidden aria-labelledby="ap-title">
-        <div class="page-head"><div><h1 id="ap-title">Plans</h1><p>Monthly and yearly pricing per plan. Price changes apply to future invoices and payments only.</p></div></div>
+        <div class="page-head"><div><h1 id="ap-title">Plans</h1><p>Monthly and yearly pricing per plan. Price changes apply to future invoices and payments only.</p></div><button class="btn btn-primary" type="button" id="ap-add">Add plan</button></div>
         <div class="bill-tog" role="group" aria-label="Plan pricing cycle" id="ap-cycle-tog">
           <button type="button" data-ap-cycle="monthly" aria-pressed="true">Monthly</button>
           <button type="button" data-ap-cycle="yearly" aria-pressed="false">Yearly</button>
@@ -4876,7 +4901,7 @@
     <div id="print-area"></div>
     <div class="dlg-actions dlg-foot receipt-actions">
       <div class="rc-act-left">
-        <button class="btn btn-outline" type="button" id="print-receipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>Reprint receipt</button>
+        <button class="btn btn-outline" type="button" id="print-receipt" data-plan-mod="receipts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>Reprint receipt</button>
         <button class="btn btn-outline" type="button" id="download-receipt-pdf" title="Uses the paper size from Shop profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download PDF</button>
         <a class="btn btn-ghost" id="receipt-view-orders" href="#/orders">View in Orders →</a>
       </div>
@@ -5093,7 +5118,7 @@
 
 <dialog id="admin-plan-dialog" aria-labelledby="apl-title">
   <div class="dlg">
-    <div class="dlg-head"><div><h2 id="apl-title">Edit plan</h2><p class="dlg-sub2">Price changes apply to new invoices and payments. Recorded amounts stay as they were.</p></div><button class="dlg-close" type="button" data-close aria-label="Close">×</button></div>
+    <div class="dlg-head"><div><h2 id="apl-title">Edit plan</h2><p class="dlg-sub2" id="apl-sub">Price changes apply to new invoices and payments. Recorded amounts stay as they were.</p></div><button class="dlg-close" type="button" data-close aria-label="Close">×</button></div>
     <form class="form" id="apl-form" novalidate>
       <div class="field" id="apl-name-field"><label for="apl-name">Plan name</label><input id="apl-name" maxlength="40" required><span class="err" id="apl-name-err" hidden></span></div>
       <div class="field"><label for="apl-desc">Description</label><textarea id="apl-desc" rows="2" maxlength="240" placeholder="Short plan blurb for the public pricing page"></textarea></div>
@@ -5109,9 +5134,30 @@
         <div class="field"><label for="apl-max-products">Max products</label><input id="apl-max-products" inputmode="numeric" placeholder="Blank = unlimited"><span class="hint">Leave blank for unlimited.</span></div>
         <div class="field"><label for="apl-max-users">Max user accounts</label><input id="apl-max-users" inputmode="numeric" placeholder="Blank = unlimited"><span class="hint">Leave blank for unlimited.</span></div>
       </div>
-      <div class="field"><label for="apl-features">Feature bullets <span class="opt">(one per line)</span></label><textarea id="apl-features" rows="4"></textarea></div>
-      <div class="dlg-actions dlg-foot"><button class="btn btn-outline" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" id="apl-save">Save plan</button></div>
+      <div class="row-2">
+        <div class="field"><label for="apl-color">Accent color</label><input id="apl-color" type="color" value="#0a63e0"></div>
+        <div class="field"><label>Front page</label><label class="apl-visible"><input type="checkbox" id="apl-visible" checked> Visible on front page</label></div>
+      </div>
+      <div class="field"><label for="apl-features">Feature bullets <span class="opt">(one per line)</span></label><textarea id="apl-features" rows="3"></textarea></div>
+      <div class="field">
+        <label>Included modules</label>
+        <p class="apl-core-note">Core POS, Orders, and Products stay on for every plan.</p>
+        <div class="apl-modules" id="apl-modules"></div>
+      </div>
+      <div class="dlg-actions dlg-foot" style="flex-wrap:wrap">
+        <button class="btn btn-danger" type="button" id="apl-delete" hidden>Delete plan</button>
+        <span style="flex:1"></span>
+        <button class="btn btn-outline" type="button" data-close>Cancel</button>
+        <button class="btn btn-primary" type="submit" id="apl-save">Save plan</button>
+      </div>
     </form>
+  </div>
+</dialog>
+
+<dialog id="admin-plan-del-dialog" aria-labelledby="apd-del-title">
+  <div class="dlg">
+    <div class="dlg-head"><div><h2 id="apd-del-title">Delete plan?</h2><p class="dlg-sub2" id="apd-del-sub">This cannot be undone.</p></div><button class="dlg-close" type="button" data-close aria-label="Close">×</button></div>
+    <div class="dlg-actions dlg-foot"><button class="btn btn-outline" type="button" data-close>Keep plan</button><button class="btn btn-danger" type="button" id="apd-del-confirm">Delete plan</button></div>
   </div>
 </dialog>
 
@@ -6245,6 +6291,20 @@
     if (!current) return;
     var r = currentRoute(), params = parseHash().params;
     if (typeof canRoute === 'function' && !canRoute(r)) { toast('This page is not available for the ' + demoRole() + ' role.', 'err'); location.hash = '#/pos'; return; }
+    if (typeof planBlocksRoute === 'function' && planBlocksRoute(r)) {
+      $$('dialog[open]').forEach(function (d) { d.close(); });
+      if (typeof hideTip === 'function') hideTip();
+      $$('[data-view]').forEach(function (v) { v.hidden = v.id !== 'view-plan-gate'; });
+      $$('[data-route]').forEach(function (a) { a.removeAttribute('aria-current'); });
+      var mod = moduleForRoute(r);
+      var label = (PLAN_MODULES.filter(function (m) { return m.id === mod; })[0] || {}).label || 'This feature';
+      if ($('#plan-gate-title')) $('#plan-gate-title').textContent = 'Not in your plan';
+      if ($('#plan-gate-msg')) $('#plan-gate-msg').textContent = label + ' is not included in your current plan. Upgrade to unlock it for your shop.';
+      applyRail();
+      if (typeof applyRoleUI === 'function') applyRoleUI();
+      window.scrollTo(0, 0);
+      return;
+    }
     $$('dialog[open]').forEach(function (d) { d.close(); });
     if (typeof hideTip === 'function') hideTip();
     $$('[data-view]').forEach(function (v) { v.hidden = v.id !== 'view-' + r; });
@@ -7198,7 +7258,10 @@
     $('#receipt-view-orders').hidden = currentRoute() === 'orders';
     openDlg('receipt-dialog');
   }
-  $('#print-receipt').addEventListener('click', function () { window.print(); });
+  $('#print-receipt').addEventListener('click', function () {
+    if (!planHasModule('receipts')) return toast('Receipt printing is not in your plan. Upgrade in Subscription.', 'err');
+    window.print();
+  });
   $('#receipt-dialog').addEventListener('click', function (e) { var a = e.target.closest('a[href^="#/"]'); if (!a) return; e.preventDefault(); closeDlg($('#receipt-dialog')); go(a.getAttribute('href')); });
   $('#receipt-primary').addEventListener('click', function () {
     closeDlg($('#receipt-dialog'));
@@ -7788,6 +7851,8 @@
     return { bytes: bytes, name: 'Financial-Report_' + slug + '_' + R.from + '_to_' + R.to + '.xlsx' };
   }
   $('#rep-export').addEventListener('click', function () {
+    if (!planHasModule('export')) return toast('Exports are not in your plan. Upgrade in Subscription.', 'err');
+
     try {
       var out = buildReportXlsx();
       var blob = new Blob([out.bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -7864,11 +7929,26 @@
      Tenant retail stores are never read from this console. */
   /* DEMO ONLY — replace with server-side auth (no secrets in the client). */
   var adminMode = false, KA = 'songhy_app_admin', ADMIN_EMAIL = 'admin@platform.com', ADMIN_PASS = 'admin123';
+  var PLAN_MODULES = [
+    { id: 'expenses', label: 'Expenses', routes: ['expenses'], hint: 'Record shop costs' },
+    { id: 'reports', label: 'Finances / profit reports', routes: ['reports'], hint: 'Profit, COGS, and exports' },
+    { id: 'export', label: 'PDF and Excel export', routes: [], hint: 'Download reports and receipts as files' },
+    { id: 'staff', label: 'Staff and roles', routes: ['staff'], hint: 'Invite and manage staff accounts' },
+    { id: 'receipts', label: 'Receipt printing', routes: [], hint: 'Print and download sales receipts' },
+    { id: 'telegram', label: 'Telegram link', routes: [], hint: 'Telegram help link in the shop' },
+    { id: 'logo', label: 'Logo upload', routes: [], hint: 'Custom shop logo on receipts' }
+  ];
+  var CORE_ALWAYS_ON = ['dashboard', 'pos', 'orders', 'products', 'categories', 'shop', 'subscription', 'settings'];
+  function defaultPlanModules() {
+    var m = {};
+    PLAN_MODULES.forEach(function (x) { m[x.id] = true; });
+    return m;
+  }
   var DEFAULT_PLANS = [
-    { id: 'trial', name: 'Free Trial', price: 0, yearlyPrice: 0, description: 'Try TrackBook free for 7 days with core POS, inventory, and finances.', cycle: '7-day trial', trialDays: 7, maxProducts: 50, maxUsers: 2, color: '#64748b', features: ['POS, orders and expenses'] },
-    { id: 'basic', name: 'Basic', price: 15, yearlyPrice: 150, description: 'For small shops getting started with TrackBook.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: 200, maxUsers: 3, color: '#0a63e0', features: ['Sales, stock and expenses', 'Receipts and daily KHR rate'] },
-    { id: 'pro', name: 'Pro', price: 29, yearlyPrice: 290, description: 'More capacity for growing shops and managers.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: 1000, maxUsers: 10, color: '#0b1f5c', features: ['Advanced finances and Excel export', 'Priority Telegram support'] },
-    { id: 'advanced', name: 'Advanced', price: 59, yearlyPrice: 590, description: 'Unlimited catalog and staff for larger operations.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: null, maxUsers: null, color: '#18b4f0', features: ['Everything in Pro', 'Priority onboarding support'] }
+    { id: 'trial', name: 'Free Trial', price: 0, yearlyPrice: 0, description: 'Try TrackBook free for 7 days with core POS, inventory, and finances.', cycle: '7-day trial', trialDays: 7, maxProducts: 50, maxUsers: 2, color: '#64748b', visible: true, modules: defaultPlanModules(), features: ['POS, orders and expenses'] },
+    { id: 'basic', name: 'Basic', price: 15, yearlyPrice: 150, description: 'For small shops getting started with TrackBook.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: 200, maxUsers: 3, color: '#0a63e0', visible: true, modules: defaultPlanModules(), features: ['Sales, stock and expenses', 'Receipts and daily KHR rate'] },
+    { id: 'pro', name: 'Pro', price: 29, yearlyPrice: 290, description: 'More capacity for growing shops and managers.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: 1000, maxUsers: 10, color: '#0b1f5c', visible: true, modules: defaultPlanModules(), features: ['Advanced finances and Excel export', 'Priority Telegram support'] },
+    { id: 'advanced', name: 'Advanced', price: 59, yearlyPrice: 590, description: 'Unlimited catalog and staff for larger operations.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: null, maxUsers: null, color: '#18b4f0', visible: true, modules: defaultPlanModules(), features: ['Everything in Pro', 'Priority onboarding support'] }
   ];
   var DEFAULT_FRONT = {
     headline: 'Run your shop with clarity',
@@ -7905,6 +7985,9 @@
       if (p.maxProducts === undefined) p.maxProducts = d ? d.maxProducts : null;
       if (p.maxUsers === undefined) p.maxUsers = d ? d.maxUsers : null;
       if (p.trialDays == null && d) p.trialDays = d.trialDays || 0;
+      if (p.visible === undefined) p.visible = d && d.visible !== undefined ? d.visible : true;
+      if (!p.modules || typeof p.modules !== 'object') p.modules = defaultPlanModules();
+      else PLAN_MODULES.forEach(function (m) { if (p.modules[m.id] === undefined) p.modules[m.id] = true; });
       if (!Array.isArray(p.features)) p.features = (d && d.features) || [];
       p.features = (p.features || []).filter(function (f) {
         var t = String(f || '').toLowerCase();
@@ -7918,6 +8001,87 @@
   var SUSPENDED_MSG = 'This shop account is suspended. Please contact support to renew.';
   function addMonths(d, n) { var p = String(d || '').split('-'), y = +p[0], m = +p[1] - 1 + n, day = +p[2], last = new Date(y, m + 1, 0).getDate(); return ymd(new Date(y, m, Math.min(day, last))); }
   function planOf(S, id) { return (S.plans || []).filter(function (p) { return p.id === id; })[0] || S.plans[0]; }
+  function slugifyPlanId(name) {
+    var base = String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'plan';
+    if (base.length > 32) base = base.slice(0, 32).replace(/-+$/g, '') || 'plan';
+    return base;
+  }
+  function uniquePlanId(S, name, exclude) {
+    var base = slugifyPlanId(name), id = base, n = 2;
+    var ids = (S.plans || []).map(function (p) { return p.id; });
+    while (ids.indexOf(id) !== -1 && id !== exclude) { id = base + '-' + n; n++; }
+    return id;
+  }
+  function visiblePlans(S) {
+    return (S.plans || []).filter(function (p) { return p.visible !== false; });
+  }
+  function shopsOnPlan(S, planId) {
+    return Object.keys(S.subs || {}).filter(function (id) { return S.subs[id] && S.subs[id].plan === planId; }).length;
+  }
+  function currentShopPlan() {
+    if (!current) return null;
+    var S = adminStore();
+    var sub = ensureSub(S, current);
+    return planOf(S, sub.plan);
+  }
+  function planHasModule(mod) {
+    var p = currentShopPlan();
+    if (!p) return true;
+    if (!p.modules || typeof p.modules !== 'object') return true;
+    return p.modules[mod] !== false;
+  }
+  function moduleForRoute(r) {
+    if (r === 'expenses') return 'expenses';
+    if (r === 'reports') return 'reports';
+    if (r === 'staff') return 'staff';
+    return null;
+  }
+  function planBlocksRoute(r) {
+    var mod = moduleForRoute(r);
+    return !!(mod && !planHasModule(mod));
+  }
+  function planModuleLabels(p) {
+    if (!p || !p.modules) return [];
+    return PLAN_MODULES.filter(function (m) { return p.modules[m.id] !== false; }).map(function (m) { return m.label; });
+  }
+  function fillAplModules(mods) {
+    var host = $('#apl-modules'); if (!host) return;
+    mods = mods || defaultPlanModules();
+    host.innerHTML = PLAN_MODULES.map(function (m) {
+      return '<label><input type="checkbox" data-apl-mod="' + m.id + '"' + (mods[m.id] !== false ? ' checked' : '') + '><span>' + esc(m.label) + '<span class="hm">' + esc(m.hint || '') + '</span></span></label>';
+    }).join('');
+  }
+  function readAplModules() {
+    var m = defaultPlanModules();
+    $$('#apl-modules [data-apl-mod]').forEach(function (cb) {
+      m[cb.getAttribute('data-apl-mod')] = !!cb.checked;
+    });
+    return m;
+  }
+  function openPlanDialog(plan) {
+    aplId = plan ? plan.id : null;
+    var isNew = !plan;
+    $('#apl-title').textContent = isNew ? 'Add plan' : 'Edit plan';
+    if ($('#apl-sub')) $('#apl-sub').textContent = isNew
+      ? 'Create a plan shops can subscribe to. Limits and modules apply immediately after save.'
+      : 'Price changes apply to new invoices and payments. Recorded amounts stay as they were.';
+    $('#apl-name').value = plan ? plan.name : '';
+    $('#apl-price').value = plan ? String(plan.price) : '';
+    if ($('#apl-yearly')) $('#apl-yearly').value = plan ? String(plan.yearlyPrice != null ? plan.yearlyPrice : round2((plan.price || 0) * 10)) : '';
+    $('#apl-cycle').value = plan ? (plan.cycle || '') : 'Monthly or annual';
+    if ($('#apl-desc')) $('#apl-desc').value = plan ? (plan.description || '') : '';
+    if ($('#apl-trial-days')) $('#apl-trial-days').value = plan && plan.trialDays != null ? String(plan.trialDays) : '';
+    if ($('#apl-max-products')) $('#apl-max-products').value = plan && plan.maxProducts != null && plan.maxProducts !== '' ? String(plan.maxProducts) : '';
+    if ($('#apl-max-users')) $('#apl-max-users').value = plan && plan.maxUsers != null && plan.maxUsers !== '' ? String(plan.maxUsers) : '';
+    if ($('#apl-color')) $('#apl-color').value = plan && plan.color ? plan.color : '#0a63e0';
+    if ($('#apl-visible')) $('#apl-visible').checked = plan ? plan.visible !== false : true;
+    $('#apl-features').value = plan ? (plan.features || []).join('\n') : '';
+    fillAplModules(plan ? plan.modules : defaultPlanModules());
+    var del = $('#apl-delete');
+    if (del) del.hidden = isNew;
+    setErr('apl-name-field', 'apl-name-err', ''); setErr('apl-price-field', 'apl-price-err', '');
+    openDlg('admin-plan-dialog');
+  }
   function ensureSub(S, acc) {
     if (S.subs[acc.id]) {
       var sub = S.subs[acc.id];
@@ -8447,12 +8611,19 @@
       var yearly = p.yearlyPrice != null ? p.yearlyPrice : round2((p.price || 0) * 10);
       var show = cycle === 'yearly' ? yearly : p.price;
       var suspended = rs.filter(function (r) { return r.st === 'suspended'; }).length;
-      return '<article class="plan-card' + (p.id === 'pro' ? ' featured' : '') + '" style="--c:' + p.color + '"><div class="pc-head"><span class="pc-dot"></span><h2>' + esc(p.name) + '</h2>' + (p.id === 'pro' ? '<span class="tag pc-tag">Most features</span>' : '') + '</div>' +
+      var mods = planModuleLabels(p);
+      var featLis = (p.features || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+      if (mods.length) featLis += mods.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+      var meta = '<div class="pc-meta">' + (p.visible === false ? '<span class="tag">Hidden on front</span>' : '<span class="tag ok">On front page</span>') +
+        (p.id === 'trial' ? '<span class="tag">Sign-up trial</span>' : '') +
+        (p.id === 'pro' ? '<span class="tag pc-tag">Most features</span>' : '') + '</div>';
+      return '<article class="plan-card' + (p.id === 'pro' ? ' featured' : '') + '" style="--c:' + esc(p.color || '#64748b') + '"><div class="pc-head"><span class="pc-dot"></span><h2>' + esc(p.name) + '</h2></div>' + meta +
         '<div class="pc-price"><strong>' + (show ? money(show) : 'Free') + '</strong><span>' + (show ? (cycle === 'yearly' ? '/ year' : '/ month') : '') + '</span></div>' +
         '<p class="pc-cycle">' + esc(p.cycle || '') + (p.price ? ' · Monthly ' + money(p.price) + ' · Yearly ' + money(yearly) : '') + '</p>' +
         '<a class="pc-count" href="' + link('admin/businesses', { plan: p.id, src: 'Plans' }) + '"><strong>' + rs.length + '</strong> ' + (rs.length === 1 ? 'business' : 'businesses') + ' · ' + money(mrr) + ' MRR' + (suspended ? ' · ' + suspended + ' suspended' : '') + ' <span aria-hidden="true">→</span></a>' +
-        '<ul class="pc-feat">' + (p.features || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
-        '<button class="btn btn-outline btn-block" type="button" data-edit-plan="' + esc(p.id) + '">Edit plan</button></article>';
+        '<ul class="pc-feat">' + featLis + '</ul>' +
+        '<div class="pc-actions"><button class="btn btn-outline" type="button" data-edit-plan="' + esc(p.id) + '">Edit plan</button>' +
+        '<button class="btn btn-danger" type="button" data-del-plan="' + esc(p.id) + '">Delete</button></div></article>';
     }).join('');
   }
   document.addEventListener('click', function (e) {
@@ -8461,13 +8632,47 @@
     renderAdminPlans(adminStore());
   });
   var aplId = null;
+  var aplPendingDelete = null;
+  if ($('#ap-add')) $('#ap-add').addEventListener('click', function () { openPlanDialog(null); });
   $('#ap-cards').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-edit-plan]'); if (!b) return;
-    var p = planOf(adminStore(), b.getAttribute('data-edit-plan')); aplId = p.id;
-    $('#apl-title').textContent = 'Edit plan';
-    $('#apl-name').value = p.name; $('#apl-price').value = String(p.price); if ($('#apl-yearly')) $('#apl-yearly').value = String(p.yearlyPrice != null ? p.yearlyPrice : round2((p.price || 0) * 10)); $('#apl-cycle').value = p.cycle || ''; if ($('#apl-desc')) $('#apl-desc').value = p.description || ''; if ($('#apl-trial-days')) $('#apl-trial-days').value = p.trialDays != null ? String(p.trialDays) : ''; if ($('#apl-max-products')) $('#apl-max-products').value = (p.maxProducts == null || p.maxProducts === '') ? '' : String(p.maxProducts); if ($('#apl-max-users')) $('#apl-max-users').value = (p.maxUsers == null || p.maxUsers === '') ? '' : String(p.maxUsers); $('#apl-features').value = (p.features || []).join('\n');
-    setErr('apl-name-field', 'apl-name-err', ''); setErr('apl-price-field', 'apl-price-err', '');
-    openDlg('admin-plan-dialog');
+    var ed = e.target.closest('[data-edit-plan]');
+    if (ed) { openPlanDialog(planOf(adminStore(), ed.getAttribute('data-edit-plan'))); return; }
+    var del = e.target.closest('[data-del-plan]');
+    if (del) { requestDeletePlan(del.getAttribute('data-del-plan')); return; }
+  });
+  function requestDeletePlan(id) {
+    var S = adminStore();
+    var p = planOf(S, id);
+    if (!p || p.id !== id) return toast('Plan not found.', 'err');
+    if (S.plans.length <= 1) return toast('You need at least one plan. Create another before deleting this one.', 'err');
+    if (p.id === 'trial') return toast('The Free Trial plan is used for sign-up and cannot be deleted. Hide it from the front page instead.', 'err');
+    var n = shopsOnPlan(S, p.id);
+    if (n > 0) {
+      return toast(n + ' shop' + (n === 1 ? ' is' : 's are') + ' on ' + p.name + '. Move them to another plan before deleting.', 'err');
+    }
+    aplPendingDelete = p.id;
+    $('#apd-del-title').textContent = 'Delete ' + p.name + '?';
+    $('#apd-del-sub').textContent = 'This removes the plan from Super Admin. Shops must already be on another plan.';
+    openDlg('admin-plan-del-dialog');
+  }
+  if ($('#apl-delete')) $('#apl-delete').addEventListener('click', function () {
+    if (!aplId) return;
+    closeDlg($('#admin-plan-dialog'));
+    requestDeletePlan(aplId);
+  });
+  if ($('#apd-del-confirm')) $('#apd-del-confirm').addEventListener('click', function () {
+    if (!aplPendingDelete) return;
+    var S = adminStore();
+    var id = aplPendingDelete;
+    if (S.plans.length <= 1) { toast('You need at least one plan.', 'err'); return; }
+    if (id === 'trial') { toast('Free Trial cannot be deleted.', 'err'); return; }
+    if (shopsOnPlan(S, id) > 0) { toast('Move shops off this plan first.', 'err'); return; }
+    S.plans = S.plans.filter(function (p) { return p.id !== id; });
+    if (!persistAdmin(S)) return toast("Not saved. Your browser couldn't store this change.", 'err');
+    aplPendingDelete = null;
+    closeDlg($('#admin-plan-del-dialog'));
+    adminRefresh();
+    toast('Plan deleted.');
   });
   $('#apl-form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -8476,7 +8681,29 @@
     setErr('apl-name-field', 'apl-name-err', '');
     if (isNaN(v) || v < 0 || v > 10000) return setErr('apl-price-field', 'apl-price-err', 'Enter a price from 0 to 10,000.');
     setErr('apl-price-field', 'apl-price-err', '');
-    var S = adminStore(), p = planOf(S, aplId);
+    var S = adminStore();
+    var isNew = !aplId;
+    var p = isNew ? null : planOf(S, aplId);
+    if (!isNew && (!p || p.id !== aplId)) return toast('Plan not found.', 'err');
+    if (isNew) {
+      p = {
+        id: uniquePlanId(S, name),
+        name: name,
+        price: 0,
+        yearlyPrice: 0,
+        description: '',
+        cycle: 'Monthly or annual',
+        trialDays: 0,
+        maxProducts: null,
+        maxUsers: null,
+        color: '#0a63e0',
+        visible: true,
+        modules: defaultPlanModules(),
+        features: []
+      };
+      S.plans.push(p);
+      aplId = p.id;
+    }
     p.name = name; p.price = round2(v);
     var yv = parseMoney(($('#apl-yearly') && $('#apl-yearly').value) || '');
     if (!isNaN(yv) && yv >= 0) p.yearlyPrice = round2(yv);
@@ -8489,9 +8716,13 @@
     function lim(sel) { var raw = ($(sel) && $(sel).value || '').trim(); if (!raw) return null; var n = parseInt(raw, 10); return isNaN(n) || n < 0 ? null : n; }
     p.maxProducts = lim('#apl-max-products');
     p.maxUsers = lim('#apl-max-users');
+    if ($('#apl-color')) p.color = $('#apl-color').value || p.color || '#0a63e0';
+    if ($('#apl-visible')) p.visible = !!$('#apl-visible').checked;
+    p.modules = readAplModules();
     p.features = $('#apl-features').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
     if (!persistAdmin(S)) return toast("Not saved. Your browser couldn't store this change.", 'err');
-    closeDlg($('#admin-plan-dialog')); adminRefresh(); toast(p.name + ' saved. Existing invoices and payments keep their original amounts.');
+    closeDlg($('#admin-plan-dialog')); adminRefresh();
+    toast(isNew ? (p.name + ' created.') : (p.name + ' saved. Existing invoices and payments keep their original amounts.'));
   });
   var ablF = { q: '', from: '', to: '', method: 'All', src: '', view: 'invoices', status: '' };
   function applyAblParams(p) {
@@ -9196,6 +9427,7 @@
   }
   function can(perm) { var p = ROLE_PERMS[demoRole()] || ROLE_PERMS.owner; return !!p[perm]; }
   function canRoute(r) {
+    if (r === 'plan-gate') return true;
     if (r === 'reports') return can('reports');
     if (r === 'expenses') return can('expenses');
     if (r === 'categories') return can('categories');
@@ -9211,15 +9443,29 @@
     $$('[data-route]').forEach(function (a) {
       var route = a.getAttribute('data-route');
       if (!route) return;
-      var ok = canRoute(route);
+      var ok = canRoute(route) && !planBlocksRoute(route);
       if (route === 'products' && !can('productEdit') && can('products')) ok = true;
       a.hidden = !ok;
       a.classList.toggle('nav-hidden', !ok);
     });
     var mgmt = document.querySelector('[data-mgmt-nav]');
-    if (mgmt) mgmt.hidden = !(can('categories') || can('staff') || can('shop') || can('subscription'));
+    if (mgmt) {
+      var staffOk = can('staff') && planHasModule('staff');
+      mgmt.hidden = !(can('categories') || staffOk || can('shop') || can('subscription'));
+    }
     var nsb = $('#new-sale-btn'); if (nsb) nsb.hidden = (currentRoute && currentRoute() === 'pos') || !can('pos');
-    $$('[data-need-perm]').forEach(function (el) { el.hidden = !can(el.getAttribute('data-need-perm')); });
+    $$('[data-need-perm]').forEach(function (el) {
+      var perm = el.getAttribute('data-need-perm');
+      var ok = can(perm);
+      if (perm === 'expenses' && !planHasModule('expenses')) ok = false;
+      if (perm === 'reports' && !planHasModule('reports')) ok = false;
+      if (perm === 'staff' && !planHasModule('staff')) ok = false;
+      el.hidden = !ok;
+    });
+    $$('[data-plan-mod]').forEach(function (el) {
+      var mod = el.getAttribute('data-plan-mod');
+      el.hidden = !planHasModule(mod);
+    });
     // Icon-rail tooltips from label text
     $$('.side-nav a, .side-logout, .side-account').forEach(function (el) {
       var lab = el.querySelector('span');
@@ -9310,7 +9556,8 @@
     var link = (data && data.telegramLink) || '';
     var a = $('#help-telegram');
     if (a) {
-      if (link) { a.href = link; a.hidden = false; }
+      if (!planHasModule('telegram')) { a.hidden = true; return; }
+      if (link) { a.href = link; a.hidden = false; a.target = '_blank'; }
       else { a.href = '#/shop'; a.hidden = false; a.removeAttribute('target'); }
     }
   }
@@ -9416,12 +9663,15 @@
     $('#sub-current').innerHTML = '<div class="set-body"><div class="panel-head" style="padding:0;border:0"><div><h2>Current plan</h2><p class="ph-sub">' + esc(plan.name) + ' · ' + esc(st) + ' · renews ' + fmtDay(sub.renewal) + '</p></div></div>' +
       '<p class="sub-price">' + money(cycle === 'yearly' ? round2(plan.yearlyPrice != null ? plan.yearlyPrice : (plan.price || 0) * 10) : (plan.price || 0)) + ' <span class="sub-cycle">/ ' + (cycle === 'yearly' ? 'year' : 'month') + (cycle === 'yearly' && plan.price ? ' (2 months free)' : '') + '</span></p>' +
       '<p class="hint">Manual payment status is shown in billing history. Contact support via Telegram to change plans.</p></div>';
-    $('#sub-plans').innerHTML = S.plans.map(function (p) {
+    var subList = visiblePlans(S);
+    if (subList.every(function (p) { return p.id !== plan.id; })) subList = [plan].concat(subList);
+    $('#sub-plans').innerHTML = subList.map(function (p) {
       var price = cycle === 'yearly' ? round2(p.yearlyPrice != null ? p.yearlyPrice : (p.price || 0) * 10) : (p.price || 0);
       var cur = p.id === plan.id;
+      var lines = planPublicLines(p);
       return '<div class="sub-card' + (cur ? ' is-current' : '') + '"><h3>' + esc(p.name) + (cur ? ' <span class="tag">Current</span>' : '') + '</h3>' +
         '<div class="sub-price">' + money(price) + '</div><div class="sub-cycle">' + (cycle === 'yearly' ? 'Billed yearly' : 'Billed monthly') + '</div>' +
-        '<ul class="hint" style="margin:10px 0 0;padding-left:18px">' + (p.features || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
+        '<ul class="hint" style="margin:10px 0 0;padding-left:18px">' + lines.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
     }).join('');
     var hist = data.billingHistory || [];
     $('#sub-hist-body').innerHTML = hist.map(function (h) {
@@ -9524,7 +9774,7 @@
       if (commit(function () { p.stock = Math.max(0, (p.stock || 0) + dlt); if (data.starter) data.starter = false; })) { renderProducts(); if (currentRoute() === 'pos') renderPos(); toast(p.name + ' stock → ' + p.stock); }
       return;
     }
-    if (e.target.closest('#rep-print-pdf')) { exportFinancesPdf(); return; }
+    if (e.target.closest('#rep-print-pdf')) { if (!planHasModule('export')) return toast('Exports are not in your plan. Upgrade in Subscription.', 'err'); exportFinancesPdf(); return; }
     if (e.target.closest('#download-receipt-pdf')) {
       var paper = (data && data.receiptPaper) || '80';
       var label = paper === '58' ? '58mm' : paper === 'a4' ? 'A4' : '80mm';
@@ -9637,6 +9887,10 @@
     if (p.trialDays > 0) lines.push(p.trialDays + '-day free trial');
     lines.push(planLimitLabel('products', p.maxProducts));
     lines.push(planLimitLabel('users', p.maxUsers));
+    lines.push('Core POS, orders and products');
+    planModuleLabels(p).forEach(function (f) {
+      if (lines.indexOf(f) === -1) lines.push(f);
+    });
     (p.features || []).forEach(function (f) {
       if (!f || isPlanLimitFeature(f)) return;
       if (lines.indexOf(f) === -1) lines.push(f);
@@ -9651,7 +9905,7 @@
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
     });
-    host.innerHTML = S.plans.map(function (p) {
+    host.innerHTML = visiblePlans(S).map(function (p) {
       var monthly = Number(p.price) || 0;
       var annual = p.yearlyPrice != null ? Number(p.yearlyPrice) : round2(monthly * 10);
       var amt = pubCycle === 'annual' ? annual : monthly;

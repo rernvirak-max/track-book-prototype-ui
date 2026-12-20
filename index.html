@@ -3533,13 +3533,39 @@
   }
   html[data-theme="dark"] .pub-mobile-menu{background:#121a2c; border-color:#243149}
   .pub-nav.is-open .pub-mobile-menu{display:flex}
-  .pub-mobile-menu a{text-decoration:none; color:inherit; font-weight:650; padding:12px; border-radius:10px}
-  .pub-mobile-menu a:hover{background:rgba(10,99,224,.08); color:#0a63e0}
+  .pub-mobile-menu > a{text-decoration:none; color:inherit; font-weight:650; padding:12px; border-radius:10px; min-height:44px; display:flex; align-items:center}
+  .pub-mobile-menu > a:hover{background:rgba(10,99,224,.08); color:#0a63e0}
+  html[data-theme="dark"] .pub-mobile-menu > a:hover{background:rgba(10,99,224,.18); color:#8ec2ff}
+  .pub-menu-btn{flex:none}
+  .pub-nav .brand{min-width:0; flex:1 1 auto}
+  .pub-nav .brand span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .pub-nav-acts{flex:none; margin-left:8px}
+  .pub-menu-ctas{display:flex; flex-direction:column; gap:8px; margin-top:8px; padding-top:8px; border-top:1px solid #e6ebf2}
+  html[data-theme="dark"] .pub-menu-ctas{border-top-color:#243149}
+  .pub-menu-ctas .btn{width:100%; min-height:44px; justify-content:center}
+  /* Tablet: links in menu; keep Start free trial in header when it fits */
   @media (max-width:860px){
-    .pub-nav-links{display:none}
-    .pub-menu-btn{display:inline-flex}
-    .pub-nav{flex-wrap:wrap}
-    .pub-nav-acts .btn-ghost#pub-theme{display:none}
+    #public-view .pub-nav-links{display:none}
+    #public-view .pub-menu-btn{display:inline-flex; width:44px; height:44px}
+    #public-view .pub-nav{flex-wrap:wrap; gap:10px; padding-left:16px; padding-right:16px}
+    #public-view .pub-nav-acts .btn-ghost#pub-theme{display:none}
+    #public-view .pub-nav-acts a.btn-ghost[href="#/login"]{display:none}
+  }
+  /* Phone: logo + hamburger only; CTAs live in the menu */
+  @media (max-width:600px){
+    #public-view .pub-nav{flex-wrap:wrap; gap:8px; padding:12px 14px; max-width:100%; overflow:visible}
+    #public-view .pub-nav-links{display:none}
+    #public-view .pub-nav-acts{margin-left:auto}
+    #public-view .pub-nav-acts > .btn:not(.pub-menu-btn){display:none !important}
+    #public-view .pub-nav-acts #pub-theme{display:none !important}
+    #public-view .pub-menu-btn{display:inline-flex; width:44px; height:44px}
+    #public-view .pub-mobile-menu{margin-top:2px}
+  }
+  /* Legal/privacy header: keep Home + Log in readable on narrow phones */
+  @media (max-width:600px){
+    #legal-view .pub-nav{padding:12px 14px; gap:8px}
+    #legal-view .pub-nav-acts{margin-left:auto; gap:6px}
+    #legal-view .pub-nav-acts .btn{min-height:40px; padding:0 12px; font-size:13px}
   }
 
   .pub-hero{
@@ -3932,7 +3958,7 @@
     .page-actions .btn-sm, .asd-actions .btn-sm{min-height:44px; padding:0 14px}
     .dlg .form .row-2, .dlg .row-2, .set-body .row-2, .form .row-2{grid-template-columns:1fr !important}
     .auth-card .row-2{grid-template-columns:1fr !important}
-    .pub-nav{flex-wrap:wrap; gap:8px}
+    /* pub-nav phone rules handled above */
     .pub-hero h1{font-size:clamp(28px, 8vw, 40px)}
     .pub-price-grid, .price-grid, .pub-plans{grid-template-columns:1fr !important}
     .chart-box, .ao-chart, .rep-chart{max-width:100%; overflow:hidden}
@@ -3943,6 +3969,103 @@
   @media (min-width: 701px) and (max-width: 1024px) and (orientation: landscape){
     .page-head{flex-wrap:wrap}
     .page-actions{flex-wrap:wrap}
+  }
+
+
+  /* ===== Follow-up: phone header / actions / cart contrast ===== */
+  @media (max-width: 700px){
+    .page-actions{
+      display:grid !important;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:8px;
+      width:100%;
+      align-items:stretch;
+    }
+    .page-actions > .btn,
+    .page-actions > a.btn{
+      width:100%; min-height:44px; height:auto; padding:0 12px;
+      justify-content:center; text-align:center; white-space:nowrap;
+      font-size:14px;
+    }
+    .page-actions > :only-child{grid-column:1 / -1}
+    .page-actions > :nth-child(3):last-child{grid-column:1 / -1}
+    .page-actions .btn-sm{min-height:44px; padding:0 12px}
+    .page-head{align-items:stretch}
+    /* Period / chip rows: scroll inside container, never clip page */
+    .period, #orders-period, #rep-periods, #ar-periods, #abl-status, #abl-method,
+    .rep-bar > .chips, .toolbar.filters > .chips{
+      display:flex; flex-wrap:nowrap; gap:8px;
+      overflow-x:auto; overflow-y:hidden;
+      -webkit-overflow-scrolling:touch;
+      max-width:100%;
+      padding:2px 2px 8px;
+      margin-left:0; margin-right:0;
+      scrollbar-width:thin;
+    }
+    .period .chip, #orders-period .chip, #rep-periods .chip, #ar-periods .chip,
+    .chips .chip{flex:0 0 auto}
+  }
+  @media (max-width: 860px){
+    .period, #orders-period, #rep-periods, #ar-periods{
+      display:flex; flex-wrap:nowrap; gap:8px;
+      overflow-x:auto; -webkit-overflow-scrolling:touch;
+      max-width:100%; padding-bottom:6px;
+    }
+    .period .chip, #orders-period .chip, #rep-periods .chip, #ar-periods .chip{flex:0 0 auto}
+  }
+
+  /* POS cart bar: white text on darker brand blues (AA+ on both ends) */
+  .mobile-cart-bar,
+  .mobile-cart-bar:disabled,
+  .mobile-cart-bar:disabled:hover{
+    color:#fff !important;
+    background:#0a63e0 !important;
+    background-image:linear-gradient(135deg, #0a63e0, #0b1f5c) !important;
+    border:0 !important;
+    opacity:1;
+  }
+  .mobile-cart-bar #mc-count,
+  .mobile-cart-bar #mc-total,
+  .mobile-cart-bar:disabled #mc-count,
+  .mobile-cart-bar:disabled #mc-total{
+    color:#fff !important;
+    opacity:1;
+    font-weight:700;
+    text-shadow:0 1px 2px rgba(11,31,92,.35);
+  }
+  html[data-theme="dark"] .mobile-cart-bar:disabled{
+    background:#0a63e0 !important;
+    background-image:linear-gradient(135deg, #0a63e0, #0b1f5c) !important;
+    color:#fff !important;
+    border-color:transparent !important;
+  }
+  @media (max-width:700px){
+    .page-actions > .rate-pill{grid-column:1 / -1; width:100%; justify-content:center; min-height:44px}
+    .page-actions > .back-dash{display:none}
+  }
+
+  /* Tiny phones: keep topbars from clipping */
+  @media (max-width: 360px){
+    .pub-nav{padding:10px 12px}
+    .topbar{padding:0 10px}
+    .page-actions > .btn, .page-actions > a.btn{font-size:13px; padding:0 8px}
+    .content{padding-left:12px; padding-right:12px}
+  }
+  @media (max-width: 320px){
+    .pub-nav .brand span{font-size:16px}
+    .page-actions{grid-template-columns:1fr !important}
+  }
+
+
+  @media (max-width:700px){
+    .page-head{gap:12px; width:100%; max-width:100%}
+    .page-head > .btn{width:100%; min-height:44px; justify-content:center}
+    .toolbar.filters{max-width:100%; overflow:visible}
+    .rep-bar{max-width:100%; overflow:visible}
+  }
+  /* Tablet: keep Start free trial visible on public header */
+  @media (min-width:601px) and (max-width:860px){
+    #public-view .pub-nav-acts a.btn-primary[href="#/trial"]{display:inline-flex !important}
   }
 
 </style>
@@ -3980,8 +4103,10 @@
         <a href="#pub-how">How it works</a>
         <a href="#pub-pricing">Pricing</a>
         <a href="#pub-faq">FAQ</a>
-        <a href="#/login">Log in</a>
-        <a href="#/trial">Start free trial</a>
+        <div class="pub-menu-ctas">
+          <a class="btn btn-outline" href="#/login">Log in</a>
+          <a class="btn btn-primary" href="#/trial">Start free trial</a>
+        </div>
       </div>
     </header>
 
@@ -4395,8 +4520,8 @@
         <div class="page-head">
           <div><h1 id="dash-title">Dashboard</h1><p id="dash-sub">Overview of your shop</p></div>
           <div class="page-actions">
-            <a class="btn btn-ghost link-arrow" id="dash-report-link" href="#/reports" data-need-perm="reports">View full report <span aria-hidden="true">→</span></a>
-            <button class="btn btn-outline" type="button" data-open="expense-dialog" data-need-perm="expenses">Add expense</button>
+            <a class="btn btn-outline" id="dash-report-link" href="#/reports" data-need-perm="reports">View full report</a>
+            <button class="btn btn-primary" type="button" data-open="expense-dialog" data-need-perm="expenses">Add expense</button>
           </div>
         </div>
         <div class="period" id="period" role="group" aria-label="Time period"></div>
@@ -5020,7 +5145,7 @@
       </section>
 
       <section id="aview-plans" data-aview hidden aria-labelledby="ap-title">
-        <div class="page-head"><div><h1 id="ap-title">Plans</h1><p>Monthly and yearly pricing per plan. Price changes apply to future invoices and payments only.</p></div><button class="btn btn-primary" type="button" id="ap-add">Add plan</button></div>
+        <div class="page-head"><div><h1 id="ap-title">Plans</h1><p>Monthly and yearly pricing per plan. Price changes apply to future invoices and payments only.</p></div><div class="page-actions"><button class="btn btn-primary" type="button" id="ap-add">Add plan</button></div></div>
         <div class="bill-tog" role="group" aria-label="Plan pricing cycle" id="ap-cycle-tog">
           <button type="button" data-ap-cycle="monthly" aria-pressed="true">Monthly</button>
           <button type="button" data-ap-cycle="yearly" aria-pressed="false">Yearly</button>

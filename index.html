@@ -1028,10 +1028,29 @@
   .sub-card .btn{margin-top:12px}
   .force-pass-banner{margin:0 0 14px; padding:12px 14px; border-radius:12px; background:#eef5ff; border:1px solid #cfe0ff; color:#0b1f5c; font-size:13.5px}
   html[data-theme="dark"] .force-pass-banner{background:#152238; border-color:#243149; color:#e8eef8}
-  .suspended-screen{max-width:440px; margin:64px auto; text-align:center; padding:36px 28px; border-radius:20px; border:1px solid var(--line); background:var(--surface); box-shadow:0 16px 40px -28px rgba(15,58,95,.35)}
+  .suspended-screen{max-width:440px; margin:64px auto; text-align:center; padding:36px 28px; border-radius:20px; border:1px solid #e6ebf2; background:var(--surface); box-shadow:0 16px 40px -28px rgba(15,58,95,.35)}
   .suspended-screen h1{margin:0 0 8px; font-size:22px; color:#0b1f5c}
-  .suspended-screen p{margin:0 0 18px; color:var(--muted); line-height:1.5}
-  html[data-theme="dark"] .suspended-screen h1{color:#eef3ff}
+  .suspended-screen p{margin:0 0 14px; color:var(--muted); line-height:1.55}
+  .suspended-screen .suspend-renew{margin:0 0 16px; color:#0b1f5c; font-weight:650; font-size:14.5px}
+  .suspend-delete-warn{
+    display:none; margin:0 0 16px; padding:12px 14px; border-radius:12px;
+    background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-weight:700; font-size:14px; line-height:1.45
+  }
+  .suspend-delete-warn.is-on{display:block}
+  html[data-theme="dark"] .suspended-screen{border-color:#243149}
+  html[data-theme="dark"] .suspended-screen h1,html[data-theme="dark"] .suspended-screen .suspend-renew{color:#eef3ff}
+  html[data-theme="dark"] .suspend-delete-warn{background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.35); color:#fca5a5}
+  .life-badge{display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .st-badge.st-readonly{background:#fff8eb; color:#7a3a05}
+  .st-badge.st-deletion{background:#fef2f2; color:#991b1b}
+  html[data-theme="dark"] .st-badge.st-readonly{background:rgba(251,191,36,.16); color:#fbbf24}
+  html[data-theme="dark"] .st-badge.st-deletion{background:rgba(239,68,68,.16); color:#fca5a5}
+  .life-dates{display:block; font-size:11.5px; color:var(--muted); font-weight:550; margin-top:2px}
+  .sa-delete-warn{margin:10px 0 0; padding:10px 12px; border-radius:12px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:13.5px; font-weight:700}
+  html[data-theme="dark"] .sa-delete-warn{background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.35); color:#fca5a5}
+  @media (prefers-reduced-motion:reduce){
+    .suspend-delete-warn,.sa-delete-warn{transition:none !important}
+  }
   #admin-shop-dialog,#admin-extend-dialog,#admin-plan-change-dialog,#admin-order-dialog,#tg-alert-dialog,#force-pass-dialog{width:min(520px, calc(100% - 28px))}
 
 
@@ -4613,8 +4632,10 @@
 
 <section id="suspended-view" hidden>
   <div class="suspended-screen">
-    <h1>Shop suspended</h1>
+    <h1 id="suspended-title">Shop suspended</h1>
     <p id="suspended-msg">This shop is suspended. Contact support to renew or reactivate your account. Your data is kept.</p>
+    <p class="suspend-renew" id="suspended-renew">Renew to restore access.</p>
+    <p class="suspend-delete-warn" id="suspended-delete-warn" role="alert" hidden></p>
     <button class="btn btn-outline" type="button" id="suspended-back">Back to log in</button>
   </div>
 </section>
@@ -8732,7 +8753,7 @@
     facebook: '',
     instagram: '',
     privacy: 'Policy text to be provided by the business owner',
-    terms: 'Policy text to be provided by the business owner'
+    terms: 'TrackBook Terms of Service\n\nBy using TrackBook you agree to keep your account details accurate and to pay for any paid plan you choose.\n\nSubscription and data retention\nIf a shop subscription or free trial expires, the shop stays available in read-only mode for 3 months so you can view your records. After those 3 months, the shop is suspended and owners and staff cannot sign in until the plan is renewed. Shop data is kept until 12 months after the expiry date, then it is deleted. Starting 30 days before that deletion date, TrackBook shows a clear warning. Renewing or extending the plan restores normal access and stops the deletion schedule.\n\nContact the platform operator if you need help renewing.'
   };
   var adminPlanCycle = 'monthly';
   var PAY_METHODS = ['ABA / KHQR', 'Cash', 'Bank transfer'], PAYMC = { 'ABA / KHQR': '#0EA5E9', 'Cash': '#0a63e0', 'Bank transfer': '#d97706' };
@@ -8862,7 +8883,101 @@
     if ($('#tg-alert-body')) $('#tg-alert-body').textContent = text;
     openDlg('tg-alert-dialog');
   }
-  function isSuspended(accId) { var s = load(KA, null); return !!(s && s.subs && s.subs[accId] && s.subs[accId].status === 'suspended'); }
+  function retentionDates(expiryYmd) {
+    if (!validYmd(expiryYmd)) return null;
+    return {
+      expiry: expiryYmd,
+      readonlyUntil: addMonths(expiryYmd, 3),
+      deleteOn: addMonths(expiryYmd, 12)
+    };
+  }
+  function retentionStage(sub) {
+    var empty = { stage: 'active', expiry: '', readonlyUntil: '', deleteOn: '', daysToDelete: null, warnDeletion: false, manual: false };
+    if (!sub) return empty;
+    var rd = retentionDates(sub.renewal);
+    var t = todayStr();
+    if (!rd) {
+      if (sub.status === 'suspended') return { stage: 'suspended', expiry: '', readonlyUntil: '', deleteOn: '', daysToDelete: null, warnDeletion: false, manual: true };
+      return empty;
+    }
+    var daysToDelete = daysTo(rd.deleteOn);
+    var warnDeletion = daysToDelete <= 30;
+    if (sub.renewal >= t) {
+      if (sub.status === 'suspended') {
+        return { stage: 'suspended', expiry: rd.expiry, readonlyUntil: rd.readonlyUntil, deleteOn: rd.deleteOn, daysToDelete: daysToDelete, warnDeletion: false, manual: true };
+      }
+      var cur = (sub.plan === 'trial' || sub.status === 'trial') ? 'trial' : 'active';
+      return { stage: cur, expiry: rd.expiry, readonlyUntil: rd.readonlyUntil, deleteOn: rd.deleteOn, daysToDelete: daysToDelete, warnDeletion: false, manual: false };
+    }
+    if (t >= rd.deleteOn || sub.retention === 'scheduled_deletion') {
+      return { stage: 'scheduled_deletion', expiry: rd.expiry, readonlyUntil: rd.readonlyUntil, deleteOn: rd.deleteOn, daysToDelete: daysToDelete, warnDeletion: true, manual: false };
+    }
+    if (t >= rd.readonlyUntil) {
+      return { stage: 'suspended', expiry: rd.expiry, readonlyUntil: rd.readonlyUntil, deleteOn: rd.deleteOn, daysToDelete: daysToDelete, warnDeletion: warnDeletion, manual: false };
+    }
+    if (sub.status === 'suspended') {
+      return { stage: 'suspended', expiry: rd.expiry, readonlyUntil: rd.readonlyUntil, deleteOn: rd.deleteOn, daysToDelete: daysToDelete, warnDeletion: warnDeletion, manual: true };
+    }
+    return { stage: 'readonly', expiry: rd.expiry, readonlyUntil: rd.readonlyUntil, deleteOn: rd.deleteOn, daysToDelete: daysToDelete, warnDeletion: false, manual: false };
+  }
+  function applyRetentionToSub(sub) {
+    if (!sub || !validYmd(sub.renewal)) return false;
+    var t = todayStr(), changed = false, rd = retentionDates(sub.renewal);
+    if (sub.renewal >= t) {
+      if (sub.retention && sub.status !== 'suspended') { delete sub.retention; changed = true; }
+      return changed;
+    }
+    if (t >= rd.deleteOn) {
+      if (sub.status !== 'suspended') { sub.status = 'suspended'; changed = true; }
+      if (sub.retention !== 'scheduled_deletion') { sub.retention = 'scheduled_deletion'; changed = true; }
+    } else if (t >= rd.readonlyUntil) {
+      if (sub.status !== 'suspended') { sub.status = 'suspended'; changed = true; }
+      if (sub.retention !== 'auto_suspended') { sub.retention = 'auto_suspended'; changed = true; }
+    } else if (sub.status !== 'suspended') {
+      if (sub.status !== 'overdue') { sub.status = 'overdue'; changed = true; }
+      if (sub.retention !== 'readonly') { sub.retention = 'readonly'; changed = true; }
+    }
+    return changed;
+  }
+  function lifecycleLabel(stage) {
+    if (stage === 'readonly') return 'Read-only';
+    if (stage === 'scheduled_deletion') return 'Scheduled for deletion';
+    if (stage === 'suspended') return 'Suspended';
+    if (stage === 'trial') return 'Trial';
+    if (stage === 'active') return 'Active';
+    return stage || '—';
+  }
+  function lifecycleBadgeHtml(life) {
+    if (!life) return '';
+    var cls = 'st-active', label = lifecycleLabel(life.stage);
+    if (life.stage === 'readonly') cls = 'st-readonly';
+    else if (life.stage === 'scheduled_deletion') cls = 'st-deletion';
+    else if (life.stage === 'suspended') cls = 'st-suspended';
+    else if (life.stage === 'trial') cls = 'st-trial';
+    else if (life.stage === 'overdue') cls = 'st-overdue';
+    var extra = '';
+    if (life.stage === 'scheduled_deletion') extra = 'Data deletion date ' + fmtDay(life.deleteOn);
+    else if (life.stage === 'suspended' && life.warnDeletion) extra = 'Data will be deleted on ' + fmtDay(life.deleteOn);
+    else if (life.stage === 'suspended' && life.deleteOn) extra = 'Data kept until ' + fmtDay(life.deleteOn);
+    else if (life.stage === 'readonly') extra = 'Read-only until ' + fmtDay(life.readonlyUntil) + ' · delete on ' + fmtDay(life.deleteOn);
+    else if (life.daysToDelete != null && life.daysToDelete >= 0 && life.daysToDelete <= 30 && (life.stage === 'suspended' || life.stage === 'scheduled_deletion')) {
+      extra = 'Deletion in ' + life.daysToDelete + (life.daysToDelete === 1 ? ' day' : ' days');
+    }
+    if (life.stage === 'scheduled_deletion' && life.daysToDelete != null && life.daysToDelete <= 0) extra = 'Data will be deleted on ' + fmtDay(life.deleteOn);
+    if (life.stage === 'suspended' && life.daysToDelete != null && life.daysToDelete >= 0 && life.daysToDelete <= 30) {
+      extra = 'Deletion in ' + life.daysToDelete + (life.daysToDelete === 1 ? ' day' : ' days') + ' · ' + fmtDay(life.deleteOn);
+    }
+    return '<span class="life-badge"><span class="st-badge ' + cls + '">' + esc(label) + '</span>' +
+      (extra ? '<span class="life-dates">' + esc(extra) + '</span>' : '') + '</span>';
+  }
+  function isSuspended(accId) {
+    var s = load(KA, null);
+    var sub = s && s.subs && s.subs[accId];
+    if (!sub) return false;
+    if (sub.status === 'suspended') return true;
+    var life = retentionStage(sub);
+    return life.stage === 'suspended' || life.stage === 'scheduled_deletion';
+  }
   var SUSPENDED_MSG = 'This shop account is suspended. Please contact support to renew.';
 
   function showSuspendedScreen(acc) {
@@ -8872,7 +8987,25 @@
     if ($('#public-view')) $('#public-view').hidden = true;
     if ($('#suspended-view')) {
       $('#suspended-view').hidden = false;
-      if ($('#suspended-msg')) $('#suspended-msg').textContent = (acc && acc.business ? (acc.business + ' is suspended. ') : '') + 'Contact support to renew or reactivate. Your data is kept.';
+      var S = adminStore(), sub = acc ? ensureSub(S, acc) : null;
+      if (sub && applyRetentionToSub(sub)) persistAdmin(S);
+      var life = retentionStage(sub || {});
+      var name = acc && acc.business ? acc.business : 'This shop';
+      if ($('#suspended-title')) {
+        $('#suspended-title').textContent = life.stage === 'scheduled_deletion' ? 'Scheduled for deletion' : 'Shop suspended';
+      }
+      if ($('#suspended-msg')) {
+        var keep = life.deleteOn ? (' Your data is kept until ' + fmtDay(life.deleteOn) + '.') : ' Your data is kept.';
+        $('#suspended-msg').textContent = name + ' is suspended and cannot be opened.' + keep + ' Contact support or ask Super Admin to renew.';
+      }
+      if ($('#suspended-renew')) $('#suspended-renew').textContent = 'Renew to restore access.';
+      var warn = $('#suspended-delete-warn');
+      if (warn) {
+        var showWarn = !!(life.deleteOn && (life.warnDeletion || life.stage === 'scheduled_deletion'));
+        warn.hidden = !showWarn;
+        warn.classList.toggle('is-on', showWarn);
+        warn.textContent = showWarn ? ('Data will be deleted on ' + fmtDay(life.deleteOn) + '.') : '';
+      }
     } else {
       showMsg($('#login-msg'), SUSPENDED_MSG);
       $('#auth-view').hidden = false;
@@ -9144,10 +9277,18 @@
     persistAdmin(S);
   }
   function shopRows(S) {
-    return accounts().map(function (a) {
+    var changed = false;
+    var rows = accounts().map(function (a) {
       var sub = ensureSub(S, a);
-      return { acc: a, sub: sub, st: subStatus(sub), plan: planOf(S, sub.plan) };
+      if (applyRetentionToSub(sub)) changed = true;
+      var life = retentionStage(sub);
+      var st = subStatus(sub);
+      if (life.stage === 'scheduled_deletion' || life.stage === 'suspended') st = 'suspended';
+      else if (life.stage === 'readonly') st = 'overdue';
+      return { acc: a, sub: sub, st: st, plan: planOf(S, sub.plan), life: life };
     });
+    if (changed) persistAdmin(S);
+    return rows;
   }
   var ST_LABEL = { active: 'Active', trial: 'Trial', overdue: 'Overdue', suspended: 'Suspended' };
   function stBadge(st) { return '<span class="st-badge st-' + st + '">' + (ST_LABEL[st] || st) + '</span>'; }
@@ -9405,8 +9546,8 @@
       var lim = shopLimitStatus(r.acc.id, S);
       return '<tr class="clickable" data-href="#/admin/businesses/' + encodeURIComponent(r.acc.id) + '"><td><div class="p-cell"><span class="p-badge" style="--accent:' + r.plan.color + '">' + esc((r.acc.business || '?').charAt(0).toUpperCase()) + '</span><div><strong>' + esc(r.acc.business) + (r.acc.demo ? '<span class="tag">Demo</span>' : '') + (lim.over ? '<span class="tag overlimit">Over limit</span>' : '') + '</strong><span class="sub">' + esc(r.acc.id) + ' · Joined ' + joined + (lim.over ? ' · ' + lim.products + '/' + fmtLimit(lim.maxProducts) + ' products · ' + lim.users + '/' + fmtLimit(lim.maxUsers) + ' users' : '') + '</span></div></div></td>' +
         '<td data-label="Owner"><strong>' + esc(r.acc.owner) + '</strong><span class="sub">' + esc(r.acc.contact) + '</span></td>' +
-        '<td data-label="Plan">' + planPill(r.plan) + '</td><td data-label="Status">' + stBadge(r.st) + '</td>' +
-        '<td data-label="Renewal">' + fmtDay(r.sub.renewal) + '<span class="sub ' + (r.st === 'overdue' ? 'neg-t' : '') + '">' + renewText(r) + '</span></td>' +
+        '<td data-label="Plan">' + planPill(r.plan) + '</td><td data-label="Status">' + lifecycleBadgeHtml(r.life || retentionStage(r.sub)) + '</td>' +
+        '<td data-label="Renewal">' + fmtDay(r.sub.renewal) + '<span class="sub ' + (r.st === 'overdue' || (r.life && r.life.stage === 'readonly') ? 'neg-t' : '') + '">' + renewText(r) + '</span></td>' +
         '<td class="r" data-label="Actions"><span class="acts">' +
         '<a class="btn btn-outline btn-sm" href="#/admin/businesses/' + encodeURIComponent(r.acc.id) + '">Open</a>' +
         '<span class="row-menu" data-row-menu="' + esc(r.acc.id) + '"><button class="btn btn-ghost btn-sm" type="button" data-menu-toggle="' + esc(r.acc.id) + '" aria-haspopup="true">Actions ▾</button>' +
@@ -9430,8 +9571,23 @@
   function setShopStatus(id, suspend) {
     var S = adminStore(), acc = accounts().filter(function (a) { return a.id === id; })[0]; if (!acc) return;
     var sub = ensureSub(S, acc);
-    if (suspend) sub.status = 'suspended';
-    else sub.status = sub.renewal < todayStr() ? 'overdue' : (sub.plan === 'trial' ? 'trial' : 'active');
+    if (suspend) {
+      sub.status = 'suspended';
+      delete sub.retention;
+    } else {
+      delete sub.retention;
+      if (sub.renewal < todayStr()) {
+        applyRetentionToSub(sub);
+        if (sub.status === 'suspended') {
+          /* still inside auto-suspend window — keep blocked until extended */
+        } else {
+          sub.status = 'overdue';
+          sub.retention = 'readonly';
+        }
+      } else {
+        sub.status = sub.plan === 'trial' ? 'trial' : 'active';
+      }
+    }
     if (!persistAdmin(S)) return toast("Not saved. Your browser couldn't store this change.", 'err');
     toast(acc.business + (suspend ? ' is suspended. The owner can no longer log in.' : ' is reactivated. The owner can log in.'));
     adminRefresh(); if ($('#admin-biz-dialog').open) openBizDetail(id, true);
@@ -9449,7 +9605,8 @@
     var S = adminStore(), acc = accounts().filter(function (a) { return a.id === id; })[0]; if (!acc) return 'Business not found.';
     var sub = ensureSub(S, acc);
     sub.renewal = newDate;
-    if (sub.status !== 'suspended') sub.status = sub.plan === 'trial' ? 'trial' : 'active';
+    delete sub.retention;
+    sub.status = sub.plan === 'trial' ? 'trial' : 'active';
     if (note) sub.note = note;
     if (!persistAdmin(S)) return "Not saved. Your browser couldn't store this change.";
     return '';
@@ -9483,15 +9640,19 @@
     pays.forEach(function (p) { hist.push({ date: p.date, html: '<li><span>' + fmtDay(p.date) + ' · Payment · ' + esc(p.method) + ' · ' + p.months + (p.months === 1 ? ' month' : ' months') + (p.ref ? ' · ' + esc(p.ref) : '') + '</span><strong>' + money(p.amount) + '</strong></li>' }); });
     invs.forEach(function (inv) { var st = invoiceState(inv); hist.push({ date: inv.issueDate, html: '<li><span>' + fmtDay(inv.issueDate) + ' · ' + esc(inv.number) + ' · ' + (INV_LABEL[st] || st) + '</span><strong>' + money(inv.amount) + '</strong></li>' }); });
     hist.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var life = r.life || retentionStage(r.sub);
     $('#abd-body').innerHTML =
-      '<div class="abd-status">' + stBadge(r.st) + planPill(r.plan) + '<span class="muted">' + esc(r.acc.id) + '</span></div>' +
+      '<div class="abd-status">' + lifecycleBadgeHtml(life) + planPill(r.plan) + '<span class="muted">' + esc(r.acc.id) + '</span></div>' +
       '<div class="sub-grid">' +
         '<div class="u-stat"><span>Plan</span><strong>' + esc(r.plan.name) + '</strong><em>' + (r.plan.price ? money(r.plan.price) + '/mo' : 'No monthly fee') + '</em></div>' +
-        '<div class="u-stat"><span>Status</span><strong>' + (ST_LABEL[r.st] || r.st) + '</strong></div>' +
+        '<div class="u-stat"><span>Lifecycle</span><strong>' + esc(lifecycleLabel(life.stage)) + '</strong><em>' + esc(ST_LABEL[r.st] || r.st) + '</em></div>' +
         '<div class="u-stat"><span>Renewal / Expiry</span><strong>' + fmtDay(r.sub.renewal) + '</strong><em>' + renewText(r) + '</em></div>' +
+        '<div class="u-stat"><span>Read-only until</span><strong>' + (life.readonlyUntil ? fmtDay(life.readonlyUntil) : '—') + '</strong><em>Then suspended</em></div>' +
+        '<div class="u-stat"><span>Data deletion</span><strong>' + (life.deleteOn ? fmtDay(life.deleteOn) : '—') + '</strong><em>' + (life.daysToDelete != null && life.daysToDelete >= 0 ? ('In ' + life.daysToDelete + ' days') : (life.stage === 'scheduled_deletion' ? 'Scheduled' : '12 months after expiry')) + '</em></div>' +
         '<div class="u-stat"><span>Total Paid to Platform</span><strong>' + money(paid) + '</strong><em>' + pays.length + (pays.length === 1 ? ' payment' : ' payments') + '</em></div>' +
         '<div class="u-stat"><span>Unpaid Invoices</span><strong>' + money(openAmt) + '</strong><em>' + openN + ' open</em></div>' +
         '<div class="u-stat"><span>Last Login</span><strong>' + esc(fmtLogin(r.acc)) + '</strong></div></div>' +
+      (life.warnDeletion || life.stage === 'scheduled_deletion' ? '<p class="sa-delete-warn" role="alert">Data will be deleted on ' + fmtDay(life.deleteOn) + '.</p>' : '') +
       (r.sub.note ? '<p class="notice"><span><strong>Admin note.</strong> ' + esc(r.sub.note) + '</span></p>' : '') +
       '<h3 class="mini-h">Subscription billing history</h3>' + (hist.length ? '<ul class="abd-pays">' + hist.slice(0, 8).map(function (h) { return h.html; }).join('') + '</ul>' : '<p class="muted abd-none">No subscription invoices or payments yet.</p>');
     $('#abd-plan').innerHTML = S.plans.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === r.plan.id ? ' selected' : '') + '>' + esc(p.name) + (p.price ? ' — ' + money(p.price) + '/mo' : ' — Free') + '</option>'; }).join('');
@@ -9513,7 +9674,15 @@
     var sub = ensureSub(S, acc);
     if (d < todayStr() && d !== sub.renewal) return showMsg($('#abd-msg'), 'Choose today or a future date. Use Extend to push an overdue renewal forward.', 'bad');
     sub.plan = planId; sub.renewal = d;
-    if (sub.status !== 'suspended') sub.status = d < todayStr() ? 'overdue' : (planId === 'trial' ? 'trial' : 'active');
+    if (d >= todayStr()) {
+      delete sub.retention;
+      sub.status = planId === 'trial' ? 'trial' : 'active';
+    } else if (sub.status !== 'suspended') {
+      sub.status = 'overdue';
+      applyRetentionToSub(sub);
+    } else {
+      applyRetentionToSub(sub);
+    }
     if (!persistAdmin(S)) return showMsg($('#abd-msg'), "Not saved. Your browser couldn't store this change.", 'bad');
     try {
       var shopData = load(K.data(abdId), null);
@@ -9593,8 +9762,11 @@
 
   function shopStatusLabel(r) {
     if (!r) return '—';
-    if (r.st === 'suspended') return 'Suspended';
-    if (r.st === 'overdue') return 'Expired';
+    var life = r.life || retentionStage(r.sub);
+    if (life.stage === 'scheduled_deletion') return 'Scheduled for deletion';
+    if (life.stage === 'readonly') return 'Read-only';
+    if (life.stage === 'suspended' || r.st === 'suspended') return 'Suspended';
+    if (r.st === 'overdue') return 'Read-only';
     if (r.st === 'trial') {
       var d = daysTo(r.sub.renewal);
       return (d >= 0 && d <= 7) ? 'Expiring' : 'Trial';
@@ -9667,15 +9839,21 @@
       (d.telegramLink ? '<p class="hint" style="margin-top:10px">Telegram: <a href="' + esc(d.telegramLink) + '" target="_blank" rel="noopener">' + esc(d.telegramLink) + '</a></p>' : '');
     var cycle = d.subBillingCycle || 'monthly';
     var start = r.acc.createdAt ? fmtDay(dayOf(r.acc.createdAt)) : '—';
+    var life = r.life || retentionStage(r.sub);
     $('#asd-plan').innerHTML =
       '<div class="sub-grid">' +
       '<div class="u-stat"><span>Plan</span><strong>' + esc(r.plan.name) + '</strong><em>' + (r.plan.price ? money(r.plan.price) + '/mo' : 'Free') + '</em></div>' +
-      '<div class="u-stat"><span>Status</span><strong>' + esc(shopStatusLabel(r)) + '</strong><em>' + esc(r.st) + '</em></div>' +
+      '<div class="u-stat"><span>Lifecycle</span><strong>' + esc(shopStatusLabel(r)) + '</strong><em>' + esc(lifecycleLabel(life.stage)) + '</em></div>' +
       '<div class="u-stat"><span>Billing cycle</span><strong>' + esc(cycle === 'yearly' ? 'Annual' : 'Monthly') + '</strong></div>' +
       '<div class="u-stat"><span>Start</span><strong>' + start + '</strong></div>' +
       '<div class="u-stat"><span>Expiry / renewal</span><strong>' + fmtDay(r.sub.renewal) + '</strong><em>' + renewText(r) + '</em></div>' +
+      '<div class="u-stat"><span>Read-only until</span><strong>' + (life.readonlyUntil ? fmtDay(life.readonlyUntil) : '—') + '</strong><em>Then suspended</em></div>' +
+      '<div class="u-stat"><span>Data deletion</span><strong>' + (life.deleteOn ? fmtDay(life.deleteOn) : '—') + '</strong><em>' + (life.stage === 'scheduled_deletion' ? 'Scheduled for deletion' : (life.daysToDelete != null && life.daysToDelete >= 0 && life.daysToDelete <= 30 ? ('Deletion in ' + life.daysToDelete + ' days') : '12 months after expiry')) + '</em></div>' +
       '<div class="u-stat"><span>Last login</span><strong>' + esc(fmtLogin(r.acc)) + '</strong></div>' +
-      '</div>' + (r.sub.note ? '<p class="notice" style="margin-top:10px"><span><strong>Note.</strong> ' + esc(r.sub.note) + '</span></p>' : '');
+      '</div>' +
+      (life.warnDeletion || life.stage === 'scheduled_deletion' ? '<p class="sa-delete-warn" role="alert">Data will be deleted on ' + fmtDay(life.deleteOn) + '.</p>' : '') +
+      '<div style="margin-top:10px">' + lifecycleBadgeHtml(life) + '</div>' +
+      (r.sub.note ? '<p class="notice" style="margin-top:10px"><span><strong>Note.</strong> ' + esc(r.sub.note) + '</span></p>' : '');
     $('#asd-usage').innerHTML = usageBarHtml('Products', lim.products, lim.maxProducts) + usageBarHtml('Staff accounts', lim.usersTotal != null ? lim.usersTotal : lim.users, lim.maxUsers);
     var staff = Array.isArray(d.staff) ? d.staff : [];
     $('#asd-staff').innerHTML = staff.length
@@ -9939,7 +10117,8 @@
     };
     S.payments.push(pay);
     sub.plan = order.planId; sub.renewal = next;
-    if (sub.status !== 'suspended') sub.status = order.planId === 'trial' ? 'trial' : 'active';
+    delete sub.retention;
+    sub.status = order.planId === 'trial' ? 'trial' : 'active';
     if (prev === 'trial' && order.planId !== 'trial') { sub.converted = true; sub.convertedAt = new Date().toISOString(); sub.everTrial = true; }
     order.status = 'paid'; order.paidAt = new Date().toISOString(); order.paymentId = pay.id;
     logActivity(S, order.bizId, 'payment', 'Order marked paid · ' + plan.name + ' · ' + money(order.amount), { orderId: order.id });
@@ -11578,7 +11757,9 @@
     var sub = currentSub();
     if (!sub) return false;
     if (sub.status === 'suspended') return true;
-    return !sub.renewal || sub.renewal < todayStr();
+    var life = retentionStage(sub);
+    if (life.stage === 'suspended' || life.stage === 'scheduled_deletion') return true;
+    return life.stage === 'readonly' || !sub.renewal || sub.renewal < todayStr();
   }
   function daysToExpiry() {
     var sub = currentSub();
@@ -11612,7 +11793,15 @@
       return '<button type="button" class="banner-x" data-dismiss-banner="' + key + '" aria-label="Dismiss">×</button>';
     }
     if (expired) {
-      bits.push('<div class="exp-banner" role="alert"><span><strong>Subscription expired.</strong> This shop is read-only until you renew.</span><span class="banner-acts"><a class="btn btn-outline btn-sm allow-readonly" href="#/subscription">Renew</a></span></div>');
+      var lifeExp = retentionStage(currentSub() || {});
+      var expMsg = '<strong>Subscription expired.</strong> ';
+      if (lifeExp.readonlyUntil && lifeExp.deleteOn && lifeExp.stage === 'readonly') {
+        expMsg += 'Data stays viewable read-only until ' + esc(fmtDay(lifeExp.readonlyUntil)) +
+          '. After that the shop is suspended. Data is deleted on ' + esc(fmtDay(lifeExp.deleteOn)) + ' unless renewed.';
+      } else {
+        expMsg += 'This shop is read-only until you renew.';
+      }
+      bits.push('<div class="exp-banner" role="alert"><span>' + expMsg + '</span><span class="banner-acts"><a class="btn btn-outline btn-sm allow-readonly" href="#/subscription">Renew now</a></span></div>');
     } else if (d != null && d >= 0 && d <= 7) {
       var sub = currentSub(), plan = currentPlan();
       var urgent = d <= 3;

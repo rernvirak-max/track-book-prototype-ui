@@ -945,7 +945,95 @@
   .pc-feat li::before{content:"✓"; position:absolute; left:0; color:var(--c); font-weight:800}
   #admin-biz-dialog{width:min(680px, calc(100% - 28px))}
   #admin-pay-dialog{width:min(600px, calc(100% - 28px))}
-  #admin-plan-dialog{width:min(540px, calc(100% - 28px))}
+  #admin-plan-dialog{width:min(620px, calc(100% - 28px))}
+  .apl-modules{display:grid; gap:8px; margin:0; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2)}
+  .apl-modules label{display:flex; align-items:flex-start; gap:10px; font-size:13.5px; font-weight:550; color:var(--text); cursor:pointer}
+  .apl-modules label input{
+    margin-top:3px; flex-shrink:0; width:18px; height:18px; min-height:0; min-width:18px;
+    padding:0; border-radius:4px; accent-color:#0a63e0;
+  }
+  .apl-modules .hm{display:block; font-size:12px; font-weight:450; color:var(--muted); margin-top:1px}
+  .apl-core-note{font-size:12.5px; color:var(--muted); margin:0 0 8px}
+  .apl-visible{display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2); font-size:13.5px; font-weight:550}
+  .apl-visible input{width:18px; height:18px; min-height:0; min-width:18px; padding:0; accent-color:#0a63e0}
+  #apl-color{width:64px; min-height:42px; padding:4px; cursor:pointer}
+  .pc-meta{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+  .pc-meta .tag{font-size:11px}
+  .pc-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto}
+  .pc-actions .btn{flex:1; min-width:110px}
+  .plan-gate{max-width:520px; margin:48px auto; text-align:center; padding:36px 28px; border-radius:20px; border:1px solid var(--line); background:var(--surface); box-shadow:0 16px 40px -28px rgba(15,58,95,.35)}
+  .plan-gate h2{margin:0 0 8px; font-size:22px; color:#0b1f5c}
+  .plan-gate p{margin:0 0 18px; color:var(--muted); font-size:14.5px; line-height:1.5}
+  html[data-theme="dark"] .plan-gate h2{color:#eef3ff}
+  html[data-theme="dark"] .apl-modules,
+  html[data-theme="dark"] .apl-visible{background:#0f172a; border-color:#243149}
+
+  /* Super Admin: shop detail, orders, overview charts */
+  .ao-charts{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0}
+  @media (max-width: 900px){ .ao-charts{grid-template-columns:1fr} }
+  .ao-chart-panel .chart-svg{width:100%; height:160px; display:block}
+  .ao-chart-empty{padding:28px 16px; text-align:center; color:var(--muted); font-size:13.5px}
+  .ao-lists{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px}
+  @media (max-width: 900px){ .ao-lists{grid-template-columns:1fr} }
+  .ao-shop-row{display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line)}
+  .ao-shop-row:first-child{border-top:0}
+  .ao-shop-row .grow{flex:1; min-width:0}
+  .ao-shop-row strong{display:block; font-size:14px}
+  .ao-shop-row .sub{font-size:12px; color:var(--muted)}
+  .kpi-cmp{font-size:12px; font-weight:600; margin-top:4px}
+  .kpi-cmp.up{color:#0a63e0}
+  .kpi-cmp.down{color:#b45309}
+  .kpi-cmp.flat{color:var(--muted)}
+  .nav-badge{display:inline-flex; align-items:center; justify-content:center; min-width:18px; height:18px; padding:0 5px; margin-left:6px; border-radius:999px; background:#0a63e0; color:#fff; font-size:11px; font-weight:700; line-height:1}
+  .adm-nav a[aria-current="page"] .nav-badge{background:#0b1f5c}
+  html[data-theme="dark"] .adm-nav a[aria-current="page"] .nav-badge{background:#18b4f0; color:#0b1f5c}
+  .asd-back{margin-bottom:10px}
+  .asd-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:14px}
+  @media (max-width: 1000px){ .asd-grid{grid-template-columns:1fr} }
+  .asd-logo{width:56px; height:56px; border-radius:14px; object-fit:cover; background:#e8eef8; display:flex; align-items:center; justify-content:center; font-weight:800; color:#0b1f5c; font-size:22px}
+  .asd-logo img{width:100%; height:100%; object-fit:cover; border-radius:14px}
+  .asd-head{display:flex; gap:14px; align-items:center; margin-bottom:14px}
+  .asd-head h1{margin:0; font-size:24px}
+  .usage-bar{height:8px; border-radius:999px; background:#e8eef8; overflow:hidden; margin-top:6px}
+  .usage-bar > i{display:block; height:100%; background:#0a63e0; border-radius:999px}
+  .usage-bar.warn > i{background:#d97706}
+  .usage-bar.bad > i{background:#dc2626}
+  html[data-theme="dark"] .usage-bar{background:#1e293b}
+  .asd-actions{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px}
+  .timeline{list-style:none; margin:0; padding:0}
+  .timeline li{position:relative; padding:10px 0 10px 18px; border-left:2px solid #dbe5f3; margin-left:6px}
+  .timeline li::before{content:""; position:absolute; left:-5px; top:16px; width:8px; height:8px; border-radius:50%; background:#0a63e0}
+  .timeline .when{display:block; font-size:12px; color:var(--muted)}
+  .timeline strong{font-size:13.5px}
+  html[data-theme="dark"] .timeline li{border-left-color:#243149}
+  .row-menu{position:relative; display:inline-block; z-index:1}
+  .row-menu.open{z-index:40}
+  .row-menu-panel{position:absolute; right:0; top:calc(100% + 4px); z-index:50; min-width:180px; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 32px -18px rgba(15,58,95,.45); padding:6px; display:none}
+  .row-menu.open .row-menu-panel{display:none}
+  .row-menu-floating{display:grid !important; gap:2px; min-width:180px; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 32px -18px rgba(15,58,95,.45); padding:6px}
+  .row-menu-floating button{display:block; width:100%; text-align:left; border:0; background:transparent; padding:8px 10px; border-radius:8px; font-size:13px; font-weight:550; color:var(--text); cursor:pointer}
+  .row-menu-floating button:hover{background:#eef5ff}
+  .row-menu-floating button.danger{color:#dc2626}
+  html[data-theme="dark"] .row-menu-floating button:hover{background:#1a2438}
+  #aview-businesses .table-wrap{overflow:visible}
+  #aview-businesses .panel{overflow:visible}
+  .row-menu-panel button{display:block; width:100%; text-align:left; border:0; background:transparent; padding:8px 10px; border-radius:8px; font-size:13px; font-weight:550; color:var(--text); cursor:pointer}
+  .row-menu-panel button:hover{background:#eef5ff}
+  .row-menu-panel button.danger{color:#dc2626}
+  html[data-theme="dark"] .row-menu-panel button:hover{background:#1a2438}
+  .tg-preview{white-space:pre-wrap; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:12.5px; line-height:1.45; padding:12px 14px; border-radius:12px; background:#0b1f5c; color:#e8f4ff; border:1px solid #16306e}
+  html[data-theme="dark"] .tg-preview{background:#0a1220; border-color:#243149}
+  .mask-input{letter-spacing:.12em}
+  .sub-card .btn{margin-top:12px}
+  .force-pass-banner{margin:0 0 14px; padding:12px 14px; border-radius:12px; background:#eef5ff; border:1px solid #cfe0ff; color:#0b1f5c; font-size:13.5px}
+  html[data-theme="dark"] .force-pass-banner{background:#152238; border-color:#243149; color:#e8eef8}
+  .suspended-screen{max-width:440px; margin:64px auto; text-align:center; padding:36px 28px; border-radius:20px; border:1px solid var(--line); background:var(--surface); box-shadow:0 16px 40px -28px rgba(15,58,95,.35)}
+  .suspended-screen h1{margin:0 0 8px; font-size:22px; color:#0b1f5c}
+  .suspended-screen p{margin:0 0 18px; color:var(--muted); line-height:1.5}
+  html[data-theme="dark"] .suspended-screen h1{color:#eef3ff}
+  #admin-shop-dialog,#admin-extend-dialog,#admin-plan-change-dialog,#admin-order-dialog,#tg-alert-dialog,#force-pass-dialog{width:min(520px, calc(100% - 28px))}
+
+
   #admin-reset-dialog{width:min(480px, calc(100% - 28px))}
   #abd-body{padding:0}
   .abd-status{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:4px 0 14px; font-size:13px}
@@ -4060,6 +4148,14 @@
 </section>
 
 <!-- ======================= APP ======================= -->
+
+<section id="suspended-view" hidden>
+  <div class="suspended-screen">
+    <h1>Shop suspended</h1>
+    <p id="suspended-msg">This shop is suspended. Contact support to renew or reactivate your account. Your data is kept.</p>
+    <button class="btn btn-outline" type="button" id="suspended-back">Back to log in</button>
+  </div>
+</section>
 <div class="app" id="app-view" hidden>
   <aside class="sidebar">
     <div class="brand">
@@ -4332,8 +4428,8 @@
         <div class="page-head">
           <div><h1 id="reports-title">Financial reports</h1><p id="rep-sub"></p></div>
           <div class="page-actions">
-            <button class="btn btn-outline" type="button" id="rep-print-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>Export PDF</button>
-            <button class="btn btn-primary" type="button" id="rep-export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export Excel (.xlsx)</button>
+            <button class="btn btn-outline" type="button" id="rep-print-pdf" data-plan-mod="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>Export PDF</button>
+            <button class="btn btn-primary" type="button" id="rep-export" data-plan-mod="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export Excel (.xlsx)</button>
           </div>
         </div>
         <div class="rep-bar">
@@ -4443,7 +4539,7 @@
         <div class="page-head"><div><h1 id="shop-title">Shop profile</h1><p>Business name, logo, Telegram, currency, and receipt footer.</p></div></div>
         <form class="form panel set-card" id="shop-profile-form" novalidate>
           <div class="set-body">
-            <div class="field"><label>Business logo</label>
+            <div class="field" data-plan-mod="logo"><label>Business logo</label>
               <div class="logo-upload">
                 <div class="logo-prev" id="shop-logo-prev">TB</div>
                 <div>
@@ -4456,7 +4552,7 @@
             </div>
             <div class="row-2">
               <div class="field" id="shop-name-field"><label for="shop-name">Business name <span class="req">*</span></label><input id="shop-name" maxlength="80" required></div>
-              <div class="field"><label for="shop-telegram">Telegram support link</label><input id="shop-telegram" maxlength="160" placeholder="https://t.me/yourshop"></div>
+              <div class="field" data-plan-mod="telegram"><label for="shop-telegram">Telegram support link</label><input id="shop-telegram" maxlength="160" placeholder="https://t.me/yourshop"></div>
             </div>
             <div class="row-2">
               <div class="field"><label for="shop-phone2">Shop phone</label><input id="shop-phone2" maxlength="40"></div>
@@ -4475,6 +4571,14 @@
             <div class="set-actions"><button class="btn btn-primary" type="submit">Save shop profile</button></div>
           </div>
         </form>
+      </section>
+      <!-- PLAN GATE -->
+      <section id="view-plan-gate" data-view hidden aria-labelledby="plan-gate-title">
+        <div class="plan-gate">
+          <h2 id="plan-gate-title">Not in your plan</h2>
+          <p id="plan-gate-msg">This feature is not included in your current plan. Upgrade to unlock it for your shop.</p>
+          <a class="btn btn-primary" href="#/subscription">View plans &amp; upgrade</a>
+        </div>
       </section>
       <!-- SUBSCRIPTION -->
       <section id="view-subscription" data-view hidden aria-labelledby="sub-title">
@@ -4516,7 +4620,7 @@
               </div>
               <div class="field"><label for="s-address">Shop address <span class="opt">(optional)</span></label><input id="s-address" maxlength="160" placeholder="e.g. #12, St. 271, Toul Kork, Phnom Penh"></div>
               <div class="field"><label for="s-footer">Receipt footer note</label><input id="s-footer" maxlength="120" placeholder="Thank you for your purchase!"><span class="hint">Printed at the bottom of every receipt.</span></div>
-              <div class="field"><label for="s-telegram">Telegram support link</label><input id="s-telegram" maxlength="160" placeholder="https://t.me/yourshop"><span class="hint">Also available from Help in the sidebar. Manage logo and more in <a class="link" href="#/shop">Shop profile</a>.</span></div>
+              <div class="field" data-plan-mod="telegram"><label for="s-telegram">Telegram support link</label><input id="s-telegram" maxlength="160" placeholder="https://t.me/yourshop"><span class="hint">Also available from Help in the sidebar. Manage logo and more in <a class="link" href="#/shop">Shop profile</a>.</span></div>
               <div class="set-preview" aria-label="Receipt header preview">
                 <span class="sp-lbl">Receipt preview</span>
                 <div class="sp-mono" id="sp-mono">S</div>
@@ -4581,6 +4685,7 @@
     <nav class="side-nav adm-nav" aria-label="Super Admin">
       <a href="#/admin/overview" data-aroute="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Overview</span></a>
       <a href="#/admin/businesses" data-aroute="businesses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V7l2-3h12l2 3v2a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-6 0A2.5 2.5 0 0 1 4 9Z"/><path d="M5 11v9h14v-9M10 20v-5h4v5"/></svg><span>Businesses</span></a>
+      <a href="#/admin/orders" data-aroute="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>New orders</span><span class="nav-badge" id="ao-orders-badge" hidden>0</span></a>
       <a href="#/admin/plans" data-aroute="plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Plans</span></a>
       <a href="#/admin/frontpage" data-aroute="frontpage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 20V9"/></svg><span>Front page</span></a>
       <a href="#/admin/billing" data-aroute="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M7 15h4"/></svg><span>Billing</span></a>
@@ -4610,6 +4715,26 @@
             <button class="btn btn-outline" type="button" data-record-pay="">+ Record payment</button>
           </div></div>
         <div class="ao-hero" id="ao-hero"></div><div class="kpis" id="ao-kpis"></div>
+        <div class="ao-charts">
+          <section class="panel ao-chart-panel" aria-labelledby="ao-rev-h">
+            <div class="panel-head"><div><h2 id="ao-rev-h">Subscription revenue</h2><p class="ph-sub">Last 12 months from recorded payments</p></div></div>
+            <div id="ao-rev-chart"></div>
+          </section>
+          <section class="panel ao-chart-panel" aria-labelledby="ao-shop-h">
+            <div class="panel-head"><div><h2 id="ao-shop-h">New shops</h2><p class="ph-sub">Sign-ups per month (last 12 months)</p></div></div>
+            <div id="ao-shop-chart"></div>
+          </section>
+        </div>
+        <div class="ao-lists">
+          <section class="panel" aria-labelledby="ao-exp7-h">
+            <div class="panel-head"><div><h2 id="ao-exp7-h">Expiring in 7 days</h2><p class="ph-sub">Renewal within a week</p></div><a class="link" href="#/admin/businesses?status=expiring&amp;src=Overview">View all</a></div>
+            <div id="ao-expiring"></div>
+          </section>
+          <section class="panel" aria-labelledby="ao-expired-h">
+            <div class="panel-head"><div><h2 id="ao-expired-h">Expired / overdue</h2><p class="ph-sub">Renewal date has passed</p></div><a class="link" href="#/admin/businesses?status=overdue&amp;src=Overview">View all</a></div>
+            <div id="ao-expired"></div>
+          </section>
+        </div>
         <div class="adm-grid">
           <section class="panel" aria-labelledby="ao-att-h">
             <div class="panel-head"><div><h2 id="ao-att-h">Needs attention</h2><p class="ph-sub">Overdue, expiring within 7 days, or suspended</p></div><a class="link" id="ao-att-all" href="#/admin/businesses?status=attention&amp;src=Overview">View all</a></div>
@@ -4646,8 +4771,72 @@
           <div class="empty" id="ab-empty" hidden><strong>No businesses match these filters</strong>Try another status or plan, or clear the filters.<div><button class="btn btn-outline btn-sm" type="button" id="ab-clear">Clear filters</button></div></div>
         </section>
       </section>
+
+      <section id="aview-shop" data-aview hidden aria-labelledby="asd-title">
+        <button class="btn btn-ghost btn-sm asd-back" type="button" id="asd-back">← Back to businesses</button>
+        <div class="asd-head">
+          <div class="asd-logo" id="asd-logo">T</div>
+          <div>
+            <h1 id="asd-title">Shop</h1>
+            <p class="ph-sub" id="asd-sub"></p>
+          </div>
+        </div>
+        <div class="asd-actions" id="asd-actions"></div>
+        <div class="asd-grid">
+          <div>
+            <section class="panel" style="margin-bottom:14px" aria-labelledby="asd-profile-h">
+              <div class="panel-head"><div><h2 id="asd-profile-h">Owner &amp; shop profile</h2></div></div>
+              <div id="asd-profile" class="set-body"></div>
+            </section>
+            <section class="panel" style="margin-bottom:14px" aria-labelledby="asd-plan-h">
+              <div class="panel-head"><div><h2 id="asd-plan-h">Subscription</h2></div></div>
+              <div id="asd-plan" class="set-body"></div>
+            </section>
+            <section class="panel" style="margin-bottom:14px" aria-labelledby="asd-usage-h">
+              <div class="panel-head"><div><h2 id="asd-usage-h">Usage vs limits</h2></div></div>
+              <div id="asd-usage" class="set-body"></div>
+            </section>
+            <section class="panel" style="margin-bottom:14px" aria-labelledby="asd-staff-h">
+              <div class="panel-head"><div><h2 id="asd-staff-h">Staff</h2></div></div>
+              <div id="asd-staff"></div>
+            </section>
+            <section class="panel" style="margin-bottom:14px" aria-labelledby="asd-pay-h">
+              <div class="panel-head"><div><h2 id="asd-pay-h">Payment history</h2></div></div>
+              <div id="asd-pays"></div>
+            </section>
+          </div>
+          <div>
+            <section class="panel" aria-labelledby="asd-act-h">
+              <div class="panel-head"><div><h2 id="asd-act-h">Activity timeline</h2><p class="ph-sub">From platform records only</p></div></div>
+              <div id="asd-activity"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section id="aview-orders" data-aview hidden aria-labelledby="aord-title">
+        <div class="page-head"><div><h1 id="aord-title">New orders</h1><p>Plan and upgrade requests from shop owners. Mark paid after you confirm Telegram payment.</p></div></div>
+        <div class="toolbar filters">
+          <label class="fl">Status<select id="aord-status"><option value="">All</option><option value="new">New</option><option value="paid">Paid</option><option value="cancelled">Cancelled</option></select></label>
+        </div>
+        <section class="panel">
+          <div class="table-wrap"><table class="data-list"><thead><tr><th>Date</th><th>Shop</th><th>Plan</th><th>Cycle</th><th class="r">Amount</th><th>Status</th><th class="r">Actions</th></tr></thead><tbody id="aord-body"></tbody></table></div>
+          <div class="empty" id="aord-empty" hidden><strong>No plan orders yet</strong>When a shop taps Request this plan on Subscription, it appears here.</div>
+        </section>
+        <section class="panel" style="margin-top:14px" aria-labelledby="aord-tg-h">
+          <div class="panel-head"><div><h2 id="aord-tg-h">Telegram alerts</h2><p class="ph-sub">Preview only in this prototype — live build sends for real</p></div></div>
+          <form class="form set-body" id="aord-tg-form" novalidate>
+            <label class="apl-visible" style="margin-bottom:12px"><input type="checkbox" id="aord-tg-on"> Enable Telegram alert preview when an order is created</label>
+            <div class="row-2">
+              <div class="field"><label for="aord-tg-token">Bot token</label><input id="aord-tg-token" class="mask-input" type="password" autocomplete="off" placeholder="123456:ABC…" maxlength="120"><span class="hint">Masked. Stored only in this browser for the prototype.</span></div>
+              <div class="field"><label for="aord-tg-chat">Chat ID</label><input id="aord-tg-chat" maxlength="40" placeholder="-100…" autocomplete="off"></div>
+            </div>
+            <div class="set-actions"><button class="btn btn-primary" type="submit">Save Telegram settings</button></div>
+          </form>
+        </section>
+      </section>
+
       <section id="aview-plans" data-aview hidden aria-labelledby="ap-title">
-        <div class="page-head"><div><h1 id="ap-title">Plans</h1><p>Monthly and yearly pricing per plan. Price changes apply to future invoices and payments only.</p></div></div>
+        <div class="page-head"><div><h1 id="ap-title">Plans</h1><p>Monthly and yearly pricing per plan. Price changes apply to future invoices and payments only.</p></div><button class="btn btn-primary" type="button" id="ap-add">Add plan</button></div>
         <div class="bill-tog" role="group" aria-label="Plan pricing cycle" id="ap-cycle-tog">
           <button type="button" data-ap-cycle="monthly" aria-pressed="true">Monthly</button>
           <button type="button" data-ap-cycle="yearly" aria-pressed="false">Yearly</button>
@@ -4734,11 +4923,70 @@
   <nav class="admin-tabs" aria-label="Super Admin mobile">
     <a href="#/admin/overview" data-aroute="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Overview</span></a>
     <a href="#/admin/businesses" data-aroute="businesses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V7l2-3h12l2 3v2a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-6 0A2.5 2.5 0 0 1 4 9Z"/><path d="M5 11v9h14v-9M10 20v-5h4v5"/></svg><span>Businesses</span></a>
+    <a href="#/admin/orders" data-aroute="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Orders</span><span class="nav-badge" hidden>0</span></a>
     <a href="#/admin/plans" data-aroute="plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Plans</span></a>
     <a href="#/admin/billing" data-aroute="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M7 15h4"/></svg><span>Billing</span></a>
     <a href="#/admin/reports" data-aroute="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Platform reports</span></a>
   </nav>
 </div>
+
+
+<dialog id="admin-plan-change-dialog" aria-labelledby="apc-title">
+  <div class="dlg">
+    <div class="dlg-head"><div><h2 id="apc-title">Change plan</h2><p class="dlg-sub2" id="apc-sub">Applies limits and modules for this shop.</p></div><button class="dlg-close" type="button" data-close aria-label="Close">×</button></div>
+    <form class="form" id="apc-form" novalidate>
+      <div class="field"><label for="apc-plan">Plan</label><select id="apc-plan"></select></div>
+      <div class="field"><label for="apc-note">Note <span class="opt">(optional)</span></label><textarea id="apc-note" rows="2" maxlength="200"></textarea></div>
+      <div class="dlg-actions dlg-foot"><button class="btn btn-outline" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit">Change plan</button></div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="admin-extend-dialog" aria-labelledby="aex-title">
+  <div class="dlg">
+    <div class="dlg-head"><div><h2 id="aex-title">Extend subscription</h2><p class="dlg-sub2" id="aex-sub"></p></div><button class="dlg-close" type="button" data-close aria-label="Close">×</button></div>
+    <form class="form" id="aex-form" novalidate>
+      <div class="row-2">
+        <div class="field"><label for="aex-days">Add days</label><input id="aex-days" inputmode="numeric" placeholder="30"></div>
+        <div class="field"><label for="aex-date">Or set end date</label><input id="aex-date" type="date"></div>
+      </div>
+      <div class="field"><label for="aex-note">Note <span class="opt">(optional)</span></label><textarea id="aex-note" rows="2" maxlength="200"></textarea></div>
+      <div class="dlg-actions dlg-foot"><button class="btn btn-outline" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit">Extend</button></div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="tg-alert-dialog" aria-labelledby="tg-alert-title">
+  <div class="dlg">
+    <div class="dlg-head"><div><h2 id="tg-alert-title">Telegram alert preview</h2><p class="dlg-sub2">Sends for real in the live build. This prototype only shows the message text.</p></div><button class="dlg-close" type="button" data-close aria-label="Close">×</button></div>
+    <pre class="tg-preview" id="tg-alert-body"></pre>
+    <div class="dlg-actions dlg-foot"><button class="btn btn-primary" type="button" data-close>Got it</button></div>
+  </div>
+</dialog>
+
+<dialog id="force-pass-dialog" aria-labelledby="fpd-title">
+  <div class="dlg">
+    <div class="dlg-head"><div><h2 id="fpd-title">Set a new password</h2><p class="dlg-sub2">Your temporary password must be changed before you continue.</p></div></div>
+    <form class="form" id="fpd-form" novalidate>
+      <div class="field"><label for="fpd-new">New password</label><input id="fpd-new" type="password" minlength="6" autocomplete="new-password" required></div>
+      <div class="field"><label for="fpd-confirm">Confirm password</label><input id="fpd-confirm" type="password" minlength="6" autocomplete="new-password" required></div>
+      <p class="msg bad" id="fpd-msg" role="alert" hidden></p>
+      <div class="dlg-actions dlg-foot"><button class="btn btn-primary" type="submit">Save password</button></div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="sub-request-dialog" aria-labelledby="srq-title">
+  <div class="dlg">
+    <div class="dlg-head"><div><h2 id="srq-title">Request plan</h2><p class="dlg-sub2" id="srq-sub"></p></div><button class="dlg-close" type="button" data-close aria-label="Close">×</button></div>
+    <form class="form" id="srq-form" novalidate>
+      <div class="field"><label for="srq-cycle">Billing cycle</label><select id="srq-cycle"><option value="monthly">Monthly</option><option value="yearly">Annual</option></select></div>
+      <p class="hint" id="srq-amount"></p>
+      <p class="notice" id="srq-pay-how"><span>To pay, contact us on Telegram. No QR or card checkout in this build.</span></p>
+      <div class="dlg-actions dlg-foot"><button class="btn btn-outline" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit">Submit request</button></div>
+    </form>
+  </div>
+</dialog>
 
 <dialog id="expense-dialog" aria-labelledby="exp-title">
   <div class="dlg">
@@ -4876,7 +5124,7 @@
     <div id="print-area"></div>
     <div class="dlg-actions dlg-foot receipt-actions">
       <div class="rc-act-left">
-        <button class="btn btn-outline" type="button" id="print-receipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>Reprint receipt</button>
+        <button class="btn btn-outline" type="button" id="print-receipt" data-plan-mod="receipts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>Reprint receipt</button>
         <button class="btn btn-outline" type="button" id="download-receipt-pdf" title="Uses the paper size from Shop profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download PDF</button>
         <a class="btn btn-ghost" id="receipt-view-orders" href="#/orders">View in Orders →</a>
       </div>
@@ -5093,7 +5341,7 @@
 
 <dialog id="admin-plan-dialog" aria-labelledby="apl-title">
   <div class="dlg">
-    <div class="dlg-head"><div><h2 id="apl-title">Edit plan</h2><p class="dlg-sub2">Price changes apply to new invoices and payments. Recorded amounts stay as they were.</p></div><button class="dlg-close" type="button" data-close aria-label="Close">×</button></div>
+    <div class="dlg-head"><div><h2 id="apl-title">Edit plan</h2><p class="dlg-sub2" id="apl-sub">Price changes apply to new invoices and payments. Recorded amounts stay as they were.</p></div><button class="dlg-close" type="button" data-close aria-label="Close">×</button></div>
     <form class="form" id="apl-form" novalidate>
       <div class="field" id="apl-name-field"><label for="apl-name">Plan name</label><input id="apl-name" maxlength="40" required><span class="err" id="apl-name-err" hidden></span></div>
       <div class="field"><label for="apl-desc">Description</label><textarea id="apl-desc" rows="2" maxlength="240" placeholder="Short plan blurb for the public pricing page"></textarea></div>
@@ -5109,9 +5357,30 @@
         <div class="field"><label for="apl-max-products">Max products</label><input id="apl-max-products" inputmode="numeric" placeholder="Blank = unlimited"><span class="hint">Leave blank for unlimited.</span></div>
         <div class="field"><label for="apl-max-users">Max user accounts</label><input id="apl-max-users" inputmode="numeric" placeholder="Blank = unlimited"><span class="hint">Leave blank for unlimited.</span></div>
       </div>
-      <div class="field"><label for="apl-features">Feature bullets <span class="opt">(one per line)</span></label><textarea id="apl-features" rows="4"></textarea></div>
-      <div class="dlg-actions dlg-foot"><button class="btn btn-outline" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" id="apl-save">Save plan</button></div>
+      <div class="row-2">
+        <div class="field"><label for="apl-color">Accent color</label><input id="apl-color" type="color" value="#0a63e0"></div>
+        <div class="field"><label>Front page</label><label class="apl-visible"><input type="checkbox" id="apl-visible" checked> Visible on front page</label></div>
+      </div>
+      <div class="field"><label for="apl-features">Feature bullets <span class="opt">(one per line)</span></label><textarea id="apl-features" rows="3"></textarea></div>
+      <div class="field">
+        <label>Included modules</label>
+        <p class="apl-core-note">Core POS, Orders, and Products stay on for every plan.</p>
+        <div class="apl-modules" id="apl-modules"></div>
+      </div>
+      <div class="dlg-actions dlg-foot" style="flex-wrap:wrap">
+        <button class="btn btn-danger" type="button" id="apl-delete" hidden>Delete plan</button>
+        <span style="flex:1"></span>
+        <button class="btn btn-outline" type="button" data-close>Cancel</button>
+        <button class="btn btn-primary" type="submit" id="apl-save">Save plan</button>
+      </div>
     </form>
+  </div>
+</dialog>
+
+<dialog id="admin-plan-del-dialog" aria-labelledby="apd-del-title">
+  <div class="dlg">
+    <div class="dlg-head"><div><h2 id="apd-del-title">Delete plan?</h2><p class="dlg-sub2" id="apd-del-sub">This cannot be undone.</p></div><button class="dlg-close" type="button" data-close aria-label="Close">×</button></div>
+    <div class="dlg-actions dlg-foot"><button class="btn btn-outline" type="button" data-close>Keep plan</button><button class="btn btn-danger" type="button" id="apd-del-confirm">Delete plan</button></div>
   </div>
 </dialog>
 
@@ -5441,6 +5710,10 @@
   }
   function cartCount() { return Object.keys(cart.items).reduce(function (s, id) { return s + lineQty(id); }, 0); }
   function signIn(acc) {
+    if (isSuspended(acc.id)) {
+      showSuspendedScreen(acc);
+      return;
+    }
     current = acc;
     touchLogin(acc);
     save(K.session, { accountId: acc.id, at: new Date().toISOString() });
@@ -5471,6 +5744,15 @@
     if (!location.hash || location.hash === '#/login' || location.hash === '#/' || location.hash === '#/home' || location.hash === '#/trial') location.hash = '#/dashboard';
     route();
     if (!isCdisp()) publishPos();
+    if (acc.mustChangePassword) {
+      setTimeout(function () {
+        if ($('#force-pass-dialog') && !$('#force-pass-dialog').open) openDlg('force-pass-dialog');
+        var ban = document.querySelector('.force-pass-banner');
+        if (!ban && $('#view-settings')) {
+          /* banner injected on settings render */
+        }
+      }, 80);
+    }
   }
   function signOut() {
     del(K.session); current = null; data = null; discInfo = ''; posPhase = '';
@@ -5529,7 +5811,7 @@
     var acc = accounts().filter(function (a) { return normContact(a.contact) === c; })[0];
     if (!acc) return showMsg(msg, "We couldn't find an account with that email or phone. Check it for typing mistakes, or create a shop account.");
     if (acc.password !== p) { shakeAuthCard(); return showMsg(msg, 'That password is not right. Try again, or tap "Forgot password?".'); }
-    if (isSuspended(acc.id)) return showMsg(msg, SUSPENDED_MSG);
+    if (isSuspended(acc.id)) { showSuspendedScreen(acc); return; }
     f.reset(); signIn(acc);
   });
 
@@ -5541,7 +5823,7 @@
       list.push(acc);
       if (!save(K.accounts, list)) { showMsg($('#login-msg'), "We couldn't open the demo because browser storage is full or turned off."); return; }
     }
-    if (isSuspended(acc.id)) { showMsg($('#login-msg'), SUSPENDED_MSG); return; }
+    if (isSuspended(acc.id)) { showSuspendedScreen(acc); return; }
     if (!load(K.data(acc.id), null)) save(K.data(acc.id), seedDemo(newShopData()));
     signIn(acc);
   });
@@ -6245,7 +6527,21 @@
     if (!current) return;
     var r = currentRoute(), params = parseHash().params;
     if (typeof canRoute === 'function' && !canRoute(r)) { toast('This page is not available for the ' + demoRole() + ' role.', 'err'); location.hash = '#/pos'; return; }
-    $$('dialog[open]').forEach(function (d) { d.close(); });
+    if (typeof planBlocksRoute === 'function' && planBlocksRoute(r)) {
+      $$('dialog[open]').forEach(function (d) { d.close(); });
+      if (typeof hideTip === 'function') hideTip();
+      $$('[data-view]').forEach(function (v) { v.hidden = v.id !== 'view-plan-gate'; });
+      $$('[data-route]').forEach(function (a) { a.removeAttribute('aria-current'); });
+      var mod = moduleForRoute(r);
+      var label = (PLAN_MODULES.filter(function (m) { return m.id === mod; })[0] || {}).label || 'This feature';
+      if ($('#plan-gate-title')) $('#plan-gate-title').textContent = 'Not in your plan';
+      if ($('#plan-gate-msg')) $('#plan-gate-msg').textContent = label + ' is not included in your current plan. Upgrade to unlock it for your shop.';
+      applyRail();
+      if (typeof applyRoleUI === 'function') applyRoleUI();
+      window.scrollTo(0, 0);
+      return;
+    }
+    $$('dialog[open]').forEach(function (d) { if (d.id !== 'force-pass-dialog') d.close(); });
     if (typeof hideTip === 'function') hideTip();
     $$('[data-view]').forEach(function (v) { v.hidden = v.id !== 'view-' + r; });
     $$('[data-route]').forEach(function (a) { if (a.getAttribute('data-route') === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -6268,6 +6564,9 @@
     window.scrollTo(0, 0);
     var hl = document.querySelector('[data-view]:not([hidden]) tr.row-hl');
     if (hl) setTimeout(function () { hl.scrollIntoView({ block: 'center' }); }, 30);
+    if (current && current.mustChangePassword && $('#force-pass-dialog') && !$('#force-pass-dialog').open) {
+      setTimeout(function () { openDlg('force-pass-dialog'); }, 40);
+    }
   }
   window.addEventListener('hashchange', route);
   window.addEventListener('resize', function () { if (current) { applyRail(); if (currentRoute() === 'pos') setSearchPlaceholder(); } });
@@ -7198,7 +7497,10 @@
     $('#receipt-view-orders').hidden = currentRoute() === 'orders';
     openDlg('receipt-dialog');
   }
-  $('#print-receipt').addEventListener('click', function () { window.print(); });
+  $('#print-receipt').addEventListener('click', function () {
+    if (!planHasModule('receipts')) return toast('Receipt printing is not in your plan. Upgrade in Subscription.', 'err');
+    window.print();
+  });
   $('#receipt-dialog').addEventListener('click', function (e) { var a = e.target.closest('a[href^="#/"]'); if (!a) return; e.preventDefault(); closeDlg($('#receipt-dialog')); go(a.getAttribute('href')); });
   $('#receipt-primary').addEventListener('click', function () {
     closeDlg($('#receipt-dialog'));
@@ -7371,7 +7673,9 @@
   }
   document.addEventListener('click', function (e) {
     var h = e.target.closest('[data-href]');
-    if (h && !e.target.closest('a[href]:not([data-href])')) { e.preventDefault(); go(h.getAttribute('data-href')); }
+    if (h && !e.target.closest('a[href]:not([data-href]), button, .row-menu, input, select, textarea, label')) {
+      e.preventDefault(); go(h.getAttribute('data-href'));
+    }
   });
 
   /* ================= reports ================= */
@@ -7788,6 +8092,8 @@
     return { bytes: bytes, name: 'Financial-Report_' + slug + '_' + R.from + '_to_' + R.to + '.xlsx' };
   }
   $('#rep-export').addEventListener('click', function () {
+    if (!planHasModule('export')) return toast('Exports are not in your plan. Upgrade in Subscription.', 'err');
+
     try {
       var out = buildReportXlsx();
       var blob = new Blob([out.bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -7854,8 +8160,9 @@
     if (nw !== cf) return showMsg(msg, 'The new password and the confirmation do not match.');
     if (nw === cur) return showMsg(msg, 'Choose a new password that is different from the current one.');
     acc.password = nw;
+    acc.mustChangePassword = false;
     if (!save(K.accounts, list)) return showMsg(msg, "We couldn't save the new password. Storage is full or turned off.");
-    current.password = nw; e.target.reset(); showMsg(msg, 'Password changed. Use the new password next time you log in.', 'ok');
+    current.password = nw; current.mustChangePassword = false; e.target.reset(); showMsg(msg, 'Password changed. Use the new password next time you log in.', 'ok');
     toast('Password changed.');
   });
 
@@ -7864,11 +8171,26 @@
      Tenant retail stores are never read from this console. */
   /* DEMO ONLY — replace with server-side auth (no secrets in the client). */
   var adminMode = false, KA = 'songhy_app_admin', ADMIN_EMAIL = 'admin@platform.com', ADMIN_PASS = 'admin123';
+  var PLAN_MODULES = [
+    { id: 'expenses', label: 'Expenses', routes: ['expenses'], hint: 'Record shop costs' },
+    { id: 'reports', label: 'Finances / profit reports', routes: ['reports'], hint: 'Profit, COGS, and exports' },
+    { id: 'export', label: 'PDF and Excel export', routes: [], hint: 'Download reports and receipts as files' },
+    { id: 'staff', label: 'Staff and roles', routes: ['staff'], hint: 'Invite and manage staff accounts' },
+    { id: 'receipts', label: 'Receipt printing', routes: [], hint: 'Print and download sales receipts' },
+    { id: 'telegram', label: 'Telegram link', routes: [], hint: 'Telegram help link in the shop' },
+    { id: 'logo', label: 'Logo upload', routes: [], hint: 'Custom shop logo on receipts' }
+  ];
+  var CORE_ALWAYS_ON = ['dashboard', 'pos', 'orders', 'products', 'categories', 'shop', 'subscription', 'settings'];
+  function defaultPlanModules() {
+    var m = {};
+    PLAN_MODULES.forEach(function (x) { m[x.id] = true; });
+    return m;
+  }
   var DEFAULT_PLANS = [
-    { id: 'trial', name: 'Free Trial', price: 0, yearlyPrice: 0, description: 'Try TrackBook free for 7 days with core POS, inventory, and finances.', cycle: '7-day trial', trialDays: 7, maxProducts: 50, maxUsers: 2, color: '#64748b', features: ['POS, orders and expenses'] },
-    { id: 'basic', name: 'Basic', price: 15, yearlyPrice: 150, description: 'For small shops getting started with TrackBook.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: 200, maxUsers: 3, color: '#0a63e0', features: ['Sales, stock and expenses', 'Receipts and daily KHR rate'] },
-    { id: 'pro', name: 'Pro', price: 29, yearlyPrice: 290, description: 'More capacity for growing shops and managers.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: 1000, maxUsers: 10, color: '#0b1f5c', features: ['Advanced finances and Excel export', 'Priority Telegram support'] },
-    { id: 'advanced', name: 'Advanced', price: 59, yearlyPrice: 590, description: 'Unlimited catalog and staff for larger operations.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: null, maxUsers: null, color: '#18b4f0', features: ['Everything in Pro', 'Priority onboarding support'] }
+    { id: 'trial', name: 'Free Trial', price: 0, yearlyPrice: 0, description: 'Try TrackBook free for 7 days with core POS, inventory, and finances.', cycle: '7-day trial', trialDays: 7, maxProducts: 50, maxUsers: 2, color: '#64748b', visible: true, modules: defaultPlanModules(), features: ['POS, orders and expenses'] },
+    { id: 'basic', name: 'Basic', price: 15, yearlyPrice: 150, description: 'For small shops getting started with TrackBook.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: 200, maxUsers: 3, color: '#0a63e0', visible: true, modules: defaultPlanModules(), features: ['Sales, stock and expenses', 'Receipts and daily KHR rate'] },
+    { id: 'pro', name: 'Pro', price: 29, yearlyPrice: 290, description: 'More capacity for growing shops and managers.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: 1000, maxUsers: 10, color: '#0b1f5c', visible: true, modules: defaultPlanModules(), features: ['Advanced finances and Excel export', 'Priority Telegram support'] },
+    { id: 'advanced', name: 'Advanced', price: 59, yearlyPrice: 590, description: 'Unlimited catalog and staff for larger operations.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: null, maxUsers: null, color: '#18b4f0', visible: true, modules: defaultPlanModules(), features: ['Everything in Pro', 'Priority onboarding support'] }
   ];
   var DEFAULT_FRONT = {
     headline: 'Run your shop with clarity',
@@ -7887,10 +8209,16 @@
   var INV_LABEL = { unpaid: 'Unpaid', overdue: 'Overdue', paid: 'Paid', void: 'Void' };
   function adminStore() {
     var s = load(KA, null);
-    if (!s || !Array.isArray(s.plans) || !s.plans.length) s = { plans: JSON.parse(JSON.stringify(DEFAULT_PLANS)), subs: {}, payments: [], invoices: [], frontPage: JSON.parse(JSON.stringify(DEFAULT_FRONT)) };
+    if (!s || !Array.isArray(s.plans) || !s.plans.length) s = { plans: JSON.parse(JSON.stringify(DEFAULT_PLANS)), subs: {}, payments: [], invoices: [], frontPage: JSON.parse(JSON.stringify(DEFAULT_FRONT)), orders: [], activity: {}, telegramAlert: { enabled: false, botToken: '', chatId: '' } };
     s.subs = s.subs || {};
     s.payments = Array.isArray(s.payments) ? s.payments : [];
     s.invoices = Array.isArray(s.invoices) ? s.invoices : [];
+    s.orders = Array.isArray(s.orders) ? s.orders : [];
+    if (!s.activity || typeof s.activity !== 'object') s.activity = {};
+    if (!s.telegramAlert || typeof s.telegramAlert !== 'object') s.telegramAlert = { enabled: false, botToken: '', chatId: '' };
+    if (s.telegramAlert.enabled == null) s.telegramAlert.enabled = false;
+    if (s.telegramAlert.botToken == null) s.telegramAlert.botToken = '';
+    if (s.telegramAlert.chatId == null) s.telegramAlert.chatId = '';
     if (!s.frontPage) s.frontPage = JSON.parse(JSON.stringify(DEFAULT_FRONT));
     s.plans.forEach(function (p) { if (p.id === 'starter') { p.id = 'basic'; if (p.name === 'Starter') p.name = 'Basic'; } });
     Object.keys(s.subs).forEach(function (id) { if (s.subs[id] && s.subs[id].plan === 'starter') s.subs[id].plan = 'basic'; });
@@ -7905,6 +8233,9 @@
       if (p.maxProducts === undefined) p.maxProducts = d ? d.maxProducts : null;
       if (p.maxUsers === undefined) p.maxUsers = d ? d.maxUsers : null;
       if (p.trialDays == null && d) p.trialDays = d.trialDays || 0;
+      if (p.visible === undefined) p.visible = d && d.visible !== undefined ? d.visible : true;
+      if (!p.modules || typeof p.modules !== 'object') p.modules = defaultPlanModules();
+      else PLAN_MODULES.forEach(function (m) { if (p.modules[m.id] === undefined) p.modules[m.id] = true; });
       if (!Array.isArray(p.features)) p.features = (d && d.features) || [];
       p.features = (p.features || []).filter(function (f) {
         var t = String(f || '').toLowerCase();
@@ -7914,10 +8245,212 @@
     return s;
   }
   function persistAdmin(S) { return save(KA, S); }
+  function logActivity(S, bizId, type, text, meta) {
+    if (!S.activity) S.activity = {};
+    if (!Array.isArray(S.activity[bizId])) S.activity[bizId] = [];
+    S.activity[bizId].unshift({
+      id: uid('act'),
+      at: new Date().toISOString(),
+      type: type || 'note',
+      text: text || '',
+      meta: meta || null
+    });
+    if (S.activity[bizId].length > 200) S.activity[bizId] = S.activity[bizId].slice(0, 200);
+  }
+  function activityFor(S, bizId) {
+    return (S.activity && Array.isArray(S.activity[bizId])) ? S.activity[bizId] : [];
+  }
+  function shopDataOf(accId) {
+    try { return load(K.data(accId), null); } catch (e) { return null; }
+  }
+  function monthKeysLast12() {
+    var t = todayStr(), y = +t.slice(0, 4), m = +t.slice(5, 7), out = [];
+    for (var i = 11; i >= 0; i--) {
+      var mm = m - i, yy = y;
+      while (mm <= 0) { mm += 12; yy -= 1; }
+      out.push(yy + '-' + (mm < 10 ? '0' : '') + mm);
+    }
+    return out;
+  }
+  function sparkBars(values, color) {
+    values = values || [];
+    var max = Math.max.apply(null, values.concat([1]));
+    var w = 320, h = 140, pad = 8, n = values.length || 1;
+    var gap = 4, bw = Math.max(6, (w - pad * 2 - gap * (n - 1)) / n);
+    var bars = values.map(function (v, i) {
+      var bh = Math.round((v / max) * (h - pad * 2 - 16));
+      var x = pad + i * (bw + gap);
+      var y = h - pad - bh;
+      return '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + bw.toFixed(1) + '" height="' + Math.max(bh, v ? 2 : 0) + '" rx="3" fill="' + (color || '#0a63e0') + '" opacity="' + (v ? '0.9' : '0.2') + '"/>';
+    }).join('');
+    return '<svg class="chart-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-hidden="true">' + bars + '</svg>';
+  }
+  function cmpLabel(cur, prev, moneyish) {
+    if (prev == null || (prev === 0 && cur === 0)) return '<div class="kpi-cmp flat">vs last month —</div>';
+    var d = cur - prev;
+    var pct = prev ? Math.round((d / Math.abs(prev)) * 100) : (cur ? 100 : 0);
+    var cls = d > 0 ? 'up' : d < 0 ? 'down' : 'flat';
+    var sign = d > 0 ? '+' : d < 0 ? '−' : '';
+    var abs = Math.abs(d);
+    var val = moneyish ? money(abs) : String(abs);
+    return '<div class="kpi-cmp ' + cls + '">' + (d === 0 ? 'Same as last month' : (sign + val + ' (' + (d >= 0 ? '+' : '') + pct + '%) vs last month')) + '</div>';
+  }
+  function newOrdersCount(S) {
+    return (S.orders || []).filter(function (o) { return o.status === 'new'; }).length;
+  }
+  function updateOrdersBadge(S) {
+    S = S || adminStore();
+    var n = newOrdersCount(S);
+    $$('#ao-orders-badge, [data-aroute="orders"] .nav-badge').forEach(function (b) {
+      if (!b) return;
+      b.hidden = n <= 0;
+      b.textContent = String(n);
+    });
+  }
+  function telegramMessageForOrder(S, order, shopName) {
+    var plan = planOf(S, order.planId);
+    return [
+      'New TrackBook plan order',
+      'Shop: ' + (shopName || order.shopName || order.bizId),
+      'Plan: ' + ((plan && plan.name) || order.planName || ''),
+      'Cycle: ' + (order.cycle === 'yearly' ? 'Annual' : 'Monthly'),
+      'Amount: ' + money(order.amount),
+      'Status: ' + (order.status || 'new'),
+      'Order ID: ' + order.id,
+      'Date: ' + (order.createdAt || '')
+    ].join('\n');
+  }
+  function showTelegramAlertPreview(text) {
+    if ($('#tg-alert-body')) $('#tg-alert-body').textContent = text;
+    openDlg('tg-alert-dialog');
+  }
   function isSuspended(accId) { var s = load(KA, null); return !!(s && s.subs && s.subs[accId] && s.subs[accId].status === 'suspended'); }
   var SUSPENDED_MSG = 'This shop account is suspended. Please contact support to renew.';
+
+  function showSuspendedScreen(acc) {
+    $('#auth-view').hidden = true;
+    $('#app-view').hidden = true;
+    $('#admin-view').hidden = true;
+    if ($('#public-view')) $('#public-view').hidden = true;
+    if ($('#suspended-view')) {
+      $('#suspended-view').hidden = false;
+      if ($('#suspended-msg')) $('#suspended-msg').textContent = (acc && acc.business ? (acc.business + ' is suspended. ') : '') + 'Contact support to renew or reactivate. Your data is kept.';
+    } else {
+      showMsg($('#login-msg'), SUSPENDED_MSG);
+      $('#auth-view').hidden = false;
+    }
+  }
+  if ($('#suspended-back')) $('#suspended-back').addEventListener('click', function () {
+    if ($('#suspended-view')) $('#suspended-view').hidden = true;
+    $('#auth-view').hidden = false;
+    location.hash = '#/login';
+    setTab('login');
+  });
+
+  if ($('#force-pass-dialog')) {
+    $('#force-pass-dialog').addEventListener('cancel', function (e) { e.preventDefault(); });
+  }
+
+  if ($('#fpd-form')) $('#fpd-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = $('#fpd-new').value, c = $('#fpd-confirm').value, msg = $('#fpd-msg');
+    if (!n || n.length < 6) return showMsg(msg, 'Use at least 6 characters.');
+    if (n !== c) return showMsg(msg, 'Passwords do not match.');
+    if (!current) return;
+    var list = accounts(), acc = list.filter(function (a) { return a.id === current.id; })[0];
+    if (!acc) return;
+    acc.password = n;
+    acc.mustChangePassword = false;
+    if (!save(K.accounts, list)) return showMsg(msg, "Couldn't save password.");
+    current.mustChangePassword = false;
+    $('#fpd-new').value = ''; $('#fpd-confirm').value = '';
+    showMsg(msg, '');
+    closeDlg($('#force-pass-dialog'));
+    toast('Password updated. You can continue.');
+  });
   function addMonths(d, n) { var p = String(d || '').split('-'), y = +p[0], m = +p[1] - 1 + n, day = +p[2], last = new Date(y, m + 1, 0).getDate(); return ymd(new Date(y, m, Math.min(day, last))); }
   function planOf(S, id) { return (S.plans || []).filter(function (p) { return p.id === id; })[0] || S.plans[0]; }
+  function slugifyPlanId(name) {
+    var base = String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'plan';
+    if (base.length > 32) base = base.slice(0, 32).replace(/-+$/g, '') || 'plan';
+    return base;
+  }
+  function uniquePlanId(S, name, exclude) {
+    var base = slugifyPlanId(name), id = base, n = 2;
+    var ids = (S.plans || []).map(function (p) { return p.id; });
+    while (ids.indexOf(id) !== -1 && id !== exclude) { id = base + '-' + n; n++; }
+    return id;
+  }
+  function visiblePlans(S) {
+    return (S.plans || []).filter(function (p) { return p.visible !== false; });
+  }
+  function shopsOnPlan(S, planId) {
+    return Object.keys(S.subs || {}).filter(function (id) { return S.subs[id] && S.subs[id].plan === planId; }).length;
+  }
+  function currentShopPlan() {
+    if (!current) return null;
+    var S = adminStore();
+    var sub = ensureSub(S, current);
+    return planOf(S, sub.plan);
+  }
+  function planHasModule(mod) {
+    var p = currentShopPlan();
+    if (!p) return true;
+    if (!p.modules || typeof p.modules !== 'object') return true;
+    return p.modules[mod] !== false;
+  }
+  function moduleForRoute(r) {
+    if (r === 'expenses') return 'expenses';
+    if (r === 'reports') return 'reports';
+    if (r === 'staff') return 'staff';
+    return null;
+  }
+  function planBlocksRoute(r) {
+    var mod = moduleForRoute(r);
+    return !!(mod && !planHasModule(mod));
+  }
+  function planModuleLabels(p) {
+    if (!p || !p.modules) return [];
+    return PLAN_MODULES.filter(function (m) { return p.modules[m.id] !== false; }).map(function (m) { return m.label; });
+  }
+  function fillAplModules(mods) {
+    var host = $('#apl-modules'); if (!host) return;
+    mods = mods || defaultPlanModules();
+    host.innerHTML = PLAN_MODULES.map(function (m) {
+      return '<label><input type="checkbox" data-apl-mod="' + m.id + '"' + (mods[m.id] !== false ? ' checked' : '') + '><span>' + esc(m.label) + '<span class="hm">' + esc(m.hint || '') + '</span></span></label>';
+    }).join('');
+  }
+  function readAplModules() {
+    var m = defaultPlanModules();
+    $$('#apl-modules [data-apl-mod]').forEach(function (cb) {
+      m[cb.getAttribute('data-apl-mod')] = !!cb.checked;
+    });
+    return m;
+  }
+  function openPlanDialog(plan) {
+    aplId = plan ? plan.id : null;
+    var isNew = !plan;
+    $('#apl-title').textContent = isNew ? 'Add plan' : 'Edit plan';
+    if ($('#apl-sub')) $('#apl-sub').textContent = isNew
+      ? 'Create a plan shops can subscribe to. Limits and modules apply immediately after save.'
+      : 'Price changes apply to new invoices and payments. Recorded amounts stay as they were.';
+    $('#apl-name').value = plan ? plan.name : '';
+    $('#apl-price').value = plan ? String(plan.price) : '';
+    if ($('#apl-yearly')) $('#apl-yearly').value = plan ? String(plan.yearlyPrice != null ? plan.yearlyPrice : round2((plan.price || 0) * 10)) : '';
+    $('#apl-cycle').value = plan ? (plan.cycle || '') : 'Monthly or annual';
+    if ($('#apl-desc')) $('#apl-desc').value = plan ? (plan.description || '') : '';
+    if ($('#apl-trial-days')) $('#apl-trial-days').value = plan && plan.trialDays != null ? String(plan.trialDays) : '';
+    if ($('#apl-max-products')) $('#apl-max-products').value = plan && plan.maxProducts != null && plan.maxProducts !== '' ? String(plan.maxProducts) : '';
+    if ($('#apl-max-users')) $('#apl-max-users').value = plan && plan.maxUsers != null && plan.maxUsers !== '' ? String(plan.maxUsers) : '';
+    if ($('#apl-color')) $('#apl-color').value = plan && plan.color ? plan.color : '#0a63e0';
+    if ($('#apl-visible')) $('#apl-visible').checked = plan ? plan.visible !== false : true;
+    $('#apl-features').value = plan ? (plan.features || []).join('\n') : '';
+    fillAplModules(plan ? plan.modules : defaultPlanModules());
+    var del = $('#apl-delete');
+    if (del) del.hidden = isNew;
+    setErr('apl-name-field', 'apl-name-err', ''); setErr('apl-price-field', 'apl-price-err', '');
+    openDlg('admin-plan-dialog');
+  }
   function ensureSub(S, acc) {
     if (S.subs[acc.id]) {
       var sub = S.subs[acc.id];
@@ -8143,15 +8676,32 @@
     enterAdmin();
     toast('Signed in as Super Admin');
   });
-  var AROUTES = ['overview', 'businesses', 'plans', 'frontpage', 'billing', 'reports'];
+  var AROUTES = ['overview', 'businesses', 'orders', 'plans', 'frontpage', 'billing', 'reports', 'shop'];
+  function adminPath() {
+    var h = parseHash(), raw = h.route.replace(/^admin\/?/, '');
+    var m = /^businesses\/([^/?#]+)$/.exec(raw);
+    if (m) return { base: 'shop', shopId: decodeURIComponent(m[1]), params: h.params, raw: raw };
+    return { base: raw, shopId: null, params: h.params, raw: raw };
+  }
   function routeAdmin() {
     $('#auth-view').hidden = true; $('#app-view').hidden = true; $('#admin-view').hidden = false;
+    if ($('#suspended-view')) $('#suspended-view').hidden = true;
     scrubShopDom();
-    var h = parseHash(), r = h.route.replace(/^admin\/?/, '');
-    if (h.route.indexOf('admin') !== 0 || AROUTES.indexOf(r) === -1) { if (location.hash !== '#/admin/overview') location.hash = '#/admin/overview'; return; }
-    $$('dialog[open]').forEach(function (d) { d.close(); });
-    $$('[data-aview]').forEach(function (v) { v.hidden = v.id !== 'aview-' + r; });
-    $$('[data-aroute]').forEach(function (a) { if (a.getAttribute('data-aroute') === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var info = adminPath(), r = info.base;
+    if (parseHash().route.indexOf('admin') !== 0 || (AROUTES.indexOf(r) === -1 && r !== 'shop')) {
+      if (location.hash !== '#/admin/overview') location.hash = '#/admin/overview';
+      return;
+    }
+    $$('dialog[open]').forEach(function (d) { if (d.id !== 'force-pass-dialog') d.close(); });
+    $$('[data-aview]').forEach(function (v) {
+      var id = v.id.replace(/^aview-/, '');
+      v.hidden = id !== r;
+    });
+    $$('[data-aroute]').forEach(function (a) {
+      var ar = a.getAttribute('data-aroute');
+      var on = (r === 'shop' && ar === 'businesses') || ar === r;
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
     $('#admin-view').classList.toggle('rail', window.innerWidth <= 900 || sidebarUserCollapsed());
     $$('#admin-view .js-side-collapse').forEach(function (b) {
       var collapsed = $('#admin-view').classList.contains('rail');
@@ -8161,20 +8711,26 @@
       b.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
     });
     var S = adminStore();
+    updateOrdersBadge(S);
     if (r === 'overview') renderAdminOverview(S);
-    if (r === 'businesses') { applyAbParams(h.params); renderAdminBusinesses(S); }
+    if (r === 'businesses') { applyAbParams(info.params); renderAdminBusinesses(S); }
+    if (r === 'shop') renderAdminShopDetail(S, info.shopId);
+    if (r === 'orders') renderAdminOrders(S);
     if (r === 'plans') renderAdminPlans(S);
     if (r === 'frontpage') renderAdminFrontPage(S);
-    if (r === 'billing') { applyAblParams(h.params); renderAdminBilling(S); }
-    if (r === 'reports') { applyArParams(h.params); renderAdminReports(S); }
+    if (r === 'billing') { applyAblParams(info.params); renderAdminBilling(S); }
+    if (r === 'reports') { applyArParams(info.params); renderAdminReports(S); }
     window.scrollTo(0, 0);
   }
   window.addEventListener('resize', function () { if (adminMode) $('#admin-view').classList.toggle('rail', window.innerWidth <= 900 || sidebarUserCollapsed()); });
   function adminRefresh() {
     if (!adminMode) return;
-    var r = parseHash().route.replace(/^admin\/?/, ''), S = adminStore();
+    var info = adminPath(), r = info.base, S = adminStore();
+    updateOrdersBadge(S);
     if (r === 'overview') renderAdminOverview(S);
     if (r === 'businesses') renderAdminBusinesses(S);
+    if (r === 'shop') renderAdminShopDetail(S, info.shopId);
+    if (r === 'orders') renderAdminOrders(S);
     if (r === 'plans') renderAdminPlans(S);
     if (r === 'frontpage') renderAdminFrontPage(S);
     if (r === 'billing') renderAdminBilling(S);
@@ -8188,7 +8744,17 @@
     var mrr = round2(paying.reduce(function (a, r) { return a + r.plan.price; }, 0));
     var att = rows.filter(needsAttention);
     var monthPays = S.payments.filter(function (p) { return p.date >= ms && p.date <= t; });
+    var lastMEnd = addDays(ms, -1), lastM0 = lastMEnd.slice(0, 7) + '-01';
+    var lastMonthPays = S.payments.filter(function (p) { return p.date >= lastM0 && p.date <= lastMEnd; });
     var open = openInvoices(S), openAmt = round2(open.reduce(function (a, inv) { return a + inv.amount; }, 0));
+    var newThis = rows.filter(function (r) { return r.acc.createdAt && dayOf(r.acc.createdAt) >= ms; }).length;
+    var newLast = rows.filter(function (r) { return r.acc.createdAt && dayOf(r.acc.createdAt) >= lastM0 && dayOf(r.acc.createdAt) <= lastMEnd; }).length;
+    var converted = rows.filter(function (r) { return r.sub && r.sub.converted; }).length;
+    var everTrial = rows.filter(function (r) { return r.sub && r.sub.everTrial; }).length;
+    var convPct = everTrial ? Math.round(converted / everTrial * 100) : 0;
+    var convThis = rows.filter(function (r) {
+      return r.sub && r.sub.converted && r.sub.convertedAt && dayOf(r.sub.convertedAt) >= ms;
+    }).length;
     $('#ao-sub').textContent = rows.length + (rows.length === 1 ? ' business' : ' businesses') + ' · ' + fmtDay(t);
     var yearPays = S.payments.filter(function (p) { return p.date >= (t.slice(0,4) + '-01-01') && p.date <= t; });
     var yearRev = round2(sumPay(yearPays));
@@ -8197,17 +8763,50 @@
       '<div class="hero-kpi"><div class="lab">Businesses</div><div class="val">' + rows.length + '</div><div class="sub">' + trials.length + ' on trial</div></div>' +
       '<div class="hero-kpi"><div class="lab">Active subscriptions</div><div class="val blue">' + activeSubs + '</div><div class="sub">Paid &amp; current</div></div>' +
       '<div class="hero-kpi"><div class="lab">MRR</div><div class="val blue">' + money(mrr) + '</div><div class="sub">Monthly recurring</div></div>' +
-      '<div class="hero-kpi"><div class="lab">Revenue (YTD)</div><div class="val">' + money(yearRev) + '</div><div class="sub">Collected this year</div></div>';
+      '<div class="hero-kpi"><div class="lab">Trial → paid</div><div class="val">' + converted + ' <span style="font-size:16px;font-weight:600;color:var(--muted)">(' + convPct + '%)</span></div><div class="sub">Of ' + everTrial + ' that started trial</div></div>';
+    var collected = sumPay(monthPays), collectedPrev = sumPay(lastMonthPays);
     $('#ao-kpis').innerHTML =
-      kLink(link('admin/businesses', {}), 'info', KI.box, 'Total Businesses', rows.length, paying.length + ' active · ' + trials.length + ' trial') +
-      kLink(link('admin/businesses', { status: 'active', src: 'Overview' }), 'ok', KI.check, 'Active MRR', money(mrr), paying.length + ' paying ' + (paying.length === 1 ? 'business' : 'businesses')) +
-      kLink(link('admin/businesses', { status: 'attention', src: 'Overview' }), att.length ? 'bad' : 'warn', KI.alert, 'Needs Attention', att.length, 'Overdue, expiring within 7 days, or suspended') +
-      kLink(link('admin/billing', { from: ms, to: t, src: 'Overview' }), 'ok', ICON.sales, 'Collected (This Month)', money(sumPay(monthPays)), open.length + ' unpaid ' + (open.length === 1 ? 'invoice' : 'invoices') + ' · ' + money(openAmt) + ' due');
+      kpiWithCmp(link('admin/businesses', {}), 'info', KI.box, 'Total Businesses', rows.length, 'New this month: ' + newThis, newThis, newLast, false) +
+      kpiWithCmp(link('admin/businesses', { status: 'active', src: 'Overview' }), 'ok', KI.check, 'Active MRR', money(mrr), paying.length + ' paying', null, null, false) +
+      kpiWithCmp(link('admin/billing', { from: ms, to: t, src: 'Overview' }), 'ok', ICON.sales, 'Collected (This Month)', money(collected), open.length + ' unpaid · ' + money(openAmt), collected, collectedPrev, true) +
+      kpiWithCmp(link('admin/orders', {}), 'info', KI.tag, 'Trial → paid', converted + ' (' + convPct + '%)', everTrial + ' ever on trial · ' + convThis + ' converted this month', null, null, false);
+
+    var keys = monthKeysLast12();
+    var revVals = keys.map(function (ym) {
+      return round2(sumPay(S.payments.filter(function (p) { return String(p.date || '').slice(0, 7) === ym; })));
+    });
+    var shopVals = keys.map(function (ym) {
+      return rows.filter(function (r) { return r.acc.createdAt && dayOf(r.acc.createdAt).slice(0, 7) === ym; }).length;
+    });
+    if ($('#ao-rev-chart')) {
+      $('#ao-rev-chart').innerHTML = revVals.some(function (v) { return v > 0; })
+        ? sparkBars(revVals, '#0a63e0') + '<p class="chart-foot">' + keys[0] + ' → ' + keys[keys.length - 1] + ' · Total ' + money(round2(revVals.reduce(function (a, b) { return a + b; }, 0))) + '</p>'
+        : '<div class="ao-chart-empty">No recorded payments in the last 12 months.</div>';
+    }
+    if ($('#ao-shop-chart')) {
+      $('#ao-shop-chart').innerHTML = shopVals.some(function (v) { return v > 0; })
+        ? sparkBars(shopVals, '#18b4f0') + '<p class="chart-foot">' + shopVals.reduce(function (a, b) { return a + b; }, 0) + ' new shops in this window</p>'
+        : '<div class="ao-chart-empty">No shop sign-ups recorded in the last 12 months.</div>';
+    }
+    var expiring = rows.filter(function (r) {
+      var d = daysTo(r.sub.renewal);
+      return (r.st === 'active' || r.st === 'trial') && d >= 0 && d <= 7;
+    }).sort(function (a, b) { return daysTo(a.sub.renewal) - daysTo(b.sub.renewal); });
+    var expired = rows.filter(function (r) { return r.st === 'overdue'; }).sort(function (a, b) { return String(a.sub.renewal).localeCompare(String(b.sub.renewal)); });
+    function shopListHtml(list, empty) {
+      if (!list.length) return '<p class="ao-chart-empty">' + empty + '</p>';
+      return list.slice(0, 8).map(function (r) {
+        return '<div class="ao-shop-row"><span class="p-badge" style="--accent:' + r.plan.color + '">' + esc((r.acc.business || '?').charAt(0).toUpperCase()) + '</span><div class="grow"><strong>' + esc(r.acc.business) + '</strong><span class="sub">' + esc(r.plan.name) + ' · ' + renewText(r) + '</span></div><a class="btn btn-outline btn-sm" href="#/admin/businesses/' + encodeURIComponent(r.acc.id) + '">Open</a></div>';
+      }).join('');
+    }
+    if ($('#ao-expiring')) $('#ao-expiring').innerHTML = shopListHtml(expiring, 'No shops expiring in the next 7 days.');
+    if ($('#ao-expired')) $('#ao-expired').innerHTML = shopListHtml(expired, 'No overdue shops.');
+
     var queue = att.slice().sort(function (a, b) { return daysTo(a.sub.renewal) - daysTo(b.sub.renewal); });
     $('#ao-att').innerHTML = queue.length ? queue.map(function (r) {
       var why = r.st === 'suspended' ? '<span class="st-badge st-suspended">Suspended</span>' : r.st === 'overdue' ? '<span class="st-badge st-overdue">' + renewText(r) + '</span>' : '<span class="st-badge st-expiring">' + renewText(r) + '</span>';
       return '<div class="att-item"><span class="p-badge" style="--accent:' + r.plan.color + '">' + esc(r.acc.business.charAt(0).toUpperCase()) + '</span><span class="att-main"><strong>' + esc(r.acc.business) + '</strong><span class="sub">' + esc(r.plan.name) + ' · renewal ' + fmtDay(r.sub.renewal) + '</span></span>' + why +
-        '<span class="att-acts"><button class="btn btn-outline btn-sm" type="button" data-quick-extend="' + esc(r.acc.id) + '">Extend</button>' + (canRecordPayment(S, r.acc) ? '<button class="btn btn-outline btn-sm" type="button" data-record-pay="' + esc(r.acc.id) + '">Record payment</button>' : '') + '<button class="btn btn-outline btn-sm" type="button" data-inspect="' + esc(r.acc.id) + '">Manage</button></span></div>';
+        '<span class="att-acts"><button class="btn btn-outline btn-sm" type="button" data-quick-extend="' + esc(r.acc.id) + '">Extend</button>' + (canRecordPayment(S, r.acc) ? '<button class="btn btn-outline btn-sm" type="button" data-record-pay="' + esc(r.acc.id) + '">Record payment</button>' : '') + '<a class="btn btn-outline btn-sm" href="#/admin/businesses/' + encodeURIComponent(r.acc.id) + '">Open</a></span></div>';
     }).join('') : '<p class="empty"><strong>All businesses are in good standing</strong>No overdue, expiring, or suspended businesses.</p>';
     var maxM = 1, bars = S.plans.map(function (p) {
       var rs = rows.filter(function (r) { return r.plan.id === p.id; });
@@ -8228,7 +8827,14 @@
       var st = invoiceState(ev.row);
       return '<tr class="clickable" data-href="' + link('admin/billing', { view: 'invoices', src: 'Overview' }) + '"><td>' + fmtDay(ev.row.issueDate) + '</td><td data-label="Business"><strong>' + esc(bizName(rows, ev.row.bizId)) + '</strong></td><td data-label="Detail">' + invBadge(st) + ' <span class="sub">' + esc(ev.row.number) + '</span></td><td class="r amt">' + money(ev.row.amount) + '</td></tr>';
     }).join('') : '<tr><td colspan="4" class="empty">No billing events yet.</td></tr>';
+    updateOrdersBadge(S);
   }
+  function kpiWithCmp(href, tone, icon, label, value, sub, cur, prev, moneyish) {
+    var cmp = (cur == null) ? '' : cmpLabel(cur, prev, moneyish);
+    return '<a class="kpi kpi-link" href="' + href + '"><div class="k"><i class="' + tone + '">' + icon + '</i>' + label + '<span class="go" aria-hidden="true">→</span></div><div class="v">' + value + '</div><div class="s">' + sub + '</div>' + cmp + '</a>';
+  }
+  function cmpWrap() { return ''; }
+
   var abF = { q: '', status: '', plan: '', src: '' };
   function applyAbParams(p) {
     p = p || {};
@@ -8259,13 +8865,21 @@
     $('#ab-body').innerHTML = list.map(function (r) {
       var s = r.st === 'suspended', joined = r.acc.createdAt ? fmtDay(dayOf(r.acc.createdAt)) : '—';
       var lim = shopLimitStatus(r.acc.id, S);
-      return '<tr><td><div class="p-cell"><span class="p-badge" style="--accent:' + r.plan.color + '">' + esc((r.acc.business || '?').charAt(0).toUpperCase()) + '</span><div><strong>' + esc(r.acc.business) + (r.acc.demo ? '<span class="tag">Demo</span>' : '') + (lim.over ? '<span class="tag overlimit">Over limit</span>' : '') + '</strong><span class="sub">' + esc(r.acc.id) + ' · Joined ' + joined + (lim.over ? ' · ' + lim.products + '/' + fmtLimit(lim.maxProducts) + ' products · ' + lim.users + '/' + fmtLimit(lim.maxUsers) + ' users' : '') + '</span></div></div></td>' +
+      return '<tr class="clickable" data-href="#/admin/businesses/' + encodeURIComponent(r.acc.id) + '"><td><div class="p-cell"><span class="p-badge" style="--accent:' + r.plan.color + '">' + esc((r.acc.business || '?').charAt(0).toUpperCase()) + '</span><div><strong>' + esc(r.acc.business) + (r.acc.demo ? '<span class="tag">Demo</span>' : '') + (lim.over ? '<span class="tag overlimit">Over limit</span>' : '') + '</strong><span class="sub">' + esc(r.acc.id) + ' · Joined ' + joined + (lim.over ? ' · ' + lim.products + '/' + fmtLimit(lim.maxProducts) + ' products · ' + lim.users + '/' + fmtLimit(lim.maxUsers) + ' users' : '') + '</span></div></div></td>' +
         '<td data-label="Owner"><strong>' + esc(r.acc.owner) + '</strong><span class="sub">' + esc(r.acc.contact) + '</span></td>' +
         '<td data-label="Plan">' + planPill(r.plan) + '</td><td data-label="Status">' + stBadge(r.st) + '</td>' +
         '<td data-label="Renewal">' + fmtDay(r.sub.renewal) + '<span class="sub ' + (r.st === 'overdue' ? 'neg-t' : '') + '">' + renewText(r) + '</span></td>' +
-        '<td class="r" data-label="Actions"><span class="acts"><button class="btn btn-outline btn-sm" type="button" data-inspect="' + esc(r.acc.id) + '">Manage</button>' +
-        (s ? '<button class="btn btn-outline btn-sm" type="button" data-activate="' + esc(r.acc.id) + '">Reactivate</button>' : '<button class="btn btn-danger btn-sm" type="button" data-suspend="' + esc(r.acc.id) + '">Suspend</button>') +
-        '</span></td></tr>';
+        '<td class="r" data-label="Actions"><span class="acts">' +
+        '<a class="btn btn-outline btn-sm" href="#/admin/businesses/' + encodeURIComponent(r.acc.id) + '">Open</a>' +
+        '<span class="row-menu" data-row-menu="' + esc(r.acc.id) + '"><button class="btn btn-ghost btn-sm" type="button" data-menu-toggle="' + esc(r.acc.id) + '" aria-haspopup="true">Actions ▾</button>' +
+        '<span class="row-menu-panel">' +
+        '<button type="button" data-shop-action="change-plan" data-id="' + esc(r.acc.id) + '">Change plan</button>' +
+        '<button type="button" data-shop-action="extend" data-id="' + esc(r.acc.id) + '">Extend</button>' +
+        '<button type="button" data-shop-action="reset-pass" data-id="' + esc(r.acc.id) + '">Reset password</button>' +
+        (s
+          ? '<button type="button" data-shop-action="reactivate" data-id="' + esc(r.acc.id) + '">Reactivate</button>'
+          : '<button type="button" class="danger" data-shop-action="suspend" data-id="' + esc(r.acc.id) + '">Suspend</button>') +
+        '</span></span></span></td></tr>';
     }).join('');
     $('#ab-empty').hidden = list.length > 0;
     var table = $('#ab-body').closest('table'); if (table) table.hidden = list.length === 0;
@@ -8288,7 +8902,7 @@
     var acc = accounts().filter(function (a) { return a.id === id; })[0]; if (!acc) return;
     confirmAction(suspend
       ? { title: 'Suspend ' + acc.business + '?', text: 'The owner cannot log in until you reactivate this business. Their records stay stored and are not shown here.', label: 'Suspend business' }
-      : { title: 'Reactivate ' + acc.business + '?', text: 'The owner can log in again. Status follows the renewal date: Active, Trial, or Overdue.', label: 'Reactivate' },
+      : { title: 'Reactivate ' + acc.business + '?', text: 'The owner can log in again. Status follows the renewal date: Active, Trial, or Overdue.', label: 'Reactivate', primary: true },
       function () { setShopStatus(id, suspend); });
   }
   function extendRenewal(id, newDate, note) {
@@ -8306,7 +8920,7 @@
     if (!adminMode) return;
     var i = e.target.closest('[data-inspect]'), s = e.target.closest('[data-suspend]'), a = e.target.closest('[data-activate]'), p = e.target.closest('[data-record-pay]'), ex = e.target.closest('[data-quick-extend]');
     var viewInv = e.target.closest('[data-view-inv]'), mark = e.target.closest('[data-mark-paid]'), vd = e.target.closest('[data-void-inv]');
-    if (i) openBizDetail(i.getAttribute('data-inspect'));
+    if (i) { location.hash = '#/admin/businesses/' + encodeURIComponent(i.getAttribute('data-inspect')); return; }
     else if (s) askSuspend(s.getAttribute('data-suspend'), true);
     else if (a) askSuspend(a.getAttribute('data-activate'), false);
     else if (ex) {
@@ -8436,6 +9050,452 @@
   });
   $('#ars-copy').addEventListener('click', function () { var t = $('#ars-newpass').textContent; if (t) copyText(t); });
   $('#admin-reset-dialog').addEventListener('close', function () { $('#ars-pass').value = ''; $('#ars-newpass').textContent = ''; });
+
+  var asdId = null, apcId = null, aexId = null, arsBizId = null;
+
+  function shopStatusLabel(r) {
+    if (!r) return '—';
+    if (r.st === 'suspended') return 'Suspended';
+    if (r.st === 'overdue') return 'Expired';
+    if (r.st === 'trial') {
+      var d = daysTo(r.sub.renewal);
+      return (d >= 0 && d <= 7) ? 'Expiring' : 'Trial';
+    }
+    if (r.st === 'active') {
+      var d2 = daysTo(r.sub.renewal);
+      return (d2 >= 0 && d2 <= 7) ? 'Expiring' : 'Active';
+    }
+    return ST_LABEL[r.st] || r.st;
+  }
+
+  function usageBarHtml(label, used, max) {
+    var unlimited = max == null || max === '';
+    var pct = unlimited ? 0 : (max > 0 ? Math.min(100, Math.round(used / Number(max) * 100)) : 0);
+    var cls = unlimited ? '' : (pct >= 100 ? ' bad' : pct >= 80 ? ' warn' : '');
+    var lim = unlimited ? 'Unlimited' : (used + ' / ' + max);
+    return '<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><strong>' + esc(label) + '</strong><span class="muted">' + esc(lim) + (unlimited ? '' : ' (' + pct + '%)') + '</span></div>' +
+      (unlimited ? '' : '<div class="usage-bar' + cls + '"><i style="width:' + pct + '%"></i></div>') + '</div>';
+  }
+
+  function buildSyntheticActivity(S, r) {
+    var items = activityFor(S, r.acc.id).slice();
+    var have = {};
+    items.forEach(function (a) { have[a.type + '|' + (a.at || '').slice(0, 10)] = 1; });
+    function pushSynth(type, at, text) {
+      var key = type + '|' + String(at || '').slice(0, 10);
+      if (!at || have[key]) return;
+      items.push({ id: 'syn-' + type + '-' + at, at: at, type: type, text: text, synthetic: true });
+      have[key] = 1;
+    }
+    if (r.acc.createdAt) pushSynth('signup', r.acc.createdAt, 'Shop signed up (' + sourceLabel(r.acc) + ')');
+    (S.payments || []).filter(function (p) { return p.bizId === r.acc.id; }).forEach(function (p) {
+      pushSynth('payment', (p.date || '') + 'T12:00:00.000Z', 'Payment recorded · ' + money(p.amount) + ' · ' + (p.method || '') + (p.planName ? ' · ' + p.planName : ''));
+    });
+    if (r.acc.lastLogin) pushSynth('login', r.acc.lastLogin, 'Last login recorded');
+    items.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+    return items;
+  }
+
+  function renderAdminShopDetail(S, id) {
+    var r = shopRows(S).filter(function (x) { return x.acc.id === id; })[0];
+    if (!r) {
+      $('#asd-title').textContent = 'Shop not found';
+      $('#asd-sub').textContent = 'This business is not in the platform store.';
+      ['#asd-profile', '#asd-plan', '#asd-usage', '#asd-staff', '#asd-pays', '#asd-activity', '#asd-actions'].forEach(function (sel) {
+        var el = $(sel); if (el) el.innerHTML = sel === '#asd-actions' ? '' : '<p class="ao-chart-empty">No data.</p>';
+      });
+      return;
+    }
+    asdId = id;
+    var d = shopDataOf(id) || {};
+    var lim = shopLimitStatus(id, S);
+    var logo = (typeof d.shopLogo === 'string' && d.shopLogo.indexOf('data:image/') === 0) ? d.shopLogo : null;
+    var logoEl = $('#asd-logo');
+    if (logoEl) {
+      if (logo) logoEl.innerHTML = '<img src="' + logo + '" alt="">';
+      else logoEl.textContent = (r.acc.business || '?').charAt(0).toUpperCase();
+    }
+    $('#asd-title').textContent = r.acc.business || 'Shop';
+    $('#asd-sub').textContent = r.acc.id + ' · Joined ' + (r.acc.createdAt ? fmtDay(dayOf(r.acc.createdAt)) : '—');
+    var phone = d.shopPhone || '';
+    var email = r.acc.contact || '';
+    $('#asd-profile').innerHTML =
+      '<div class="sub-grid">' +
+      '<div class="u-stat"><span>Owner</span><strong>' + esc(r.acc.owner || '—') + '</strong></div>' +
+      '<div class="u-stat"><span>Email / phone (login)</span><strong>' + esc(email || '—') + '</strong></div>' +
+      '<div class="u-stat"><span>Shop phone</span><strong>' + esc(phone || '—') + '</strong></div>' +
+      '<div class="u-stat"><span>Address</span><strong>' + esc(d.shopAddress || '—') + '</strong></div>' +
+      '</div>' +
+      (d.telegramLink ? '<p class="hint" style="margin-top:10px">Telegram: <a href="' + esc(d.telegramLink) + '" target="_blank" rel="noopener">' + esc(d.telegramLink) + '</a></p>' : '');
+    var cycle = d.subBillingCycle || 'monthly';
+    var start = r.acc.createdAt ? fmtDay(dayOf(r.acc.createdAt)) : '—';
+    $('#asd-plan').innerHTML =
+      '<div class="sub-grid">' +
+      '<div class="u-stat"><span>Plan</span><strong>' + esc(r.plan.name) + '</strong><em>' + (r.plan.price ? money(r.plan.price) + '/mo' : 'Free') + '</em></div>' +
+      '<div class="u-stat"><span>Status</span><strong>' + esc(shopStatusLabel(r)) + '</strong><em>' + esc(r.st) + '</em></div>' +
+      '<div class="u-stat"><span>Billing cycle</span><strong>' + esc(cycle === 'yearly' ? 'Annual' : 'Monthly') + '</strong></div>' +
+      '<div class="u-stat"><span>Start</span><strong>' + start + '</strong></div>' +
+      '<div class="u-stat"><span>Expiry / renewal</span><strong>' + fmtDay(r.sub.renewal) + '</strong><em>' + renewText(r) + '</em></div>' +
+      '<div class="u-stat"><span>Last login</span><strong>' + esc(fmtLogin(r.acc)) + '</strong></div>' +
+      '</div>' + (r.sub.note ? '<p class="notice" style="margin-top:10px"><span><strong>Note.</strong> ' + esc(r.sub.note) + '</span></p>' : '');
+    $('#asd-usage').innerHTML = usageBarHtml('Products', lim.products, lim.maxProducts) + usageBarHtml('Staff accounts', lim.usersTotal != null ? lim.usersTotal : lim.users, lim.maxUsers);
+    var staff = Array.isArray(d.staff) ? d.staff : [];
+    $('#asd-staff').innerHTML = staff.length
+      ? '<div class="table-wrap"><table class="data-list"><thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead><tbody>' +
+        staff.map(function (s) {
+          return '<tr><td>' + esc(s.name || s.email || '—') + '</td><td>' + esc(s.role || '—') + '</td><td>' + (s.active === false ? 'Inactive' : 'Active') + '</td></tr>';
+        }).join('') + '</tbody></table></div>'
+      : '<p class="ao-chart-empty">No staff records in this shop store.</p>';
+    var pays = paysFor(S, id).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    $('#asd-pays').innerHTML = pays.length
+      ? '<div class="table-wrap"><table class="data-list"><thead><tr><th>Date</th><th>Plan</th><th>Method</th><th class="r">Amount</th></tr></thead><tbody>' +
+        pays.map(function (p) {
+          return '<tr><td>' + fmtDay(p.date) + '</td><td>' + esc(p.planName || p.plan || '—') + '</td><td>' + esc(p.method || '—') + '</td><td class="r">' + money(p.amount) + '</td></tr>';
+        }).join('') + '</tbody></table></div>'
+      : '<p class="ao-chart-empty">No payments recorded for this shop.</p>';
+    var acts = buildSyntheticActivity(S, r);
+    $('#asd-activity').innerHTML = acts.length
+      ? '<ul class="timeline">' + acts.slice(0, 40).map(function (a) {
+          return '<li><span class="when">' + esc(a.at ? fmtDateTime(a.at) : '—') + (a.synthetic ? ' · from records' : '') + '</span><strong>' + esc(a.text) + '</strong></li>';
+        }).join('') + '</ul>'
+      : '<p class="ao-chart-empty">No activity yet.</p>';
+    var suspended = r.st === 'suspended';
+    $('#asd-actions').innerHTML =
+      '<button class="btn btn-outline" type="button" data-shop-action="change-plan" data-id="' + esc(id) + '">Change plan</button>' +
+      '<button class="btn btn-outline" type="button" data-shop-action="extend" data-id="' + esc(id) + '">Extend</button>' +
+      '<button class="btn btn-outline" type="button" data-shop-action="reset-pass" data-id="' + esc(id) + '">Reset owner password</button>' +
+      (suspended
+        ? '<button class="btn btn-primary" type="button" data-shop-action="reactivate" data-id="' + esc(id) + '">Reactivate</button>'
+        : '<button class="btn btn-danger" type="button" data-shop-action="suspend" data-id="' + esc(id) + '">Suspend</button>');
+  }
+
+  if ($('#asd-back')) $('#asd-back').addEventListener('click', function () { location.hash = '#/admin/businesses'; });
+
+  function openChangePlan(id) {
+    var S = adminStore(), r = shopRows(S).filter(function (x) { return x.acc.id === id; })[0]; if (!r) return;
+    apcId = id;
+    $('#apc-sub').textContent = r.acc.business + ' · currently on ' + r.plan.name;
+    $('#apc-plan').innerHTML = S.plans.map(function (p) {
+      return '<option value="' + esc(p.id) + '"' + (p.id === r.plan.id ? ' selected' : '') + '>' + esc(p.name) + (p.price ? ' — ' + money(p.price) + '/mo' : ' — Free') + '</option>';
+    }).join('');
+    $('#apc-note').value = '';
+    openDlg('admin-plan-change-dialog');
+  }
+  function openExtendDlg(id) {
+    var S = adminStore(), r = shopRows(S).filter(function (x) { return x.acc.id === id; })[0]; if (!r) return;
+    aexId = id;
+    $('#aex-sub').textContent = r.acc.business + ' · current renewal ' + fmtDay(r.sub.renewal);
+    $('#aex-days').value = '30';
+    $('#aex-date').value = '';
+    $('#aex-note').value = '';
+    openDlg('admin-extend-dialog');
+  }
+  function openResetPass(id) {
+    var acc = accounts().filter(function (a) { return a.id === id; })[0]; if (!acc) return;
+    arsBizId = id; abdId = id;
+    $('#ars-form').reset(); setErr('ars-pass-field', 'ars-pass-err', '');
+    $('#ars-entry').hidden = false; $('#ars-done').hidden = true; $('#ars-newpass').textContent = '';
+    $('#ars-sub').textContent = 'For ' + acc.owner + ' (' + acc.contact + ') at ' + acc.business + '. Shown once — owner must change it on next login.';
+    openDlg('admin-reset-dialog');
+  }
+
+  $('#apc-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!apcId) return;
+    var S = adminStore(), acc = accounts().filter(function (a) { return a.id === apcId; })[0]; if (!acc) return;
+    var sub = ensureSub(S, acc), planId = $('#apc-plan').value, note = ($('#apc-note').value || '').trim();
+    var prev = sub.plan;
+    if (planId === prev) { closeDlg($('#admin-plan-change-dialog')); return toast('Plan unchanged.'); }
+    sub.plan = planId;
+    if (sub.status !== 'suspended') sub.status = planId === 'trial' ? 'trial' : (sub.renewal < todayStr() ? 'overdue' : 'active');
+    if (prev === 'trial' && planId !== 'trial') { sub.converted = true; sub.convertedAt = new Date().toISOString(); sub.everTrial = true; }
+    if (note) sub.note = note;
+    logActivity(S, apcId, 'plan', 'Plan changed to ' + planOf(S, planId).name + (note ? ' · ' + note : ''), { from: prev, to: planId });
+    if (!persistAdmin(S)) return toast("Not saved.", 'err');
+    closeDlg($('#admin-plan-change-dialog'));
+    toast(acc.business + ' moved to ' + planOf(S, planId).name + '.');
+    adminRefresh();
+  });
+
+  $('#aex-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!aexId) return;
+    var days = parseInt(($('#aex-days').value || '').trim(), 10);
+    var date = ($('#aex-date').value || '').trim();
+    var note = ($('#aex-note').value || '').trim();
+    var S = adminStore(), sub = S.subs[aexId];
+    var base = sub && validYmd(sub.renewal) && sub.renewal > todayStr() ? sub.renewal : todayStr();
+    var next = '';
+    if (validYmd(date)) next = date;
+    else if (!isNaN(days) && days > 0) next = addDays(base, days);
+    else return toast('Enter days to add or a new end date.', 'err');
+    var err = extendRenewal(aexId, next, note);
+    if (err) return toast(err, 'err');
+    S = adminStore();
+    logActivity(S, aexId, 'extend', 'Subscription extended to ' + fmtDay(next) + (note ? ' · ' + note : ''), { renewal: next });
+    persistAdmin(S);
+    closeDlg($('#admin-extend-dialog'));
+    toast('Renewal set to ' + fmtDay(next) + '.');
+    adminRefresh();
+  });
+
+  // Patch password reset to set mustChangePassword + activity (wrap existing submit)
+  (function () {
+    var form = $('#ars-form'); if (!form || form._tbAct) return;
+    form._tbAct = 1;
+    form.addEventListener('submit', function () {
+      setTimeout(function () {
+        var id = arsBizId || abdId; if (!id) return;
+        var list = accounts(), acc = list.filter(function (a) { return a.id === id; })[0];
+        if (!acc) return;
+        acc.mustChangePassword = true;
+        // password already set by original handler; do not re-log plain text
+        save(K.accounts, list);
+        var S = adminStore();
+        logActivity(S, id, 'password', 'Owner password was reset (temporary). Owner must change it on next login.');
+        persistAdmin(S);
+      }, 0);
+    });
+  })();
+
+  var floatingShopMenu = null;
+  function closeFloatingShopMenu() {
+    $$('.row-menu.open').forEach(function (m) { m.classList.remove('open'); });
+    if (floatingShopMenu && floatingShopMenu.parentNode) floatingShopMenu.parentNode.removeChild(floatingShopMenu);
+    floatingShopMenu = null;
+  }
+  function openFloatingShopMenu(wrap) {
+    closeFloatingShopMenu();
+    if (!wrap) return;
+    var src = wrap.querySelector('.row-menu-panel');
+    var btn = wrap.querySelector('[data-menu-toggle]');
+    if (!src || !btn) return;
+    wrap.classList.add('open');
+    btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    var panel = src.cloneNode(true);
+    panel.classList.add('row-menu-floating');
+    panel.style.display = 'grid';
+    panel.style.position = 'fixed';
+    panel.style.zIndex = '90';
+    panel.style.right = 'auto';
+    panel.style.bottom = 'auto';
+    document.body.appendChild(panel);
+    floatingShopMenu = panel;
+    var r = btn.getBoundingClientRect();
+    var pw = Math.max(panel.offsetWidth, 180);
+    var ph = Math.max(panel.offsetHeight, 40);
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = Math.min(vw - pw - 8, Math.max(8, r.right - pw));
+    var top = r.bottom + 4;
+    if (top + ph > vh - 8) top = Math.max(8, r.top - ph - 4);
+    panel.style.left = left + 'px';
+    panel.style.top = top + 'px';
+  }
+  document.addEventListener('click', function (e) {
+    var tog = e.target.closest('[data-menu-toggle]');
+    if (tog) {
+      e.preventDefault();
+      e.stopPropagation();
+      var wrap = tog.closest('.row-menu');
+      if (wrap && wrap.classList.contains('open') && floatingShopMenu) {
+        closeFloatingShopMenu();
+      } else {
+        openFloatingShopMenu(wrap);
+      }
+      return;
+    }
+    var act = e.target.closest('[data-shop-action]');
+    if (act) {
+      e.preventDefault();
+      e.stopPropagation();
+      var id = act.getAttribute('data-id'), kind = act.getAttribute('data-shop-action');
+      closeFloatingShopMenu();
+      if (kind === 'suspend') askSuspend(id, true);
+      else if (kind === 'reactivate') askSuspend(id, false);
+      else if (kind === 'change-plan') openChangePlan(id);
+      else if (kind === 'extend') openExtendDlg(id);
+      else if (kind === 'reset-pass') openResetPass(id);
+      return;
+    }
+    if (!e.target.closest('.row-menu') && !e.target.closest('.row-menu-floating')) closeFloatingShopMenu();
+  });
+  window.addEventListener('resize', closeFloatingShopMenu);
+  window.addEventListener('scroll', function () { if (floatingShopMenu) closeFloatingShopMenu(); }, true);
+
+  // Log suspend/reactivate
+  var _setShopStatus = setShopStatus;
+  setShopStatus = function (id, suspend) {
+    _setShopStatus(id, suspend);
+    var S = adminStore();
+    logActivity(S, id, suspend ? 'suspend' : 'reactivate', suspend ? 'Shop suspended' : 'Shop reactivated');
+    persistAdmin(S);
+    adminRefresh();
+  };
+
+  var aordF = { status: '' };
+  function renderAdminOrders(S) {
+    updateOrdersBadge(S);
+    if ($('#aord-status')) $('#aord-status').value = aordF.status || '';
+    if ($('#aord-tg-on')) $('#aord-tg-on').checked = !!(S.telegramAlert && S.telegramAlert.enabled);
+    if ($('#aord-tg-token')) $('#aord-tg-token').value = (S.telegramAlert && S.telegramAlert.botToken) || '';
+    if ($('#aord-tg-chat')) $('#aord-tg-chat').value = (S.telegramAlert && S.telegramAlert.chatId) || '';
+    var list = (S.orders || []).slice().sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+    if (aordF.status) list = list.filter(function (o) { return o.status === aordF.status; });
+    var rows = shopRows(S);
+    $('#aord-body').innerHTML = list.map(function (o) {
+      var shop = bizName(rows, o.bizId);
+      var st = o.status || 'new';
+      var stHtml = st === 'paid' ? '<span class="tag ok">Paid</span>' : st === 'cancelled' ? '<span class="tag">Cancelled</span>' : '<span class="tag">New</span>';
+      var acts = '';
+      if (st === 'new') {
+        acts = '<button class="btn btn-primary btn-sm" type="button" data-order-paid="' + esc(o.id) + '">Mark paid</button> ' +
+          '<button class="btn btn-outline btn-sm" type="button" data-order-cancel="' + esc(o.id) + '">Cancel</button>';
+      }
+      return '<tr><td>' + esc((o.createdAt || '').slice(0, 10)) + '</td><td><strong>' + esc(shop) + '</strong></td><td>' + esc(o.planName || o.planId) + '</td><td>' + esc(o.cycle === 'yearly' ? 'Annual' : 'Monthly') + '</td><td class="r">' + money(o.amount) + '</td><td>' + stHtml + '</td><td class="r">' + acts + '</td></tr>';
+    }).join('');
+    $('#aord-empty').hidden = list.length > 0;
+    var table = $('#aord-body').closest('table'); if (table) table.hidden = list.length === 0;
+  }
+  if ($('#aord-status')) $('#aord-status').addEventListener('change', function () { aordF.status = this.value; renderAdminOrders(adminStore()); });
+  if ($('#aord-tg-form')) $('#aord-tg-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var S = adminStore();
+    S.telegramAlert = {
+      enabled: !!($('#aord-tg-on') && $('#aord-tg-on').checked),
+      botToken: ($('#aord-tg-token') && $('#aord-tg-token').value.trim()) || '',
+      chatId: ($('#aord-tg-chat') && $('#aord-tg-chat').value.trim()) || ''
+    };
+    if (!persistAdmin(S)) return toast("Not saved.", 'err');
+    toast('Telegram alert settings saved.');
+  });
+
+  document.addEventListener('click', function (e) {
+    var paid = e.target.closest('[data-order-paid]');
+    var cancel = e.target.closest('[data-order-cancel]');
+    if (paid) {
+      var oid = paid.getAttribute('data-order-paid');
+      confirmAction({ title: 'Mark order paid?', text: 'Records a payment, switches the shop plan, extends renewal, and logs activity.', label: 'Mark paid', primary: true }, function () { markPlanOrderPaid(oid); });
+    }
+    if (cancel) {
+      var oid2 = cancel.getAttribute('data-order-cancel');
+      confirmAction({ title: 'Cancel this order?', text: 'The shop keeps its current plan. This cannot be undone.', label: 'Cancel order' }, function () { cancelPlanOrder(oid2); });
+    }
+  });
+
+  function markPlanOrderPaid(orderId) {
+    var S = adminStore();
+    var order = (S.orders || []).filter(function (o) { return o.id === orderId; })[0];
+    if (!order || order.status !== 'new') return toast('Order not found or already handled.', 'err');
+    var acc = accounts().filter(function (a) { return a.id === order.bizId; })[0];
+    if (!acc) return toast('Shop account missing.', 'err');
+    var plan = planOf(S, order.planId);
+    var months = order.cycle === 'yearly' ? 12 : 1;
+    var sub = ensureSub(S, acc);
+    var prev = sub.plan;
+    var base = validYmd(sub.renewal) && sub.renewal > todayStr() ? sub.renewal : todayStr();
+    var next = addMonths(base, months);
+    var pay = {
+      id: uid('pay'), bizId: order.bizId, date: todayStr(), amount: round2(order.amount),
+      method: 'Telegram', months: months, plan: order.planId, planName: plan.name,
+      ref: 'Order ' + order.id, note: 'Marked paid from New orders', from: base, to: next, invoiceId: ''
+    };
+    S.payments.push(pay);
+    sub.plan = order.planId; sub.renewal = next;
+    if (sub.status !== 'suspended') sub.status = order.planId === 'trial' ? 'trial' : 'active';
+    if (prev === 'trial' && order.planId !== 'trial') { sub.converted = true; sub.convertedAt = new Date().toISOString(); sub.everTrial = true; }
+    order.status = 'paid'; order.paidAt = new Date().toISOString(); order.paymentId = pay.id;
+    logActivity(S, order.bizId, 'payment', 'Order marked paid · ' + plan.name + ' · ' + money(order.amount), { orderId: order.id });
+    logActivity(S, order.bizId, 'plan', 'Plan set to ' + plan.name + ' via paid order', { to: order.planId });
+    if (!persistAdmin(S)) return toast("Not saved.", 'err');
+    // shop billing history (no secrets)
+    try {
+      var sd = load(K.data(order.bizId), null) || {};
+      sd.billingHistory = Array.isArray(sd.billingHistory) ? sd.billingHistory : [];
+      sd.billingHistory.unshift({ date: todayStr(), plan: plan.name, method: 'Telegram', status: 'Paid', amount: order.amount });
+      sd.subBillingCycle = order.cycle === 'yearly' ? 'yearly' : 'monthly';
+      save(K.data(order.bizId), sd);
+    } catch (err) {}
+    toast('Order marked paid. ' + acc.business + ' is on ' + plan.name + '.');
+    adminRefresh();
+  }
+  function cancelPlanOrder(orderId) {
+    var S = adminStore();
+    var order = (S.orders || []).filter(function (o) { return o.id === orderId; })[0];
+    if (!order || order.status !== 'new') return toast('Order not found or already handled.', 'err');
+    order.status = 'cancelled'; order.cancelledAt = new Date().toISOString();
+    logActivity(S, order.bizId, 'order', 'Plan order cancelled · ' + (order.planName || order.planId), { orderId: order.id });
+    if (!persistAdmin(S)) return toast("Not saved.", 'err');
+    toast('Order cancelled.');
+    adminRefresh();
+  }
+
+  function createPlanOrder(planId, cycle) {
+    if (!current) return;
+    var S = adminStore();
+    var plan = planOf(S, planId); if (!plan) return toast('Plan not found.', 'err');
+    cycle = cycle === 'yearly' ? 'yearly' : 'monthly';
+    var amount = cycle === 'yearly'
+      ? round2(plan.yearlyPrice != null ? plan.yearlyPrice : (plan.price || 0) * 10)
+      : round2(plan.price || 0);
+    var order = {
+      id: uid('ord'),
+      bizId: current.id,
+      shopName: current.business,
+      planId: plan.id,
+      planName: plan.name,
+      cycle: cycle,
+      amount: amount,
+      status: 'new',
+      createdAt: new Date().toISOString()
+    };
+    S.orders = S.orders || [];
+    S.orders.unshift(order);
+    logActivity(S, current.id, 'order', 'Requested ' + plan.name + ' (' + (cycle === 'yearly' ? 'annual' : 'monthly') + ')', { orderId: order.id });
+    if (!persistAdmin(S)) return toast("Not saved.", 'err');
+    toast('Request submitted. Pay via Telegram, then Super Admin will mark it paid.');
+    var tg = S.telegramAlert || {};
+    if (tg.enabled) {
+      var msg = telegramMessageForOrder(S, order, current.business);
+      showTelegramAlertPreview(msg);
+    }
+    renderSubscription();
+  }
+
+
+  var srqPlanId = null;
+  document.addEventListener('click', function (e) {
+    var rq = e.target.closest('[data-request-plan]');
+    if (!rq || !current) return;
+    srqPlanId = rq.getAttribute('data-request-plan');
+    var S = adminStore(), plan = planOf(S, srqPlanId);
+    if (!plan) return;
+    var cycle = data.subBillingCycle || 'monthly';
+    $('#srq-title').textContent = 'Request ' + plan.name;
+    $('#srq-sub').textContent = 'Choose monthly or annual. You will pay via Telegram — no card or QR in this build.';
+    $('#srq-cycle').value = cycle === 'yearly' ? 'yearly' : 'monthly';
+    function updAmt() {
+      var cy = $('#srq-cycle').value;
+      var amt = cy === 'yearly' ? round2(plan.yearlyPrice != null ? plan.yearlyPrice : (plan.price || 0) * 10) : round2(plan.price || 0);
+      $('#srq-amount').textContent = 'Amount due: ' + money(amt) + ' / ' + (cy === 'yearly' ? 'year' : 'month');
+      var fp = frontPage();
+      var tg = (fp && fp.telegram) || (data && data.telegramLink) || '';
+      $('#srq-pay-how').innerHTML = tg
+        ? '<span>To pay, contact us on Telegram: <a href="' + esc(tg) + '" target="_blank" rel="noopener">' + esc(tg) + '</a></span>'
+        : '<span>To pay, contact us on Telegram. Ask your Super Admin to set the Telegram link in Front page settings.</span>';
+    }
+    updAmt();
+    $('#srq-cycle').onchange = updAmt;
+    openDlg('sub-request-dialog');
+  });
+  if ($('#srq-form')) $('#srq-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!srqPlanId) return;
+    var cy = $('#srq-cycle').value === 'yearly' ? 'yearly' : 'monthly';
+    closeDlg($('#sub-request-dialog'));
+    createPlanOrder(srqPlanId, cy);
+  });
+
+
   function renderAdminPlans(S) {
     var rows = shopRows(S);
     var cycle = adminPlanCycle || 'monthly';
@@ -8447,12 +9507,19 @@
       var yearly = p.yearlyPrice != null ? p.yearlyPrice : round2((p.price || 0) * 10);
       var show = cycle === 'yearly' ? yearly : p.price;
       var suspended = rs.filter(function (r) { return r.st === 'suspended'; }).length;
-      return '<article class="plan-card' + (p.id === 'pro' ? ' featured' : '') + '" style="--c:' + p.color + '"><div class="pc-head"><span class="pc-dot"></span><h2>' + esc(p.name) + '</h2>' + (p.id === 'pro' ? '<span class="tag pc-tag">Most features</span>' : '') + '</div>' +
+      var mods = planModuleLabels(p);
+      var featLis = (p.features || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+      if (mods.length) featLis += mods.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+      var meta = '<div class="pc-meta">' + (p.visible === false ? '<span class="tag">Hidden on front</span>' : '<span class="tag ok">On front page</span>') +
+        (p.id === 'trial' ? '<span class="tag">Sign-up trial</span>' : '') +
+        (p.id === 'pro' ? '<span class="tag pc-tag">Most features</span>' : '') + '</div>';
+      return '<article class="plan-card' + (p.id === 'pro' ? ' featured' : '') + '" style="--c:' + esc(p.color || '#64748b') + '"><div class="pc-head"><span class="pc-dot"></span><h2>' + esc(p.name) + '</h2></div>' + meta +
         '<div class="pc-price"><strong>' + (show ? money(show) : 'Free') + '</strong><span>' + (show ? (cycle === 'yearly' ? '/ year' : '/ month') : '') + '</span></div>' +
         '<p class="pc-cycle">' + esc(p.cycle || '') + (p.price ? ' · Monthly ' + money(p.price) + ' · Yearly ' + money(yearly) : '') + '</p>' +
         '<a class="pc-count" href="' + link('admin/businesses', { plan: p.id, src: 'Plans' }) + '"><strong>' + rs.length + '</strong> ' + (rs.length === 1 ? 'business' : 'businesses') + ' · ' + money(mrr) + ' MRR' + (suspended ? ' · ' + suspended + ' suspended' : '') + ' <span aria-hidden="true">→</span></a>' +
-        '<ul class="pc-feat">' + (p.features || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
-        '<button class="btn btn-outline btn-block" type="button" data-edit-plan="' + esc(p.id) + '">Edit plan</button></article>';
+        '<ul class="pc-feat">' + featLis + '</ul>' +
+        '<div class="pc-actions"><button class="btn btn-outline" type="button" data-edit-plan="' + esc(p.id) + '">Edit plan</button>' +
+        '<button class="btn btn-danger" type="button" data-del-plan="' + esc(p.id) + '">Delete</button></div></article>';
     }).join('');
   }
   document.addEventListener('click', function (e) {
@@ -8461,13 +9528,47 @@
     renderAdminPlans(adminStore());
   });
   var aplId = null;
+  var aplPendingDelete = null;
+  if ($('#ap-add')) $('#ap-add').addEventListener('click', function () { openPlanDialog(null); });
   $('#ap-cards').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-edit-plan]'); if (!b) return;
-    var p = planOf(adminStore(), b.getAttribute('data-edit-plan')); aplId = p.id;
-    $('#apl-title').textContent = 'Edit plan';
-    $('#apl-name').value = p.name; $('#apl-price').value = String(p.price); if ($('#apl-yearly')) $('#apl-yearly').value = String(p.yearlyPrice != null ? p.yearlyPrice : round2((p.price || 0) * 10)); $('#apl-cycle').value = p.cycle || ''; if ($('#apl-desc')) $('#apl-desc').value = p.description || ''; if ($('#apl-trial-days')) $('#apl-trial-days').value = p.trialDays != null ? String(p.trialDays) : ''; if ($('#apl-max-products')) $('#apl-max-products').value = (p.maxProducts == null || p.maxProducts === '') ? '' : String(p.maxProducts); if ($('#apl-max-users')) $('#apl-max-users').value = (p.maxUsers == null || p.maxUsers === '') ? '' : String(p.maxUsers); $('#apl-features').value = (p.features || []).join('\n');
-    setErr('apl-name-field', 'apl-name-err', ''); setErr('apl-price-field', 'apl-price-err', '');
-    openDlg('admin-plan-dialog');
+    var ed = e.target.closest('[data-edit-plan]');
+    if (ed) { openPlanDialog(planOf(adminStore(), ed.getAttribute('data-edit-plan'))); return; }
+    var del = e.target.closest('[data-del-plan]');
+    if (del) { requestDeletePlan(del.getAttribute('data-del-plan')); return; }
+  });
+  function requestDeletePlan(id) {
+    var S = adminStore();
+    var p = planOf(S, id);
+    if (!p || p.id !== id) return toast('Plan not found.', 'err');
+    if (S.plans.length <= 1) return toast('You need at least one plan. Create another before deleting this one.', 'err');
+    if (p.id === 'trial') return toast('The Free Trial plan is used for sign-up and cannot be deleted. Hide it from the front page instead.', 'err');
+    var n = shopsOnPlan(S, p.id);
+    if (n > 0) {
+      return toast(n + ' shop' + (n === 1 ? ' is' : 's are') + ' on ' + p.name + '. Move them to another plan before deleting.', 'err');
+    }
+    aplPendingDelete = p.id;
+    $('#apd-del-title').textContent = 'Delete ' + p.name + '?';
+    $('#apd-del-sub').textContent = 'This removes the plan from Super Admin. Shops must already be on another plan.';
+    openDlg('admin-plan-del-dialog');
+  }
+  if ($('#apl-delete')) $('#apl-delete').addEventListener('click', function () {
+    if (!aplId) return;
+    closeDlg($('#admin-plan-dialog'));
+    requestDeletePlan(aplId);
+  });
+  if ($('#apd-del-confirm')) $('#apd-del-confirm').addEventListener('click', function () {
+    if (!aplPendingDelete) return;
+    var S = adminStore();
+    var id = aplPendingDelete;
+    if (S.plans.length <= 1) { toast('You need at least one plan.', 'err'); return; }
+    if (id === 'trial') { toast('Free Trial cannot be deleted.', 'err'); return; }
+    if (shopsOnPlan(S, id) > 0) { toast('Move shops off this plan first.', 'err'); return; }
+    S.plans = S.plans.filter(function (p) { return p.id !== id; });
+    if (!persistAdmin(S)) return toast("Not saved. Your browser couldn't store this change.", 'err');
+    aplPendingDelete = null;
+    closeDlg($('#admin-plan-del-dialog'));
+    adminRefresh();
+    toast('Plan deleted.');
   });
   $('#apl-form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -8476,7 +9577,29 @@
     setErr('apl-name-field', 'apl-name-err', '');
     if (isNaN(v) || v < 0 || v > 10000) return setErr('apl-price-field', 'apl-price-err', 'Enter a price from 0 to 10,000.');
     setErr('apl-price-field', 'apl-price-err', '');
-    var S = adminStore(), p = planOf(S, aplId);
+    var S = adminStore();
+    var isNew = !aplId;
+    var p = isNew ? null : planOf(S, aplId);
+    if (!isNew && (!p || p.id !== aplId)) return toast('Plan not found.', 'err');
+    if (isNew) {
+      p = {
+        id: uniquePlanId(S, name),
+        name: name,
+        price: 0,
+        yearlyPrice: 0,
+        description: '',
+        cycle: 'Monthly or annual',
+        trialDays: 0,
+        maxProducts: null,
+        maxUsers: null,
+        color: '#0a63e0',
+        visible: true,
+        modules: defaultPlanModules(),
+        features: []
+      };
+      S.plans.push(p);
+      aplId = p.id;
+    }
     p.name = name; p.price = round2(v);
     var yv = parseMoney(($('#apl-yearly') && $('#apl-yearly').value) || '');
     if (!isNaN(yv) && yv >= 0) p.yearlyPrice = round2(yv);
@@ -8489,9 +9612,13 @@
     function lim(sel) { var raw = ($(sel) && $(sel).value || '').trim(); if (!raw) return null; var n = parseInt(raw, 10); return isNaN(n) || n < 0 ? null : n; }
     p.maxProducts = lim('#apl-max-products');
     p.maxUsers = lim('#apl-max-users');
+    if ($('#apl-color')) p.color = $('#apl-color').value || p.color || '#0a63e0';
+    if ($('#apl-visible')) p.visible = !!$('#apl-visible').checked;
+    p.modules = readAplModules();
     p.features = $('#apl-features').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
     if (!persistAdmin(S)) return toast("Not saved. Your browser couldn't store this change.", 'err');
-    closeDlg($('#admin-plan-dialog')); adminRefresh(); toast(p.name + ' saved. Existing invoices and payments keep their original amounts.');
+    closeDlg($('#admin-plan-dialog')); adminRefresh();
+    toast(isNew ? (p.name + ' created.') : (p.name + ' saved. Existing invoices and payments keep their original amounts.'));
   });
   var ablF = { q: '', from: '', to: '', method: 'All', src: '', view: 'invoices', status: '' };
   function applyAblParams(p) {
@@ -9196,6 +10323,7 @@
   }
   function can(perm) { var p = ROLE_PERMS[demoRole()] || ROLE_PERMS.owner; return !!p[perm]; }
   function canRoute(r) {
+    if (r === 'plan-gate') return true;
     if (r === 'reports') return can('reports');
     if (r === 'expenses') return can('expenses');
     if (r === 'categories') return can('categories');
@@ -9211,15 +10339,29 @@
     $$('[data-route]').forEach(function (a) {
       var route = a.getAttribute('data-route');
       if (!route) return;
-      var ok = canRoute(route);
+      var ok = canRoute(route) && !planBlocksRoute(route);
       if (route === 'products' && !can('productEdit') && can('products')) ok = true;
       a.hidden = !ok;
       a.classList.toggle('nav-hidden', !ok);
     });
     var mgmt = document.querySelector('[data-mgmt-nav]');
-    if (mgmt) mgmt.hidden = !(can('categories') || can('staff') || can('shop') || can('subscription'));
+    if (mgmt) {
+      var staffOk = can('staff') && planHasModule('staff');
+      mgmt.hidden = !(can('categories') || staffOk || can('shop') || can('subscription'));
+    }
     var nsb = $('#new-sale-btn'); if (nsb) nsb.hidden = (currentRoute && currentRoute() === 'pos') || !can('pos');
-    $$('[data-need-perm]').forEach(function (el) { el.hidden = !can(el.getAttribute('data-need-perm')); });
+    $$('[data-need-perm]').forEach(function (el) {
+      var perm = el.getAttribute('data-need-perm');
+      var ok = can(perm);
+      if (perm === 'expenses' && !planHasModule('expenses')) ok = false;
+      if (perm === 'reports' && !planHasModule('reports')) ok = false;
+      if (perm === 'staff' && !planHasModule('staff')) ok = false;
+      el.hidden = !ok;
+    });
+    $$('[data-plan-mod]').forEach(function (el) {
+      var mod = el.getAttribute('data-plan-mod');
+      el.hidden = !planHasModule(mod);
+    });
     // Icon-rail tooltips from label text
     $$('.side-nav a, .side-logout, .side-account').forEach(function (el) {
       var lab = el.querySelector('span');
@@ -9310,7 +10452,8 @@
     var link = (data && data.telegramLink) || '';
     var a = $('#help-telegram');
     if (a) {
-      if (link) { a.href = link; a.hidden = false; }
+      if (!planHasModule('telegram')) { a.hidden = true; return; }
+      if (link) { a.href = link; a.hidden = false; a.target = '_blank'; }
       else { a.href = '#/shop'; a.hidden = false; a.removeAttribute('target'); }
     }
   }
@@ -9415,13 +10558,22 @@
     var st = subStatus(sub);
     $('#sub-current').innerHTML = '<div class="set-body"><div class="panel-head" style="padding:0;border:0"><div><h2>Current plan</h2><p class="ph-sub">' + esc(plan.name) + ' · ' + esc(st) + ' · renews ' + fmtDay(sub.renewal) + '</p></div></div>' +
       '<p class="sub-price">' + money(cycle === 'yearly' ? round2(plan.yearlyPrice != null ? plan.yearlyPrice : (plan.price || 0) * 10) : (plan.price || 0)) + ' <span class="sub-cycle">/ ' + (cycle === 'yearly' ? 'year' : 'month') + (cycle === 'yearly' && plan.price ? ' (2 months free)' : '') + '</span></p>' +
-      '<p class="hint">Manual payment status is shown in billing history. Contact support via Telegram to change plans.</p></div>';
-    $('#sub-plans').innerHTML = S.plans.map(function (p) {
+      '<p class="hint">Manual payment status is shown in billing history. Request a plan below, then pay via Telegram. Super Admin marks the order paid.</p></div>';
+    var subList = visiblePlans(S);
+    if (subList.every(function (p) { return p.id !== plan.id; })) subList = [plan].concat(subList);
+    $('#sub-plans').innerHTML = subList.map(function (p) {
       var price = cycle === 'yearly' ? round2(p.yearlyPrice != null ? p.yearlyPrice : (p.price || 0) * 10) : (p.price || 0);
       var cur = p.id === plan.id;
+      var lines = planPublicLines(p);
+      var paidPlan = (Number(p.price) > 0) || (Number(p.yearlyPrice) > 0);
+      var btn = cur
+        ? '<button class="btn btn-outline btn-block" type="button" disabled>Current plan</button>'
+        : (paidPlan
+          ? '<button class="btn btn-primary btn-block" type="button" data-request-plan="' + esc(p.id) + '">Request this plan</button>'
+          : '');
       return '<div class="sub-card' + (cur ? ' is-current' : '') + '"><h3>' + esc(p.name) + (cur ? ' <span class="tag">Current</span>' : '') + '</h3>' +
         '<div class="sub-price">' + money(price) + '</div><div class="sub-cycle">' + (cycle === 'yearly' ? 'Billed yearly' : 'Billed monthly') + '</div>' +
-        '<ul class="hint" style="margin:10px 0 0;padding-left:18px">' + (p.features || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
+        '<ul class="hint" style="margin:10px 0 0;padding-left:18px">' + lines.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' + btn + '</div>';
     }).join('');
     var hist = data.billingHistory || [];
     $('#sub-hist-body').innerHTML = hist.map(function (h) {
@@ -9524,7 +10676,7 @@
       if (commit(function () { p.stock = Math.max(0, (p.stock || 0) + dlt); if (data.starter) data.starter = false; })) { renderProducts(); if (currentRoute() === 'pos') renderPos(); toast(p.name + ' stock → ' + p.stock); }
       return;
     }
-    if (e.target.closest('#rep-print-pdf')) { exportFinancesPdf(); return; }
+    if (e.target.closest('#rep-print-pdf')) { if (!planHasModule('export')) return toast('Exports are not in your plan. Upgrade in Subscription.', 'err'); exportFinancesPdf(); return; }
     if (e.target.closest('#download-receipt-pdf')) {
       var paper = (data && data.receiptPaper) || '80';
       var label = paper === '58' ? '58mm' : paper === 'a4' ? 'A4' : '80mm';
@@ -9637,6 +10789,10 @@
     if (p.trialDays > 0) lines.push(p.trialDays + '-day free trial');
     lines.push(planLimitLabel('products', p.maxProducts));
     lines.push(planLimitLabel('users', p.maxUsers));
+    lines.push('Core POS, orders and products');
+    planModuleLabels(p).forEach(function (f) {
+      if (lines.indexOf(f) === -1) lines.push(f);
+    });
     (p.features || []).forEach(function (f) {
       if (!f || isPlanLimitFeature(f)) return;
       if (lines.indexOf(f) === -1) lines.push(f);
@@ -9651,7 +10807,7 @@
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
     });
-    host.innerHTML = S.plans.map(function (p) {
+    host.innerHTML = visiblePlans(S).map(function (p) {
       var monthly = Number(p.price) || 0;
       var annual = p.yearlyPrice != null ? Number(p.yearlyPrice) : round2(monthly * 10);
       var amt = pubCycle === 'annual' ? annual : monthly;

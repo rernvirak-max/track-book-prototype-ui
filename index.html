@@ -3908,11 +3908,50 @@
   .app.shop-readonly #add-expense,
   .app.shop-readonly #staff-add,
   .app.shop-readonly #cat-add,
+  .app.shop-readonly #docs-upload-btn,
+  .app.shop-readonly #docs-import,
+  .app.shop-readonly [data-doc-del],
   .app.shop-readonly #new-sale-btn,
   .app.shop-readonly .tile,
   .app.shop-readonly #take-payment,
   .app.shop-readonly [data-void],
   .app.shop-readonly [data-cancel]{opacity:.45; pointer-events:none; cursor:not-allowed}
+  .rep-import-note{margin:0 0 12px; padding:10px 14px; border-radius:12px; background:var(--primary-soft); color:var(--primary-ink); font-size:13.5px; font-weight:600; border:1px solid color-mix(in srgb, var(--primary) 18%, transparent)}
+  html[data-theme="dark"] .rep-import-note{background:rgba(99,91,255,.16); color:#E0E7FF; border-color:rgba(99,91,255,.28)}
+  .sw.imp{background:#7c6bf0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+  .tag.imported{background:var(--primary-soft); color:var(--primary-ink); font-size:11px; font-weight:750; padding:2px 8px; border-radius:6px; margin-left:6px; vertical-align:middle}
+  html[data-theme="dark"] .tag.imported{background:rgba(99,91,255,.2); color:#E0E7FF}
+  .tcol.is-imported .xl::after{content:"· Imp"; font-size:9px; font-weight:700; color:var(--primary); margin-left:2px}
+  .docs-readonly-note{margin:0 0 14px; padding:10px 14px; border-radius:12px; background:var(--warn-soft); color:var(--warn); font-size:13.5px; font-weight:650; border:1px solid color-mix(in srgb, var(--warn) 22%, transparent)}
+  .docs-grid{display:grid; gap:14px}
+  .docs-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .docs-actions .btn{min-height:44px}
+  .docs-drop{display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:18px; border:1.5px dashed var(--line-strong); border-radius:14px; background:linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%)}
+  .docs-drop p{margin:0; color:var(--muted); font-size:13.5px; max-width:52ch}
+  .docs-preview-wrap{overflow:auto; -webkit-overflow-scrolling:touch; margin-top:12px; border:1px solid var(--line); border-radius:12px}
+  .docs-preview{width:100%; border-collapse:collapse; font-size:13.5px}
+  .docs-preview th,.docs-preview td{padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap}
+  .docs-preview th{background:var(--surface-2); font-weight:700; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em}
+  .docs-preview td.r,.docs-preview th.r{text-align:right}
+  .docs-preview tr.is-bad{background:var(--danger-soft)}
+  .docs-preview tr.is-bad td{color:var(--danger)}
+  .docs-preview .row-err{font-size:12px; font-weight:650}
+  .docs-preview-meta{display:flex; flex-wrap:wrap; gap:10px 16px; margin:10px 0 0; font-size:13px; color:var(--muted); font-weight:600}
+  .docs-preview-meta strong{color:var(--ink)}
+  .docs-list{display:flex; flex-direction:column; gap:10px}
+  .docs-card{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
+  .docs-card .nm{font-weight:700; font-size:15px; letter-spacing:-.01em}
+  .docs-card .meta{margin-top:4px; color:var(--muted); font-size:13px; line-height:1.45}
+  .docs-card .acts{display:flex; flex-wrap:wrap; gap:8px; flex-shrink:0}
+  .docs-card .acts .btn{min-height:44px}
+  @media (max-width:820px){
+    .docs-card{flex-direction:column}
+    .docs-card .acts{width:100%}
+    .docs-card .acts .btn{flex:1 1 auto}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .docs-drop,.docs-card{transition:none}
+  }
   .usage-pill{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:#eef5ff; color:#0a4fc0; font-size:12px; font-weight:750; border:1px solid #d6e6ff}
   html[data-theme="dark"] .usage-pill{background:rgba(10,99,224,.18); color:#8ec2ff; border-color:rgba(10,99,224,.35)}
   .st-badge.cancel{background:#fef2f2; color:#b91c1c}
@@ -4658,6 +4697,7 @@
         <a href="#/categories" data-route="categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg><span>Categories</span></a>
         <a href="#/staff" data-route="staff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Staff &amp; roles</span></a>
         <a href="#/shop" data-route="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21H3z"/><path d="M9 21v-8h6v8"/></svg><span>Shop profile</span></a>
+        <a href="#/documents" data-route="documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Documents</span></a>
         <a href="#/subscription" data-route="subscription"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19"/></svg><span>Subscription</span></a>
       </div>
     </nav>
@@ -4927,6 +4967,7 @@
           </form>
         </div>
         <p class="rep-compare" id="rep-compare"></p>
+        <p class="rep-import-note" id="rep-import-note" hidden role="status"></p>
         <div class="kpis rep-kpis" id="rep-kpis"></div>
         <div class="sanity" id="rep-sanity">
           <button type="button" class="sanity-void ok" id="rep-void"><span class="dot"></span><span id="rep-void-text">Voided orders: 0</span><span class="go" aria-hidden="true">→</span></button>
@@ -4934,7 +4975,7 @@
         </div>
         <div class="rep-grid">
           <section class="panel chart-card" aria-labelledby="rt-trend">
-            <div class="panel-head"><div><h2 id="rt-trend">Sales vs expenses</h2><p class="ph-sub">Trend for the selected period</p></div><div class="legend"><span><i class="sw s"></i>Sales</span><span id="rep-legend-exp"><i class="sw e"></i>Expenses</span></div></div>
+            <div class="panel-head"><div><h2 id="rt-trend">Sales vs expenses</h2><p class="ph-sub">Trend for the selected period</p></div><div class="legend"><span><i class="sw s"></i>Sales</span><span id="rep-legend-exp"><i class="sw e"></i>Expenses</span><span id="rep-legend-import" hidden><i class="sw imp"></i>Imported</span></div></div>
             <div class="chart-body" id="rep-trend"></div>
             <p class="chart-foot" id="rep-trend-note"></p>
           </section>
@@ -4985,6 +5026,39 @@
         <div class="chart-tip" id="chart-tip" role="tooltip" hidden></div>
       </section>
 
+      <!-- DOCUMENTS -->
+      <section id="view-documents" data-view hidden aria-labelledby="docs-title">
+        <div class="page-head">
+          <div><h1 id="docs-title">Documents</h1><p>Import old monthly history so Finances can show years before TrackBook.</p></div>
+          <div class="page-actions docs-actions">
+            <button class="btn btn-outline" type="button" id="docs-template">Download template</button>
+            <button class="btn btn-primary" type="button" id="docs-upload-btn">Upload CSV</button>
+            <input type="file" id="docs-file" accept=".csv,text/csv" hidden>
+          </div>
+        </div>
+        <p class="docs-readonly-note" id="docs-readonly-note" hidden role="status">Subscription expired — viewing only. Renew to import or delete documents.</p>
+        <section class="panel docs-drop" aria-labelledby="docs-help-h">
+          <h2 id="docs-help-h" class="visually-hidden">Upload help</h2>
+          <p>CSV columns must match the template: <strong>Month, Sales, Orders, Expenses, COGS</strong>. Month as YYYY-MM. Preview validates rows before import. Recorded shop data always wins over imported months.</p>
+        </section>
+        <section class="panel" id="docs-preview-panel" hidden aria-labelledby="docs-preview-h" style="margin-top:14px">
+          <div class="panel-head">
+            <div><h2 id="docs-preview-h">Preview</h2><p class="ph-sub" id="docs-preview-sub">Review rows before importing</p></div>
+            <div class="page-actions docs-actions">
+              <button class="btn btn-outline" type="button" id="docs-preview-cancel">Cancel</button>
+              <button class="btn btn-primary" type="button" id="docs-import">Import</button>
+            </div>
+          </div>
+          <div class="docs-preview-meta" id="docs-preview-meta"></div>
+          <div class="docs-preview-wrap"><table class="docs-preview"><thead><tr><th>Month</th><th class="r">Sales</th><th class="r">Orders</th><th class="r">Expenses</th><th class="r">COGS</th><th>Status</th></tr></thead><tbody id="docs-preview-body"></tbody></table></div>
+        </section>
+        <section class="panel" style="margin-top:14px" aria-labelledby="docs-list-h">
+          <div class="panel-head"><div><h2 id="docs-list-h">Uploaded documents</h2><p class="ph-sub">Stored on this device · delete anytime</p></div></div>
+          <div class="docs-list" id="docs-list"></div>
+          <div class="empty" id="docs-empty" hidden><strong>No documents yet</strong>Download the template, fill past months, and upload a CSV.</div>
+        </section>
+      </section>
+
       <!-- CATEGORIES -->
       <section id="view-categories" data-view hidden aria-labelledby="categories-title">
         <div class="page-head">
@@ -5012,6 +5086,7 @@
               <tr><td>Products (edit)</td><td>✓</td><td>✓</td><td>—</td></tr>
               <tr><td>Expenses &amp; Finances</td><td>✓</td><td>✓</td><td>—</td></tr>
               <tr><td>Categories / Staff / Shop</td><td>✓</td><td>Limited</td><td>—</td></tr>
+              <tr><td>Documents (history import)</td><td>✓</td><td>✓</td><td>—</td></tr>
               <tr><td>Cancel order</td><td>✓</td><td>✓</td><td>—</td></tr>
               <tr><td>Subscription &amp; billing</td><td>✓</td><td>—</td><td>—</td></tr>
             </tbody>
@@ -6423,7 +6498,7 @@
   });
 
   /* ================= routing ================= */
-  var ROUTES = ['dashboard', 'pos', 'orders', 'products', 'expenses', 'reports', 'settings', 'categories', 'staff', 'shop', 'subscription'];
+  var ROUTES = ['dashboard', 'pos', 'orders', 'products', 'expenses', 'reports', 'settings', 'categories', 'staff', 'shop', 'documents', 'subscription'];
   function parseHash() {
     var h = (location.hash || '').replace(/^#\/?/, ''), i = h.indexOf('?'), path = i < 0 ? h : h.slice(0, i), qs = i < 0 ? '' : h.slice(i + 1), params = {};
     qs.split('&').forEach(function (kv) { if (!kv) return; var j = kv.indexOf('='); try { params[decodeURIComponent(j < 0 ? kv : kv.slice(0, j))] = j < 0 ? '' : decodeURIComponent(kv.slice(j + 1).replace(/\+/g, ' ')); } catch (e) {} });
@@ -7109,6 +7184,7 @@
     if (r === 'categories') renderCategories();
     if (r === 'staff') renderStaff();
     if (r === 'shop') renderShopProfile();
+    if (r === 'documents') { if (typeof renderDocuments === 'function') renderDocuments(); }
     if (r === 'subscription') renderSubscription();
     if (typeof applyRoleUI === 'function') applyRoleUI();
     if (typeof window.__tbAfterShopRoute === 'function') window.__tbAfterShopRoute();
@@ -8251,11 +8327,64 @@
     var unit = p && p.cost != null && !isNaN(Number(p.cost)) ? Number(p.cost) : round2((Number(it.price) || 0) * 0.45);
     return round2(unit * (Number(it.qty) || 0));
   }
+  function monthEnd(ym) {
+    var p = String(ym || '').split('-');
+    if (p.length < 2) return '';
+    return ymd(new Date(+p[0], +p[1], 0));
+  }
+  function monthHasRecorded(ym) {
+    if (!data || !ym) return false;
+    var from = ym + '-01', to = monthEnd(ym);
+    if (!from || !to) return false;
+    var hasOrder = (data.orders || []).some(function (o) { return inDay(dayOf(o.createdAt), from, to); });
+    if (hasOrder) return true;
+    return (data.expenses || []).some(function (x) { return inDay(x.date, from, to); });
+  }
+  function allImportedMonthRows() {
+    var map = {};
+    ((data && data.importedDocs) || []).slice().sort(function (a, b) {
+      return (a.uploadedAt || '') < (b.uploadedAt || '') ? -1 : (a.uploadedAt || '') > (b.uploadedAt || '') ? 1 : 0;
+    }).forEach(function (doc) {
+      (doc.rows || []).forEach(function (r) {
+        if (!r || !r.month) return;
+        map[r.month] = { month: r.month, sales: round2(r.sales || 0), orders: Math.max(0, Math.round(Number(r.orders) || 0)), expenses: round2(r.expenses || 0), cogs: round2(r.cogs || 0), fileName: doc.fileName || '' };
+      });
+    });
+    return Object.keys(map).sort().map(function (k) { return map[k]; });
+  }
+  function importedContribution(f, t) {
+    var used = [], skipped = [], sales = 0, orders = 0, expenses = 0, cogs = 0;
+    allImportedMonthRows().forEach(function (r) {
+      var from = r.month + '-01', to = monthEnd(r.month);
+      if (!from || !to) return;
+      if (to < f || from > t) return;
+      if (monthHasRecorded(r.month)) { skipped.push(r.month); return; }
+      used.push(r.month);
+      sales += r.sales; orders += r.orders; expenses += r.expenses; cogs += r.cogs;
+    });
+    return { months: used, skipped: skipped, sales: round2(sales), orders: orders, expenses: round2(expenses), cogs: round2(cogs) };
+  }
+  function mergeImportStats(s, f, t) {
+    var imp = importedContribution(f, t);
+    s.importedMonths = imp.months;
+    s.skippedImportMonths = imp.skipped;
+    s.hasImport = imp.months.length > 0;
+    if (!s.hasImport) return s;
+    s.sales = round2(s.sales + imp.sales);
+    s.gross = round2(s.gross + imp.sales);
+    s.exp = round2(s.exp + imp.expenses);
+    s.expOp = round2(s.expOp + imp.expenses);
+    s.cogs = round2(s.cogs + imp.cogs);
+    s.count = (s.count || 0) + imp.orders;
+    s.avg = s.count ? round2(s.sales / s.count) : 0;
+    s.profit = round2(s.sales - s.cogs - s.expOp);
+    return s;
+  }
   function repStats(f, t) {
     var all = data.orders.filter(function (o) { return inDay(dayOf(o.createdAt), f, t); });
     var done = all.filter(isDone), voided = all.filter(isVoid);
     var exps = data.expenses.filter(function (x) { return inDay(x.date, f, t); });
-    var s = { orders: done, voided: voided, exps: exps, sales: 0, gross: 0, disc: 0, discCount: 0, exp: 0, expOp: 0, cogs: 0, khr: 0, voidAmt: 0, byCat: {} };
+    var s = { orders: done, voided: voided, exps: exps, sales: 0, gross: 0, disc: 0, discCount: 0, exp: 0, expOp: 0, cogs: 0, khr: 0, voidAmt: 0, byCat: {}, importedMonths: [], skippedImportMonths: [], hasImport: false };
     done.forEach(function (o) {
       s.sales += o.total; s.gross += o.subtotal; s.disc += o.discount || 0; if (o.discount > 0) s.discCount++; s.khr += khr(o.total, orderRate(o));
       (o.items || []).forEach(function (it) { s.cogs += lineCogs(it); });
@@ -8271,7 +8400,7 @@
     /* Sales − COGS − operating expenses (stock-purchase expenses excluded when COGS is used) */
     s.profit = round2(s.sales - s.cogs - s.expOp);
     s.topCat = Object.keys(s.byCat).sort(function (a, b) { return s.byCat[b].amt - s.byCat[a].amt; })[0] || '';
-    return s;
+    return mergeImportStats(s, f, t);
   }
   function pctDelta(cur, prev, invert) {
     if (!prev) return '<span class="delta flat" title="No data in the previous period">— vs prev</span>';
@@ -8297,10 +8426,19 @@
     var discPct = S.gross > 0 ? (S.disc / S.gross * 100).toFixed(1) + '%' : '0.0%';
     var ordersHref = link('orders', { from: R.from, to: R.to, status: 'completed', src: 'Finances' });
     $('#rep-kpis').innerHTML =
-      '<a class="kpi kpi-link" href="' + ordersHref + '" id="rk-sales-card"><div class="k"><i class="ok">' + ICON.sales + '</i>Total sales' + pctDelta(S.sales, P.sales) + '</div><div class="v" id="rk-sales">' + money(S.sales) + '</div><div class="s" id="rs-sales">' + S.count + ' completed orders · Avg ' + money(S.avg) + ' / order</div></a>' +
+      '<a class="kpi kpi-link" href="' + ordersHref + '" id="rk-sales-card"><div class="k"><i class="ok">' + ICON.sales + '</i>Total sales' + (S.hasImport ? ' <span class="tag imported">Imported</span>' : '') + pctDelta(S.sales, P.sales) + '</div><div class="v" id="rk-sales">' + money(S.sales) + '</div><div class="s" id="rs-sales">' + S.count + ' completed orders · Avg ' + money(S.avg) + ' / order</div></a>' +
       '<a class="kpi kpi-link" href="' + link('expenses', { from: R.from, to: R.to, src: 'Finances' }) + '"><div class="k"><i class="warn">' + ICON.exp + '</i>Total expenses' + pctDelta(S.exp, P.exp, true) + '</div><div class="v" id="rk-exp">' + money(S.exp) + '</div><div class="s" id="rs-exp">' + S.exps.length + ' entries · Biggest: ' + esc(S.topCat || '—') + '</div></a>' +
       '<div class="kpi"><div class="k"><i class="' + (S.profit < 0 ? 'bad' : 'ok') + '">' + ICON.profit + '</i>Estimated profit' + pctDelta(S.profit, P.profit) + '</div><div class="v' + (S.profit < 0 ? ' neg' : '') + '" id="rk-profit">' + money(S.profit) + '</div><div class="s" id="rs-profit">Margin ' + margin + ' · COGS ' + money(S.cogs) + '</div><div class="s note">Sales − product cost (COGS) − operating expenses (stock purchases excluded)</div></div>' +
       '<div class="kpi"><div class="k"><i class="info">' + ICON.disc + '</i>Discounts given</div><div class="v" id="rk-disc">' + money(S.disc) + '</div><div class="s" id="rs-disc">' + S.discCount + ' orders discounted · ' + discPct + ' of gross sales</div></div>';
+    var noteEl = $('#rep-import-note');
+    if (noteEl) {
+      var bits = [];
+      if (S.hasImport) bits.push('Includes ' + S.importedMonths.length + ' imported month' + (S.importedMonths.length === 1 ? '' : 's') + ' (' + S.importedMonths.join(', ') + ').');
+      if (S.skippedImportMonths && S.skippedImportMonths.length) bits.push('Recorded data wins for ' + S.skippedImportMonths.join(', ') + ' — import skipped for those months.');
+      noteEl.hidden = !bits.length;
+      noteEl.textContent = bits.join(' ');
+    }
+    var legImp = $('#rep-legend-import'); if (legImp) legImp.hidden = !S.hasImport;
     var vEl = $('#rep-void');
     vEl.className = 'sanity-void ' + (S.voided.length ? 'warn' : 'ok');
     vEl.setAttribute('data-href', link('orders', { from: R.from, to: R.to, status: 'cancelled', src: 'Finances' }));
@@ -8336,17 +8474,32 @@
     function find(day, hour) { for (var i = 0; i < L.length; i++) { var b = L[i]; if (B.unit === 'hour' ? b.hour === hour : day >= b.from && day <= b.to) return b; } return null; }
     S.orders.forEach(function (o) { var b = find(dayOf(o.createdAt), new Date(o.createdAt).getHours()); if (b) b.s += o.total; });
     if (B.unit !== 'hour') S.exps.forEach(function (x) { var b = find(x.date); if (b) b.e += x.amount; });
+    if (B.unit === 'month' || B.unit === 'year' || B.unit === 'week' || B.unit === 'day') {
+      (S.importedMonths || []).forEach(function (ym) {
+        var row = allImportedMonthRows().filter(function (r) { return r.month === ym; })[0];
+        if (!row) return;
+        var from = ym + '-01', to = monthEnd(ym);
+        L.forEach(function (b) {
+          if (B.unit === 'hour') return;
+          if (to < b.from || from > b.to) return;
+          if (b.s || b.e) return;
+          b.s += row.sales; b.e += row.expenses; b.imported = true;
+        });
+      });
+    }
     var max = 0; L.forEach(function (b) { b.s = round2(b.s); b.e = round2(b.e); max = Math.max(max, b.s, b.e); });
     var top = niceMax(max), step = Math.max(1, Math.ceil(L.length / 16)), showVals = L.length <= 8;
+    var anyImp = L.some(function (b) { return b.imported; });
     $('#rep-trend').innerHTML = '<div class="trend"><div class="trend-y"><span>' + short(top) + '</span><span>' + short(top / 2) + '</span><span>$0</span></div><div class="trend-plot"><div class="trend-grid"><i></i><i></i><i></i></div><div class="trend-cols">' +
       L.map(function (b, i) {
         var hs = top ? b.s / top * 100 : 0, he = top ? b.e / top * 100 : 0;
-        return '<button class="tcol" type="button" data-href="' + link('orders', { from: b.from, to: b.to, status: 'completed', src: 'Finances' }) + '" data-tip="' + esc(b.long) + '|' + b.s + '|' + b.e + '|' + (B.unit === 'hour' ? '1' : '') + '" aria-label="' + esc(b.long) + ': sales ' + money(b.s) + ', expenses ' + money(b.e) + '">' +
+        return '<button class="tcol' + (b.imported ? ' is-imported' : '') + '" type="button" data-href="' + link('orders', { from: b.from, to: b.to, status: 'completed', src: 'Finances' }) + '" data-tip="' + esc(b.long + (b.imported ? ' (Imported)' : '')) + '|' + b.s + '|' + b.e + '|' + (B.unit === 'hour' ? '1' : '') + '" aria-label="' + esc(b.long) + ': sales ' + money(b.s) + ', expenses ' + money(b.e) + (b.imported ? ', imported' : '') + '">' +
           '<span class="bars"><span class="bar s" style="height:' + hs.toFixed(1) + '%">' + (showVals && b.s ? '<em>' + short(b.s) + '</em>' : '') + '</span>' + (B.unit === 'hour' ? '' : '<span class="bar e" style="height:' + he.toFixed(1) + '%"></span>') + '</span>' +
           '<span class="xl">' + (i % step === 0 ? esc(b.label) : '') + '</span></button>';
       }).join('') + '</div></div></div>';
-    $('#rep-trend-note').textContent = B.unit === 'hour' ? 'Sales by hour. Expenses are recorded per day, so they are not split by hour (today: ' + money(S.exp) + ').' : 'Grouped by ' + B.unit + '. Tap a bar to see its orders.';
+    $('#rep-trend-note').textContent = B.unit === 'hour' ? 'Sales by hour. Expenses are recorded per day, so they are not split by hour (today: ' + money(S.exp) + ').' : 'Grouped by ' + B.unit + '. Tap a bar to see its orders.' + (anyImp ? ' Imported months are marked.' : '');
     $('#rep-legend-exp').hidden = B.unit === 'hour';
+    var legImp = $('#rep-legend-import'); if (legImp) legImp.hidden = !(S.hasImport || anyImp);
   }
   function niceMax(v) { if (v <= 0) return 0; var p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
   function short(v) { return v >= 1000 ? '$' + (v / 1000).toFixed(v >= 10000 ? 0 : 1) + 'k' : '$' + Math.round(v); }
@@ -11019,9 +11172,9 @@
 
   /* ================= Included extras: roles, shop mgmt, subscription ================= */
   var ROLE_PERMS = {
-    owner: { dashboard:1, pos:1, orders:1, products:1, expenses:1, reports:1, settings:1, categories:1, staff:1, shop:1, subscription:1, productEdit:1, expenseEdit:1, voidOrder:1, cancelOrder:1, manageStaff:1 },
-    manager: { dashboard:1, pos:1, orders:1, products:1, expenses:1, reports:1, settings:1, categories:1, staff:1, shop:1, subscription:0, productEdit:1, expenseEdit:1, voidOrder:1, cancelOrder:1, manageStaff:1 },
-    cashier: { dashboard:1, pos:1, orders:1, products:1, expenses:0, reports:0, settings:0, categories:0, staff:0, shop:0, subscription:0, productEdit:0, expenseEdit:0, voidOrder:0, cancelOrder:0, manageStaff:0 }
+    owner: { dashboard:1, pos:1, orders:1, products:1, expenses:1, reports:1, settings:1, categories:1, staff:1, shop:1, documents:1, subscription:1, productEdit:1, expenseEdit:1, voidOrder:1, cancelOrder:1, manageStaff:1 },
+    manager: { dashboard:1, pos:1, orders:1, products:1, expenses:1, reports:1, settings:1, categories:1, staff:1, shop:1, documents:1, subscription:0, productEdit:1, expenseEdit:1, voidOrder:1, cancelOrder:1, manageStaff:1 },
+    cashier: { dashboard:1, pos:1, orders:1, products:1, expenses:0, reports:0, settings:0, categories:0, staff:0, shop:0, documents:0, subscription:0, productEdit:0, expenseEdit:0, voidOrder:0, cancelOrder:0, manageStaff:0 }
   };
   var DEFAULT_PROD_CATS = ['Clothing', 'Accessories', 'Beauty'];
   var DEFAULT_EXP_CATS = ['Stock purchase', 'Rent', 'Electricity, water, internet', 'Delivery', 'Marketing', 'Other'];
@@ -11046,6 +11199,7 @@
     if (r === 'categories') return can('categories');
     if (r === 'staff') return can('staff');
     if (r === 'shop') return can('shop');
+    if (r === 'documents') return can('documents');
     if (r === 'subscription') return can('subscription');
     if (r === 'settings') return can('settings');
     if (r === 'products') return can('products');
@@ -11064,7 +11218,7 @@
     var mgmt = document.querySelector('[data-mgmt-nav]');
     if (mgmt) {
       var staffOk = can('staff') && planHasModule('staff');
-      mgmt.hidden = !(can('categories') || staffOk || can('shop') || can('subscription'));
+      mgmt.hidden = !(can('categories') || staffOk || can('shop') || can('documents') || can('subscription'));
     }
     var nsb = $('#new-sale-btn'); if (nsb) nsb.hidden = (currentRoute && currentRoute() === 'pos') || !can('pos');
     $$('[data-need-perm]').forEach(function (el) {
@@ -11131,6 +11285,7 @@
       data.billingHistory = seedShopBilling();
       changed = true;
     }
+    if (!Array.isArray(data.importedDocs)) { data.importedDocs = []; changed = true; }
     if (changed) saveData();
   }
   function seedShopBilling() {
@@ -11143,6 +11298,206 @@
     }
     return rows;
   }
+  var DOC_CSV_HEADERS = ['Month', 'Sales', 'Orders', 'Expenses', 'COGS'];
+  var docsPreview = null;
+  function downloadDocsTemplate() {
+    var csv = DOC_CSV_HEADERS.join(',') + '\n';
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'trackbook-monthly-history-template.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    toast('Template downloaded (headers only).');
+  }
+  function parseCsvText(text) {
+    var rows = [], i = 0, cur = '', row = [], inQ = false;
+    text = String(text || '').replace(/^\uFEFF/, '');
+    function pushCell() { row.push(cur); cur = ''; }
+    function pushRow() { if (row.length > 1 || (row.length === 1 && row[0] !== '')) rows.push(row); row = []; }
+    while (i < text.length) {
+      var ch = text[i];
+      if (inQ) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { cur += '"'; i += 2; continue; }
+          inQ = false; i++; continue;
+        }
+        cur += ch; i++; continue;
+      }
+      if (ch === '"') { inQ = true; i++; continue; }
+      if (ch === ',') { pushCell(); i++; continue; }
+      if (ch === '\n') { pushCell(); pushRow(); i++; continue; }
+      if (ch === '\r') { pushCell(); if (text[i + 1] === '\n') i++; pushRow(); i++; continue; }
+      cur += ch; i++;
+    }
+    if (cur !== '' || row.length) { pushCell(); pushRow(); }
+    return rows;
+  }
+  function normalizeImportMonth(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    var m = /^(\d{4})[-/](\d{1,2})(?:[-/]\d{1,2})?$/.exec(s);
+    if (m) {
+      var mo = +m[2];
+      if (mo < 1 || mo > 12) return '';
+      return m[1] + '-' + String(mo).padStart(2, '0');
+    }
+    m = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s\-]+(\d{4})$/i.exec(s);
+    if (m) {
+      var map = { jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12 };
+      var n = map[m[1].slice(0, 3).toLowerCase()];
+      return m[2] + '-' + String(n).padStart(2, '0');
+    }
+    return '';
+  }
+  function parseImportNumber(raw, intOnly) {
+    var t = String(raw == null ? '' : raw).trim().replace(/[$,\s]/g, '');
+    if (t === '') return { ok: false, value: NaN, empty: true };
+    if (!/^-?\d*\.?\d+$/.test(t)) return { ok: false, value: NaN, empty: false };
+    var n = Number(t);
+    if (!isFinite(n) || n < 0) return { ok: false, value: NaN, empty: false };
+    if (intOnly && Math.abs(n - Math.round(n)) > 1e-9) return { ok: false, value: NaN, empty: false };
+    return { ok: true, value: intOnly ? Math.round(n) : round2(n), empty: false };
+  }
+  function buildDocsPreview(fileName, text) {
+    var table = parseCsvText(text);
+    if (!table.length) return { fileName: fileName, rows: [], okCount: 0, badCount: 0, error: 'File is empty.' };
+    var header = table[0].map(function (h) { return String(h || '').trim().toLowerCase(); });
+    var idx = {
+      month: header.indexOf('month'),
+      sales: header.indexOf('sales'),
+      orders: header.indexOf('orders'),
+      expenses: header.indexOf('expenses'),
+      cogs: header.indexOf('cogs')
+    };
+    if (idx.month < 0 || idx.sales < 0 || idx.orders < 0 || idx.expenses < 0 || idx.cogs < 0) {
+      return { fileName: fileName, rows: [], okCount: 0, badCount: 0, error: 'Missing required headers. Need: Month, Sales, Orders, Expenses, COGS.' };
+    }
+    var seen = {}, rows = [], okCount = 0, badCount = 0;
+    for (var r = 1; r < table.length; r++) {
+      var cells = table[r];
+      var monthRaw = cells[idx.month] != null ? cells[idx.month] : '';
+      var month = normalizeImportMonth(monthRaw);
+      var sales = parseImportNumber(cells[idx.sales], false);
+      var orders = parseImportNumber(cells[idx.orders], true);
+      var expenses = parseImportNumber(cells[idx.expenses], false);
+      var cogs = parseImportNumber(cells[idx.cogs], false);
+      var errs = [];
+      if (!month) errs.push('Invalid month');
+      if (!sales.ok) errs.push('Bad sales');
+      if (!orders.ok) errs.push('Bad orders');
+      if (!expenses.ok) errs.push('Bad expenses');
+      if (!cogs.ok) errs.push('Bad COGS');
+      if (month && seen[month]) errs.push('Duplicate month in file');
+      var ok = !errs.length;
+      if (ok) { seen[month] = true; okCount++; } else badCount++;
+      rows.push({
+        line: r + 1,
+        month: month || String(monthRaw || '').trim(),
+        sales: sales.ok ? sales.value : 0,
+        orders: orders.ok ? orders.value : 0,
+        expenses: expenses.ok ? expenses.value : 0,
+        cogs: cogs.ok ? cogs.value : 0,
+        ok: ok,
+        error: errs.join(' · ')
+      });
+    }
+    return { fileName: fileName, rows: rows, okCount: okCount, badCount: badCount, error: '' };
+  }
+  function clearDocsPreview() {
+    docsPreview = null;
+    var panel = $('#docs-preview-panel'); if (panel) panel.hidden = true;
+    var file = $('#docs-file'); if (file) file.value = '';
+  }
+  function showDocsPreview(preview) {
+    docsPreview = preview;
+    var panel = $('#docs-preview-panel'); if (!panel) return;
+    panel.hidden = false;
+    $('#docs-preview-sub').textContent = preview.error || (preview.fileName + ' · ' + preview.rows.length + ' data row' + (preview.rows.length === 1 ? '' : 's'));
+    $('#docs-preview-meta').innerHTML = preview.error
+      ? '<span><strong>Error</strong> ' + esc(preview.error) + '</span>'
+      : '<span><strong>' + preview.okCount + '</strong> valid</span><span><strong>' + preview.badCount + '</strong> flagged</span><span>File <strong>' + esc(preview.fileName) + '</strong></span>';
+    $('#docs-preview-body').innerHTML = preview.rows.length ? preview.rows.map(function (r) {
+      return '<tr class="' + (r.ok ? '' : 'is-bad') + '"><td>' + esc(r.month) + '</td><td class="r">' + money(r.sales) + '</td><td class="r">' + r.orders + '</td><td class="r">' + money(r.expenses) + '</td><td class="r">' + money(r.cogs) + '</td><td class="row-err">' + (r.ok ? 'OK' : esc(r.error)) + '</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="empty">No data rows found.</td></tr>';
+    var imp = $('#docs-import');
+    if (imp) imp.disabled = !!(preview.error || !preview.okCount || (typeof isShopExpired === 'function' && isShopExpired()));
+  }
+  function fmtMonthLabel(ym) {
+    var p = String(ym || '').split('-');
+    if (p.length < 2) return ym;
+    return (MON[+p[1] - 1] || p[1]) + ' ' + p[0];
+  }
+  function renderDocuments() {
+    ensureShopExtras();
+    var readonly = typeof isShopExpired === 'function' && isShopExpired();
+    var note = $('#docs-readonly-note'); if (note) note.hidden = !readonly;
+    var up = $('#docs-upload-btn'); if (up) up.disabled = !!readonly;
+    var imp = $('#docs-import'); if (imp && docsPreview) imp.disabled = !!(readonly || docsPreview.error || !docsPreview.okCount);
+    var list = (data.importedDocs || []).slice().sort(function (a, b) { return (b.uploadedAt || '') < (a.uploadedAt || '') ? -1 : 1; });
+    var host = $('#docs-list'), empty = $('#docs-empty');
+    if (!host) return;
+    host.innerHTML = list.map(function (doc) {
+      var months = (doc.monthsCovered || []).slice().sort();
+      var range = months.length ? (fmtMonthLabel(months[0]) + (months.length > 1 ? ' – ' + fmtMonthLabel(months[months.length - 1]) : '')) : '—';
+      return '<article class="docs-card" data-doc-id="' + esc(doc.id) + '"><div><div class="nm">' + esc(doc.fileName || 'Untitled') + '</div><div class="meta">Uploaded ' + esc(fmtDay((doc.uploadedAt || '').slice(0, 10) || todayStr())) + ' · ' + (doc.rowCount || 0) + ' month' + ((doc.rowCount || 0) === 1 ? '' : 's') + ' · ' + esc(range) + '</div></div><div class="acts"><button class="btn btn-danger btn-sm" type="button" data-doc-del="' + esc(doc.id) + '">Delete</button></div></article>';
+    }).join('');
+    if (empty) empty.hidden = list.length > 0;
+  }
+  function importDocsPreview() {
+    if (typeof isShopExpired === 'function' && isShopExpired()) return toast('Subscription expired — shop is read-only.', 'err');
+    if (!docsPreview || docsPreview.error || !docsPreview.okCount) return toast('Fix the CSV before importing.', 'err');
+    var good = docsPreview.rows.filter(function (r) { return r.ok; });
+    var months = good.map(function (r) { return r.month; }).sort();
+    var doc = {
+      id: uid('doc'),
+      fileName: docsPreview.fileName || 'history.csv',
+      uploadedAt: new Date().toISOString(),
+      monthsCovered: months,
+      rowCount: good.length,
+      rows: good.map(function (r) { return { month: r.month, sales: r.sales, orders: r.orders, expenses: r.expenses, cogs: r.cogs }; })
+    };
+    if (!commit(function () {
+      ensureShopExtras();
+      data.importedDocs = (data.importedDocs || []).concat([doc]);
+    })) return;
+    clearDocsPreview();
+    renderDocuments();
+    toast('Imported ' + doc.rowCount + ' month' + (doc.rowCount === 1 ? '' : 's') + '.');
+  }
+  function deleteImportedDoc(id) {
+    if (typeof isShopExpired === 'function' && isShopExpired()) return toast('Subscription expired — shop is read-only.', 'err');
+    var doc = ((data && data.importedDocs) || []).filter(function (d) { return d.id === id; })[0];
+    if (!doc) return;
+    confirmAction({ title: 'Delete this document?', text: 'Remove “' + (doc.fileName || 'document') + '” and its imported months from Finances.', label: 'Delete', cancel: 'Keep' }, function () {
+      if (!commit(function () {
+        data.importedDocs = (data.importedDocs || []).filter(function (d) { return d.id !== id; });
+      })) return;
+      renderDocuments();
+      toast('Document deleted.');
+    });
+  }
+  if ($('#docs-template')) $('#docs-template').addEventListener('click', downloadDocsTemplate);
+  if ($('#docs-upload-btn')) $('#docs-upload-btn').addEventListener('click', function () {
+    if (typeof isShopExpired === 'function' && isShopExpired()) return toast('Subscription expired — shop is read-only.', 'err');
+    $('#docs-file').click();
+  });
+  if ($('#docs-file')) $('#docs-file').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    if (typeof isShopExpired === 'function' && isShopExpired()) { this.value = ''; return toast('Subscription expired — shop is read-only.', 'err'); }
+    var reader = new FileReader();
+    reader.onload = function () { showDocsPreview(buildDocsPreview(file.name || 'history.csv', String(reader.result || ''))); };
+    reader.onerror = function () { toast('Could not read that file.', 'err'); };
+    reader.readAsText(file);
+  });
+  if ($('#docs-preview-cancel')) $('#docs-preview-cancel').addEventListener('click', clearDocsPreview);
+  if ($('#docs-import')) $('#docs-import').addEventListener('click', importDocsPreview);
+  document.addEventListener('click', function (e) {
+    var del = e.target.closest('[data-doc-del]');
+    if (del) { deleteImportedDoc(del.getAttribute('data-doc-del')); }
+  });
+
   function prodCatsSorted() { return (data.productCategories || []).slice().sort(function (a, b) { return a.order - b.order || a.name.localeCompare(b.name); }); }
   function expCatsSorted() { return (data.expenseCategories || []).slice().sort(function (a, b) { return a.order - b.order || a.name.localeCompare(b.name); }); }
   function countProductsInCat(name) { return (data.products || []).filter(function (p) { return String(p.category || '').trim() === name; }).length; }
@@ -11343,11 +11698,11 @@
     updateSubBanners();
   }
 
-  function cmpRow(label, a, b, moneyish) {
+  function cmpRow(label, a, b, moneyish, tagHtml) {
     var d = round2(a - b), pct = b ? ((a - b) / Math.abs(b) * 100) : (a ? 100 : 0);
     var sign = d > 0 ? '+' : d < 0 ? '−' : '';
     var fmt = moneyish ? money : function (n) { return String(n); };
-    return '<tr><td>' + esc(label) + '</td><td class="r">' + fmt(a) + '</td><td class="r">' + fmt(b) + '</td><td class="r">' + sign + (moneyish ? money(Math.abs(d)) : Math.abs(d)) + ' <span class="sub">(' + (d >= 0 ? '+' : '') + pct.toFixed(0) + '%)</span></td></tr>';
+    return '<tr><td>' + esc(label) + (tagHtml || '') + '</td><td class="r">' + fmt(a) + '</td><td class="r">' + fmt(b) + '</td><td class="r">' + sign + (moneyish ? money(Math.abs(d)) : Math.abs(d)) + ' <span class="sub">(' + (d >= 0 ? '+' : '') + pct.toFixed(0) + '%)</span></td></tr>';
   }
   function periodStats(from, to) {
     var S = repStats(from, to);
@@ -11360,18 +11715,16 @@
     var thisY0 = y + '-01-01', lastY0 = String(+y - 1) + '-01-01', lastY1 = String(+y - 1) + '-12-31';
     function safeStats(a, b) {
       try {
-        // use same helpers as reports if available
-        var orders = (data.orders || []).filter(function (o) { return !isVoid(o) && dayOf(o.createdAt) >= a && dayOf(o.createdAt) <= b; });
-        var sales = round2(orders.reduce(function (s, o) { return s + (o.total || 0); }, 0));
-        var exps = (data.expenses || []).filter(function (e) { return e.date >= a && e.date <= b; });
-        var expenses = round2(exps.reduce(function (s, e) { return s + (e.amount || 0); }, 0));
-        return { sales: sales, orders: orders.length, expenses: expenses, profit: round2(sales - expenses) };
-      } catch (err) { return { sales: 0, orders: 0, expenses: 0, profit: 0 }; }
+        var S = repStats(a, b);
+        return { sales: S.sales || 0, orders: S.count || 0, expenses: S.exp || 0, profit: S.profit || 0, hasImport: !!S.hasImport };
+      } catch (err) { return { sales: 0, orders: 0, expenses: 0, profit: 0, hasImport: false }; }
     }
     var tm = safeStats(thisM0, thisM1), lm = safeStats(lastM0, lastMEnd);
     var ty = safeStats(thisY0, t), ly = safeStats(lastY0, lastY1);
-    $('#rep-month-cmp').innerHTML = cmpRow('Net sales', tm.sales, lm.sales, true) + cmpRow('Orders', tm.orders, lm.orders, false) + cmpRow('Expenses', tm.expenses, lm.expenses, true) + cmpRow('Profit', tm.profit, lm.profit, true);
-    $('#rep-year-cmp').innerHTML = cmpRow('Net sales', ty.sales, ly.sales, true) + cmpRow('Orders', ty.orders, ly.orders, false) + cmpRow('Expenses', ty.expenses, ly.expenses, true) + cmpRow('Profit', ty.profit, ly.profit, true);
+    var mTag = (tm.hasImport || lm.hasImport) ? ' <span class="tag imported">Imported</span>' : '';
+    var yTag = (ty.hasImport || ly.hasImport) ? ' <span class="tag imported">Imported</span>' : '';
+    $('#rep-month-cmp').innerHTML = cmpRow('Net sales', tm.sales, lm.sales, true, mTag) + cmpRow('Orders', tm.orders, lm.orders, false) + cmpRow('Expenses', tm.expenses, lm.expenses, true) + cmpRow('Profit', tm.profit, lm.profit, true);
+    $('#rep-year-cmp').innerHTML = cmpRow('Net sales', ty.sales, ly.sales, true, yTag) + cmpRow('Orders', ty.orders, ly.orders, false) + cmpRow('Expenses', ty.expenses, ly.expenses, true) + cmpRow('Profit', ty.profit, ly.profit, true);
   }
   function exportFinancesPdf() {
     var shop = current.business || 'Shop';

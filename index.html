@@ -3549,35 +3549,29 @@
   #public-view[hidden],#legal-view[hidden],#trial-view[hidden]{display:none !important}
   .pub{
     min-height:100vh; color:#0b1f5c;
-    background:
-      radial-gradient(1200px 520px at 12% -10%, rgba(24,180,240,.18), transparent 55%),
-      radial-gradient(900px 480px at 88% 8%, rgba(10,99,224,.16), transparent 50%),
-      linear-gradient(180deg,#f7fbff 0%,#eef5ff 32%,#f8fafc 70%,#fff 100%);
+    background:#f7f9fc;
   }
   html[data-theme="dark"] .pub{
     color:#eef3ff;
-    background:
-      radial-gradient(1000px 480px at 10% -8%, rgba(24,180,240,.14), transparent 55%),
-      radial-gradient(800px 420px at 90% 0%, rgba(10,99,224,.18), transparent 50%),
-      linear-gradient(180deg,#0b1220 0%,#101a2c 40%,#0f172a 100%);
+    background:#0b1220;
   }
   .pub-nav{
     position:sticky; top:0; z-index:40;
     display:flex; align-items:center; justify-content:space-between; gap:18px;
     padding:14px clamp(18px,4vw,56px);
-    background:rgba(255,255,255,.86); backdrop-filter:blur(14px) saturate(1.2);
+    background:rgba(247,249,252,.92); backdrop-filter:blur(10px);
     border-bottom:1px solid #e6ebf2;
   }
-  html[data-theme="dark"] .pub-nav{background:rgba(11,18,32,.86); border-bottom-color:#243149}
+  html[data-theme="dark"] .pub-nav{background:rgba(11,18,32,.92); border-bottom-color:#243149}
   .pub-nav .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; font-weight:800; font-size:18px; letter-spacing:-.02em}
   .pub-nav .brand img.pub-logo,.pub-foot .pub-logo,.trial-brand .pub-logo{
-    width:36px; height:36px; object-fit:contain; background:#fff; border-radius:10px; padding:3px; border:1px solid #e6ebf2; display:block; flex:none;
+    width:36px; height:36px; border-radius:10px; object-fit:cover; border:1px solid #e6ebf2; background:#fff;
   }
   html[data-theme="dark"] .pub-nav .brand img.pub-logo,html[data-theme="dark"] .pub-foot .pub-logo,html[data-theme="dark"] .trial-brand .pub-logo{background:#182236; border-color:#243149}
   .pub-nav-links{display:flex; align-items:center; gap:4px; margin-left:auto}
   .pub-nav-links a{
     text-decoration:none; color:#334155; font-weight:650; font-size:14px;
-    padding:8px 12px; border-radius:10px;
+    padding:8px 12px; border-radius:8px;
   }
   .pub-nav-links a:hover{background:rgba(10,99,224,.08); color:#0a63e0}
   html[data-theme="dark"] .pub-nav-links a{color:#cbd5e1}
@@ -3591,8 +3585,8 @@
   .pub-menu-btn svg{width:20px; height:20px}
   .pub-mobile-menu{
     display:none; flex-direction:column; gap:2px; width:100%; order:5;
-    padding:10px; border-radius:14px; border:1px solid #e6ebf2; background:#fff;
-    box-shadow:0 18px 40px -24px rgba(15,58,95,.45); margin-top:4px;
+    padding:10px; border-radius:12px; border:1px solid #e6ebf2; background:#fff;
+    margin-top:4px;
   }
   html[data-theme="dark"] .pub-mobile-menu{background:#121a2c; border-color:#243149}
   .pub-nav.is-open .pub-mobile-menu{display:flex}
@@ -3606,7 +3600,6 @@
   .pub-menu-ctas{display:flex; flex-direction:column; gap:8px; margin-top:8px; padding-top:8px; border-top:1px solid #e6ebf2}
   html[data-theme="dark"] .pub-menu-ctas{border-top-color:#243149}
   .pub-menu-ctas .btn{width:100%; min-height:44px; justify-content:center}
-  /* Tablet: links in menu; keep Start free trial in header when it fits */
   @media (max-width:860px){
     #public-view .pub-nav-links{display:none}
     #public-view .pub-menu-btn{display:inline-flex; width:44px; height:44px}
@@ -3614,7 +3607,6 @@
     #public-view .pub-nav-acts .btn-ghost#pub-theme{display:none}
     #public-view .pub-nav-acts a.btn-ghost[href="#/login"]{display:none}
   }
-  /* Phone: logo + hamburger only; CTAs live in the menu */
   @media (max-width:600px){
     #public-view .pub-nav{flex-wrap:wrap; gap:8px; padding:12px 14px; max-width:100%; overflow:visible}
     #public-view .pub-nav-links{display:none}
@@ -3624,7 +3616,6 @@
     #public-view .pub-menu-btn{display:inline-flex; width:44px; height:44px}
     #public-view .pub-mobile-menu{margin-top:2px}
   }
-  /* Legal/privacy header: keep Home + Log in readable on narrow phones */
   @media (max-width:600px){
     #legal-view .pub-nav{padding:12px 14px; gap:8px}
     #legal-view .pub-nav-acts{margin-left:auto; gap:6px}
@@ -3632,155 +3623,191 @@
   }
 
   .pub-hero{
-    position:relative; overflow:hidden;
-    display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center;
-    padding:clamp(48px,9vh,96px) clamp(18px,4vw,56px) clamp(40px,6vh,72px);
-    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:clamp(28px,5vw,56px);
+    align-items:start; max-width:1180px; margin:0 auto;
+    padding:clamp(36px,7vh,72px) clamp(18px,4vw,56px) clamp(28px,5vh,48px);
   }
-  @media (max-width:900px){.pub-hero{grid-template-columns:1fr; gap:28px; padding-top:36px}}
+  @media (max-width:900px){.pub-hero{grid-template-columns:1fr; gap:28px; padding-top:28px}}
+  .pub-hero-copy{max-width:34rem}
   .pub-hero h1{
-    margin:0 0 16px; font-size:clamp(36px,5.8vw,60px); line-height:1.05;
-    letter-spacing:-.035em; font-weight:800; color:#0b1f5c; max-width:14ch;
+    margin:0 0 14px; font-size:clamp(30px,4.6vw,48px); line-height:1.12;
+    letter-spacing:-.03em; font-weight:800; color:#0b1f5c;
   }
   html[data-theme="dark"] .pub-hero h1{color:#eef3ff}
   .pub-hero .lead{
-    margin:0 0 28px; font-size:clamp(16px,2.1vw,19px); color:#5b7aa6;
-    max-width:42ch; line-height:1.55; font-weight:500;
+    margin:0 0 22px; font-size:clamp(15.5px,1.9vw,18px); color:#475569;
+    line-height:1.55; font-weight:500; max-width:40ch;
   }
-  .pub-ctas{display:flex; gap:12px; flex-wrap:wrap}
+  html[data-theme="dark"] .pub-hero .lead{color:#94a3b8}
+  .pub-ctas{display:flex; gap:10px; flex-wrap:wrap}
   .pub-ctas .btn{min-height:44px; padding:0 18px; font-weight:700}
-  .pub-eyebrow{display:inline-flex; align-items:center; gap:8px; margin:0 0 14px; font-size:13px; font-weight:750; color:#0a63e0; letter-spacing:.02em}
-  .pub-eyebrow::before{content:""; width:18px; height:2px; border-radius:2px; background:#18b4f0}
+  .pub-hero-note{margin:16px 0 0; font-size:13px; color:#64748b; line-height:1.45; max-width:42ch}
+  html[data-theme="dark"] .pub-hero-note{color:#94a3b8}
 
-  .pub-visual{
-    position:relative; border-radius:24px; padding:16px;
-    border:1px solid rgba(10,99,224,.14);
-    background:linear-gradient(155deg,rgba(232,242,255,.95) 0%,rgba(247,251,255,.9) 45%,rgba(238,246,252,.95) 100%);
-    box-shadow:0 30px 60px -36px rgba(10,99,224,.5);
+  .pub-frame{
+    border:1px solid #e6ebf2; border-radius:14px; background:#fff; overflow:hidden;
   }
-  html[data-theme="dark"] .pub-visual{border-color:#243149; background:linear-gradient(155deg,#121a2c,#182236 55%,#0f172a); box-shadow:0 30px 60px -36px rgba(0,0,0,.65)}
-  .pub-preview{background:#fff; border:1px solid #e6ebf2; border-radius:16px; overflow:hidden; box-shadow:0 12px 28px -22px rgba(15,58,95,.35)}
-  html[data-theme="dark"] .pub-preview{background:#0f172a; border-color:#243149}
-  .pp-top{display:flex; align-items:center; gap:6px; padding:10px 12px; border-bottom:1px solid #eef2f7; background:#f8fbff}
-  html[data-theme="dark"] .pp-top{background:#152038; border-bottom-color:#243149}
-  .pp-dot{width:8px; height:8px; border-radius:50%; background:#cbd5e1}
-  .pp-dot:nth-child(1){background:#f87171}.pp-dot:nth-child(2){background:#fbbf24}.pp-dot:nth-child(3){background:#34d399}
-  .pp-title{margin-left:8px; font-size:12px; font-weight:750; color:#0b1f5c}
-  html[data-theme="dark"] .pp-title{color:#e2e8f0}
-  .pp-kpis{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:10px}
-  .pp-kpi{padding:10px 11px; border-radius:12px; border:1px solid #e6ebf2; background:#fff}
-  html[data-theme="dark"] .pp-kpi{background:#121a2c; border-color:#243149}
-  .pp-kpi .k{display:block; font-size:10.5px; color:#64748b; font-weight:650}
-  .pp-skel{display:block; margin-top:8px; height:14px; border-radius:6px; background:linear-gradient(90deg,#e8eef6,#f5f8fc,#e8eef6); background-size:200% 100%}
-  .pp-skel.lg{height:20px; width:72%}
-  .pp-skel.sm{height:10px; width:48%; margin-top:6px}
-  html[data-theme="dark"] .pp-skel{background:linear-gradient(90deg,#1a2740,#243149,#1a2740); background-size:200% 100%}
-  .pp-body{display:grid; grid-template-columns:1.15fr .85fr; gap:8px; padding:0 10px 10px}
-  @media (max-width:520px){.pp-body{grid-template-columns:1fr}.pp-kpis{grid-template-columns:1fr 1fr}}
-  .pp-panel{border:1px solid #e6ebf2; border-radius:12px; background:#fff; overflow:hidden; min-height:118px}
-  html[data-theme="dark"] .pp-panel{background:#121a2c; border-color:#243149}
-  .pp-panel .ph{padding:8px 10px 0; font-size:11px; font-weight:750; color:#334155}
-  html[data-theme="dark"] .pp-panel .ph{color:#cbd5e1}
-  .pp-chart{padding:10px 12px 12px; display:flex; align-items:flex-end; gap:8px; height:96px}
-  .pp-bar{flex:1; border-radius:6px 6px 2px 2px; background:linear-gradient(180deg,#18b4f0,#0a63e0); opacity:.35}
-  .pp-bar:nth-child(odd){opacity:.55}
-  .pp-bar:nth-child(3n){opacity:.75}
-  .pp-rows{padding:6px 10px 10px; display:grid; gap:8px}
-  .pp-row-skel{display:flex; justify-content:space-between; align-items:center; gap:10px}
-  .pp-row-skel .l{flex:1}
-  .pp-row-skel .r{width:48px}
+  html[data-theme="dark"] .pub-frame{background:#121a2c; border-color:#243149}
+  .pub-frame-bar{
+    display:flex; align-items:center; gap:8px; padding:9px 12px;
+    border-bottom:1px solid #e6ebf2; background:#f8fafc; font-size:12px; font-weight:700; color:#64748b;
+  }
+  html[data-theme="dark"] .pub-frame-bar{background:#152038; border-bottom-color:#243149; color:#94a3b8}
+  .pub-frame-bar .dot{width:8px; height:8px; border-radius:50%; background:#cbd5e1}
+  .pub-frame-bar .ttl{margin-left:4px; color:#0b1f5c}
+  html[data-theme="dark"] .pub-frame-bar .ttl{color:#e2e8f0}
+  .pub-frame-cap{margin:10px 0 0; font-size:12.5px; color:#64748b; line-height:1.4}
+  html[data-theme="dark"] .pub-frame-cap{color:#94a3b8}
 
-  .pub-sec{padding:clamp(56px,8vh,96px) clamp(18px,4vw,56px); max-width:1180px; margin:0 auto}
-  .pub-sec h2{margin:0 0 10px; font-size:clamp(26px,3.6vw,36px); letter-spacing:-.025em; font-weight:800; color:#0b1f5c}
+  /* Mini POS — mirrors TrackBook Sell screen */
+  .mini-pos{display:grid; grid-template-columns:1.15fr .85fr; min-height:280px; background:#f1f1f1}
+  html[data-theme="dark"] .mini-pos{background:#0e1016}
+  @media (max-width:560px){.mini-pos{grid-template-columns:1fr}}
+  .mini-pos-left{padding:12px; border-right:1px solid #e6ebf2}
+  html[data-theme="dark"] .mini-pos-left{border-right-color:#243149}
+  .mini-pos-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px}
+  .mini-pos-head strong{font-size:13px; color:#0b1f5c}
+  html[data-theme="dark"] .mini-pos-head strong{color:#eef3ff}
+  .mini-pos-head span{font-size:11px; color:#64748b; font-weight:650}
+  .mini-prod-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .mini-tile{
+    background:#fff; border:1px solid #e6ebf2; border-radius:10px; padding:10px 11px; text-align:left;
+  }
+  html[data-theme="dark"] .mini-tile{background:#171920; border-color:#243149}
+  .mini-tile .nm{display:block; font-size:12.5px; font-weight:700; color:#0b1f5c; margin-bottom:4px}
+  html[data-theme="dark"] .mini-tile .nm{color:#eef3ff}
+  .mini-tile .pr{font-size:12px; font-weight:750; color:#0a63e0}
+  .mini-tile .st{display:block; margin-top:3px; font-size:10.5px; color:#64748b}
+  .mini-cart{padding:12px; background:#fff; display:flex; flex-direction:column; gap:8px}
+  html[data-theme="dark"] .mini-cart{background:#171920}
+  .mini-cart h4{margin:0; font-size:12px; font-weight:750; color:#0b1f5c}
+  html[data-theme="dark"] .mini-cart h4{color:#eef3ff}
+  .mini-line{display:flex; justify-content:space-between; gap:8px; font-size:12px; padding:6px 0; border-bottom:1px solid #eef2f7}
+  html[data-theme="dark"] .mini-line{border-bottom-color:#243149}
+  .mini-line .l{color:#334155; font-weight:600}
+  html[data-theme="dark"] .mini-line .l{color:#cbd5e1}
+  .mini-line .r{font-weight:750; color:#0b1f5c; font-variant-numeric:tabular-nums}
+  html[data-theme="dark"] .mini-line .r{color:#eef3ff}
+  .mini-tot{margin-top:auto; padding-top:8px; border-top:1px solid #e6ebf2}
+  html[data-theme="dark"] .mini-tot{border-top-color:#243149}
+  .mini-tot .row{display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px; color:#64748b}
+  .mini-tot .row.strong{font-size:14px; font-weight:800; color:#0b1f5c}
+  html[data-theme="dark"] .mini-tot .row.strong{color:#eef3ff}
+  .mini-pay{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
+  .mini-pay span{font-size:11px; font-weight:700; padding:5px 8px; border-radius:8px; border:1px solid #e6ebf2; color:#334155; background:#f8fafc}
+  html[data-theme="dark"] .mini-pay span{background:#152038; border-color:#243149; color:#cbd5e1}
+  .mini-pay span.on{border-color:#0a63e0; color:#0a63e0; background:#eef5ff}
+  html[data-theme="dark"] .mini-pay span.on{background:rgba(10,99,224,.18); color:#8ec2ff}
+
+  .pub-sec{padding:clamp(40px,7vh,80px) clamp(18px,4vw,56px); max-width:1180px; margin:0 auto}
+  .pub-sec + .pub-sec{border-top:1px solid #e6ebf2}
+  html[data-theme="dark"] .pub-sec + .pub-sec{border-top-color:#243149}
+  .pub-sec h2{margin:0 0 8px; font-size:clamp(22px,3.2vw,32px); letter-spacing:-.025em; font-weight:800; color:#0b1f5c}
   html[data-theme="dark"] .pub-sec h2{color:#eef3ff}
-  .pub-sec .sec-sub{margin:0 0 32px; color:#5b7aa6; max-width:54ch; font-size:16px; line-height:1.55}
-  .pub-reveal{opacity:0; transform:translateY(18px); transition:opacity .55s ease, transform .55s ease}
+  .pub-sec .sec-sub{margin:0 0 28px; color:#64748b; max-width:48ch; font-size:15.5px; line-height:1.55}
+  html[data-theme="dark"] .pub-sec .sec-sub{color:#94a3b8}
+  .pub-reveal{opacity:0; transform:translateY(10px); transition:opacity .4s ease, transform .4s ease}
   .pub-reveal.is-in{opacity:1; transform:none}
   @media (prefers-reduced-motion:reduce){.pub-reveal{opacity:1; transform:none; transition:none}}
 
-  .pub-feat-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
-  @media (max-width:900px){.pub-feat-grid{grid-template-columns:1fr 1fr}}
-  @media (max-width:560px){.pub-feat-grid{grid-template-columns:1fr}}
-  .pub-feat{padding:22px; border-radius:18px; border:1px solid #e6ebf2; background:#fff; box-shadow:0 10px 28px -24px rgba(15,58,95,.35)}
-  html[data-theme="dark"] .pub-feat{background:#121a2c; border-color:#243149}
-  .pub-feat .ico{width:42px; height:42px; border-radius:12px; display:grid; place-items:center; margin:0 0 14px; background:linear-gradient(145deg,#e8f2ff,#f0f9ff); color:#0a63e0; border:1px solid #e6ebf2}
-  html[data-theme="dark"] .pub-feat .ico{background:rgba(10,99,224,.16); border-color:#243149; color:#8ec2ff}
-  .pub-feat .ico svg{width:22px; height:22px}
-  .pub-feat h3{margin:0 0 8px; font-size:17px; font-weight:750}
-  .pub-feat p{margin:0; color:#64748b; font-size:14.5px; line-height:1.55}
+  /* How a day works — numbered list, not card grid */
+  .pub-day{display:grid; gap:0; border-top:1px solid #e6ebf2}
+  html[data-theme="dark"] .pub-day{border-top-color:#243149}
+  .pub-day-step{
+    display:grid; grid-template-columns:56px minmax(0,1fr); gap:16px;
+    padding:20px 0; border-bottom:1px solid #e6ebf2;
+  }
+  html[data-theme="dark"] .pub-day-step{border-bottom-color:#243149}
+  .pub-day-step .n{
+    font-size:28px; font-weight:800; letter-spacing:-.04em; color:#0a63e0; line-height:1; padding-top:2px;
+  }
+  html[data-theme="dark"] .pub-day-step .n{color:#18b4f0}
+  .pub-day-step h3{margin:0 0 6px; font-size:17px; font-weight:750; color:#0b1f5c}
+  html[data-theme="dark"] .pub-day-step h3{color:#eef3ff}
+  .pub-day-step p{margin:0; color:#64748b; font-size:14.5px; line-height:1.5; max-width:52ch}
+  html[data-theme="dark"] .pub-day-step p{color:#94a3b8}
 
-  .pub-split{display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; margin-top:40px}
+  /* Feature groups — plain list by job */
+  .pub-jobs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 40px}
+  @media (max-width:760px){.pub-jobs{grid-template-columns:1fr; gap:24px}}
+  .pub-job h3{
+    margin:0 0 12px; padding-bottom:10px; border-bottom:1px solid #e6ebf2;
+    font-size:15px; font-weight:800; letter-spacing:.02em; text-transform:uppercase; color:#0a63e0;
+  }
+  html[data-theme="dark"] .pub-job h3{border-bottom-color:#243149; color:#18b4f0}
+  .pub-job ul{margin:0; padding:0; list-style:none; display:grid; gap:12px}
+  .pub-job li{font-size:14.5px; line-height:1.45; color:#334155; padding-left:0}
+  html[data-theme="dark"] .pub-job li{color:#cbd5e1}
+  .pub-job li strong{display:block; font-size:15px; font-weight:750; color:#0b1f5c; margin-bottom:2px}
+  html[data-theme="dark"] .pub-job li strong{color:#eef3ff}
+
+  /* Split with real UI crop */
+  .pub-split{display:grid; grid-template-columns:1fr 1.1fr; gap:36px; align-items:center}
+  .pub-split.reverse{grid-template-columns:1.1fr 1fr}
   .pub-split.reverse > :first-child{order:2}
-  @media (max-width:860px){.pub-split{grid-template-columns:1fr; gap:20px}.pub-split.reverse > :first-child{order:0}}
-  .pub-split h3{margin:0 0 10px; font-size:24px; letter-spacing:-.02em}
-  .pub-split p{margin:0; color:#5b7aa6; font-size:15.5px; line-height:1.55; max-width:40ch}
-  .pub-ui-card{border-radius:18px; border:1px solid #e6ebf2; background:#fff; padding:16px; box-shadow:0 16px 36px -28px rgba(15,58,95,.4); min-height:180px}
-  html[data-theme="dark"] .pub-ui-card{background:#121a2c; border-color:#243149}
-  .pub-ui-card .ph{font-size:12px; font-weight:750; color:#64748b; margin-bottom:12px}
-  .pub-ui-lines{display:grid; gap:10px}
-  .pub-ui-line{display:flex; gap:10px; align-items:center}
-  .pub-ui-line .dot{width:10px; height:10px; border-radius:50%; background:#0a63e0; opacity:.45; flex:none}
-  .pub-ui-line .bar{flex:1; height:10px; border-radius:6px; background:#eef3f9}
-  html[data-theme="dark"] .pub-ui-line .bar{background:#1e293b}
-  .pub-ui-line .bar.w60{width:60%; flex:none}
-  .pub-ui-line .bar.w40{width:40%; flex:none}
-  .pub-ui-line .bar.w80{max-width:80%}
+  @media (max-width:860px){
+    .pub-split,.pub-split.reverse{grid-template-columns:1fr; gap:20px}
+    .pub-split.reverse > :first-child{order:0}
+  }
+  .pub-split h3{margin:0 0 10px; font-size:22px; letter-spacing:-.02em; color:#0b1f5c}
+  html[data-theme="dark"] .pub-split h3{color:#eef3ff}
+  .pub-split p{margin:0; color:#64748b; font-size:15px; line-height:1.55; max-width:38ch}
+  html[data-theme="dark"] .pub-split p{color:#94a3b8}
 
-  .pub-steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
-  @media (max-width:800px){.pub-steps{grid-template-columns:1fr}}
-  .pub-step{padding:22px; border-radius:18px; border:1px solid #e6ebf2; background:#fff; box-shadow:0 10px 28px -24px rgba(15,58,95,.3)}
-  html[data-theme="dark"] .pub-step{background:#121a2c; border-color:#243149}
-  .pub-step .n{width:36px; height:36px; border-radius:999px; display:grid; place-items:center; background:#eef5ff; color:#0a63e0; font-weight:800; font-size:14px; margin-bottom:14px}
-  .pub-step strong{display:block; font-size:17px; margin-bottom:6px}
-  .pub-step p{margin:0; color:#64748b; font-size:14.5px; line-height:1.5}
+  /* Mini finances report */
+  .mini-fin{padding:14px; background:#f7f9fc}
+  html[data-theme="dark"] .mini-fin{background:#0e1016}
+  .mini-fin-kpis{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px}
+  .mini-kpi{background:#fff; border:1px solid #e6ebf2; border-radius:10px; padding:12px}
+  html[data-theme="dark"] .mini-kpi{background:#171920; border-color:#243149}
+  .mini-kpi .k{display:block; font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#64748b; margin-bottom:6px}
+  .mini-kpi .v{font-size:20px; font-weight:800; letter-spacing:-.02em; color:#0b1f5c; font-variant-numeric:tabular-nums}
+  html[data-theme="dark"] .mini-kpi .v{color:#eef3ff}
+  .mini-kpi .s{margin-top:4px; font-size:11px; color:#64748b}
+  .mini-fin-bars{background:#fff; border:1px solid #e6ebf2; border-radius:10px; padding:12px}
+  html[data-theme="dark"] .mini-fin-bars{background:#171920; border-color:#243149}
+  .mini-fin-bars .ph{font-size:11px; font-weight:750; color:#64748b; margin-bottom:10px}
+  .mini-bars{display:flex; align-items:flex-end; gap:6px; height:72px}
+  .mini-bars span{flex:1; border-radius:3px 3px 0 0; background:#0a63e0; opacity:.85}
+  .mini-bars span:nth-child(even){background:#18b4f0; opacity:.7}
+  html[data-theme="dark"] .mini-bars span{background:#0a63e0}
+  html[data-theme="dark"] .mini-bars span:nth-child(even){background:#18b4f0}
 
   .pub-price-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:8px}
-  .pub-pricing{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin-top:20px}
-  .pub-price{padding:24px; border-radius:20px; border:1px solid #e6ebf2; background:#fff; display:flex; flex-direction:column; gap:8px; box-shadow:0 10px 28px -24px rgba(15,58,95,.3)}
-  html[data-theme="dark"] .pub-price{background:#121a2c; border-color:#243149}
-  .pub-price.is-featured{border-color:#0a63e0; box-shadow:0 0 0 2px rgba(10,99,224,.16), 0 18px 40px -28px rgba(10,99,224,.45); position:relative}
-  .pub-price.is-featured::after{content:"Popular"; position:absolute; top:14px; right:14px; font-size:11px; font-weight:800; padding:4px 8px; border-radius:999px; background:#eef5ff; color:#0a63e0}
-  .pub-price h3{margin:0; font-size:18px}
-  .pub-price .amt{font-size:36px; font-weight:800; color:#0a63e0; letter-spacing:-.03em; margin-top:4px}
-  .pub-price .cyc{font-size:13px; color:#64748b; font-weight:650}
-  .pub-price .desc{margin:0; font-size:13.5px; color:#64748b; line-height:1.45}
-  .pub-price .cyc-save{font-size:12.5px; color:#0a63e0; font-weight:700}
+  .pub-pricing{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px; margin-top:20px; border:1px solid #e6ebf2; border-radius:12px; overflow:hidden; background:#e6ebf2}
+  html[data-theme="dark"] .pub-pricing{border-color:#243149; background:#243149}
+  .pub-price{
+    padding:22px 20px; background:#fff; display:flex; flex-direction:column; gap:6px; border:0; border-radius:0; box-shadow:none;
+  }
+  html[data-theme="dark"] .pub-price{background:#121a2c}
+  .pub-price.is-featured{box-shadow:inset 0 0 0 2px #0a63e0; position:relative; z-index:1}
+  .pub-price h3{margin:0; font-size:16px; font-weight:750}
+  .pub-price .amt{font-size:32px; font-weight:800; color:#0b1f5c; letter-spacing:-.03em; margin-top:4px}
+  html[data-theme="dark"] .pub-price .amt{color:#eef3ff}
+  .pub-price .cyc{font-size:12.5px; color:#64748b; font-weight:650}
+  .pub-price .desc{margin:0; font-size:13px; color:#64748b; line-height:1.45}
+  .pub-price .cyc-save{font-size:12px; color:#0a63e0; font-weight:700}
   html[data-theme="dark"] .pub-price .cyc-save{color:#8ec2ff}
-  .pub-price ul{margin:10px 0 0; padding-left:18px; color:#64748b; font-size:13.5px; line-height:1.6; flex:1}
-  .pub-price .btn{margin-top:16px}
+  .pub-price ul{margin:10px 0 0; padding-left:18px; color:#64748b; font-size:13px; line-height:1.55; flex:1}
+  .pub-price .btn{margin-top:14px}
 
-  .pub-faq details{border:1px solid #e6ebf2; border-radius:14px; background:#fff; padding:14px 16px; margin-bottom:10px}
-  html[data-theme="dark"] .pub-faq details{background:#121a2c; border-color:#243149}
-  .pub-faq summary{cursor:pointer; font-weight:750; font-size:15px; list-style:none}
+  .pub-faq details{border:0; border-bottom:1px solid #e6ebf2; border-radius:0; background:transparent; padding:14px 0; margin:0}
+  html[data-theme="dark"] .pub-faq details{background:transparent; border-bottom-color:#243149}
+  .pub-faq summary{cursor:pointer; font-weight:750; font-size:15px; list-style:none; color:#0b1f5c}
+  html[data-theme="dark"] .pub-faq summary{color:#eef3ff}
   .pub-faq summary::-webkit-details-marker{display:none}
   .pub-faq summary::after{content:"+"; float:right; color:#0a63e0; font-weight:800}
   .pub-faq details[open] summary::after{content:"−"}
-  .pub-faq p{margin:10px 0 0; color:#64748b; font-size:14.5px; line-height:1.55}
-
-  .pub-cta-band{
-    margin:0 auto; max-width:1180px; border-radius:24px; padding:clamp(36px,6vh,56px);
-    background:linear-gradient(135deg,#0b1f5c 0%,#0a63e0 55%,#18b4f0 120%);
-    color:#fff; text-align:center; box-shadow:0 28px 56px -32px rgba(10,99,224,.55);
-  }
-  .pub-cta-band h2{margin:0 0 10px; font-size:clamp(24px,3.5vw,34px); letter-spacing:-.02em; color:#fff}
-  .pub-cta-band p{margin:0 0 22px; opacity:.9; font-size:16px}
-  .pub-cta-band .btn{background:#fff; color:#0a63e0; border-color:#fff}
-  .pub-cta-band .btn:hover{background:#f5f9ff}
-  .pub-cta-band .btn-ghost{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.45)}
-  .pub-cta-band .btn-ghost:hover{background:rgba(255,255,255,.1)}
-  .pub-cta-band .pub-ctas{justify-content:center}
+  .pub-faq p{margin:10px 0 0; color:#64748b; font-size:14.5px; line-height:1.55; max-width:60ch}
 
   .pub-foot{
     margin-top:0; padding:0;
-    background:
-      radial-gradient(700px 280px at 10% 0%, rgba(24,180,240,.08), transparent 55%),
-      radial-gradient(600px 240px at 90% 20%, rgba(10,99,224,.06), transparent 50%),
-      linear-gradient(180deg,#f7fbff 0%,#ffffff 55%);
+    background:#fff;
     border-top:1px solid #e6ebf2;
     color:#64748b; font-size:13.5px;
   }
   html[data-theme="dark"] .pub-foot{
-    background:linear-gradient(180deg,#0f172a 0%,#121a2c 60%);
+    background:#0b1220;
     border-top-color:#243149; color:#94a3b8;
   }
   .pub-foot-inner{max-width:1180px; margin:0 auto; padding:40px clamp(18px,4vw,56px) 28px}
@@ -4093,8 +4120,7 @@
   /* Phone-only refinements */
   @media (max-width: 700px){
     .kpis, .kpi-strip, .rep-kpis, .admin-app #ar-kpis, #ao-kpis, #ab-kpis, #abl-kpis, .ao-hero{grid-template-columns:1fr !important}
-    .plan-cards, .sub-grid, .pub-feat-grid{grid-template-columns:1fr !important}
-    .pp-kpis{grid-template-columns:1fr 1fr !important}
+    .plan-cards, .sub-grid{grid-template-columns:1fr !important}
     .content{padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
     .admin-app .content{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
     .role-switch{display:none}
@@ -4129,7 +4155,6 @@
   /* Public front page wrap */
   @media (max-width: 700px){
     .pub-hero{padding:28px 16px !important}
-    .pub-feat-grid{grid-template-columns:1fr !important}
     .auth-card{padding:22px 18px !important; width:100%}
     .auth-main{padding:56px 14px 32px}
   }
@@ -4275,8 +4300,8 @@
         <span>TrackBook</span>
       </a>
       <nav class="pub-nav-links" aria-label="Page">
-        <a href="#pub-features">Features</a>
         <a href="#pub-how">How it works</a>
+        <a href="#pub-features">Features</a>
         <a href="#pub-pricing">Pricing</a>
         <a href="#pub-faq">FAQ</a>
       </nav>
@@ -4289,8 +4314,8 @@
         </button>
       </div>
       <div class="pub-mobile-menu" id="pub-mobile-menu">
-        <a href="#pub-features">Features</a>
         <a href="#pub-how">How it works</a>
+        <a href="#pub-features">Features</a>
         <a href="#pub-pricing">Pricing</a>
         <a href="#pub-faq">FAQ</a>
         <div class="pub-menu-ctas">
@@ -4301,90 +4326,130 @@
     </header>
 
     <section class="pub-hero">
-      <div class="pub-reveal is-in">
-        <p class="pub-eyebrow">Shop POS &amp; finances</p>
-        <h1 id="pub-headline">Run your shop with clarity</h1>
-        <p class="lead" id="pub-subheadline">TrackBook is a calm POS, inventory, expenses, and finances workspace for growing shops — with Super Admin tools when you need them.</p>
+      <div class="pub-hero-copy pub-reveal is-in">
+        <h1 id="pub-headline">Sell, track stock, and close the day — in USD and KHR</h1>
+        <p class="lead" id="pub-subheadline">TrackBook is shop software for Cambodia: counter sales, stock, cash in dollars and riel, receipts on 58mm or 80mm printers, and a clear end-of-day report.</p>
         <div class="pub-ctas">
           <a class="btn btn-primary" href="#/trial">Start free trial</a>
-          <a class="btn btn-outline" href="#pub-pricing">See pricing</a>
+          <a class="btn btn-outline" href="#/login">Log in</a>
         </div>
+        <p class="pub-hero-note">7-day free trial. No payment to start. Works on phone, tablet, and desktop.</p>
       </div>
-      <div class="pub-visual pub-reveal" aria-hidden="true">
-        <div class="pub-preview">
-          <div class="pp-top"><span class="pp-dot"></span><span class="pp-dot"></span><span class="pp-dot"></span><span class="pp-title">Dashboard</span></div>
-          <div class="pp-kpis">
-            <div class="pp-kpi"><span class="k">Sales</span><span class="pp-skel lg"></span><span class="pp-skel sm"></span></div>
-            <div class="pp-kpi"><span class="k">Orders</span><span class="pp-skel lg"></span><span class="pp-skel sm"></span></div>
-            <div class="pp-kpi"><span class="k">Stock</span><span class="pp-skel lg"></span><span class="pp-skel sm"></span></div>
+      <div class="pub-reveal">
+        <div class="pub-frame" aria-label="TrackBook Sell screen preview">
+          <div class="pub-frame-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ttl">Sell · TrackBook</span></div>
+          <div class="mini-pos" aria-hidden="true">
+            <div class="mini-pos-left">
+              <div class="mini-pos-head"><strong>Products</strong><span>In stock</span></div>
+              <div class="mini-prod-grid">
+                <div class="mini-tile"><span class="nm">Cotton T-shirt</span><span class="pr">$6.50</span><span class="st">24 left</span></div>
+                <div class="mini-tile"><span class="nm">Linen Shirt</span><span class="pr">$14.00</span><span class="st">9 left</span></div>
+                <div class="mini-tile"><span class="nm">Canvas Tote Bag</span><span class="pr">$5.00</span><span class="st">15 left</span></div>
+                <div class="mini-tile"><span class="nm">Lip Tint</span><span class="pr">$4.50</span><span class="st">20 left</span></div>
+              </div>
+            </div>
+            <div class="mini-cart">
+              <h4>Cart · 3 items</h4>
+              <div class="mini-line"><span class="l">Cotton T-shirt ×1</span><span class="r">$6.50</span></div>
+              <div class="mini-line"><span class="l">Canvas Tote Bag ×1</span><span class="r">$5.00</span></div>
+              <div class="mini-line"><span class="l">Lip Tint ×1</span><span class="r">$4.50</span></div>
+              <div class="mini-tot">
+                <div class="row"><span>Subtotal</span><span>$16.00</span></div>
+                <div class="row strong"><span>Total</span><span>$16.00</span></div>
+                <div class="row"><span>KHR @ 4,080</span><span>៛65,280</span></div>
+                <div class="mini-pay"><span class="on">Cash</span><span>ABA / KHQR</span><span>Card</span></div>
+              </div>
+            </div>
           </div>
-          <div class="pp-body">
-            <div class="pp-panel">
-              <div class="ph">Sales trend</div>
-              <div class="pp-chart">
-                <span class="pp-bar" style="height:42%"></span><span class="pp-bar" style="height:58%"></span>
-                <span class="pp-bar" style="height:48%"></span><span class="pp-bar" style="height:72%"></span>
-                <span class="pp-bar" style="height:64%"></span><span class="pp-bar" style="height:86%"></span>
-                <span class="pp-bar" style="height:70%"></span>
-              </div>
-            </div>
-            <div class="pp-panel">
-              <div class="ph">Recent activity</div>
-              <div class="pp-rows">
-                <div class="pp-row-skel"><div class="l"><span class="pp-skel"></span><span class="pp-skel sm"></span></div><span class="pp-skel r"></span></div>
-                <div class="pp-row-skel"><div class="l"><span class="pp-skel"></span><span class="pp-skel sm"></span></div><span class="pp-skel r"></span></div>
-                <div class="pp-row-skel"><div class="l"><span class="pp-skel"></span><span class="pp-skel sm"></span></div><span class="pp-skel r"></span></div>
-              </div>
-            </div>
+        </div>
+        <p class="pub-frame-cap">The Sell screen: pick products, take cash in USD or KHR, print the receipt.</p>
+      </div>
+    </section>
+
+    <section class="pub-sec" id="pub-how">
+      <h2 class="pub-reveal">How a day works</h2>
+      <p class="sec-sub pub-reveal">Four ordinary steps most shop owners already know.</p>
+      <div class="pub-day">
+        <div class="pub-day-step pub-reveal">
+          <div class="n">01</div>
+          <div>
+            <h3>Open the shop</h3>
+            <p>Set today’s KHR rate once. Check low-stock items before the first customer walks in.</p>
+          </div>
+        </div>
+        <div class="pub-day-step pub-reveal">
+          <div class="n">02</div>
+          <div>
+            <h3>Sell at the counter</h3>
+            <p>Tap products into the cart, apply a discount if needed, take cash in dollars, riel, or both, and print on a 58mm or 80mm printer.</p>
+          </div>
+        </div>
+        <div class="pub-day-step pub-reveal">
+          <div class="n">03</div>
+          <div>
+            <h3>Close the day</h3>
+            <p>Record expenses (rent, stock purchase, delivery) as they happen so the books stay clean.</p>
+          </div>
+        </div>
+        <div class="pub-day-step pub-reveal">
+          <div class="n">04</div>
+          <div>
+            <h3>Check the report</h3>
+            <p>Open Finances for the day’s sales, expenses, estimated profit, and a printable summary — or pull a past quarter from backup.</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="pub-sec" id="pub-features">
-      <h2 class="pub-reveal">What TrackBook does</h2>
-      <p class="sec-sub pub-reveal" id="pub-about-text">One workspace for selling, stocking, spending, and seeing profit — without bolting on five apps.</p>
-      <div class="pub-feat-grid">
-        <article class="pub-feat pub-reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>POS checkout</h3><p>Fast sales on desktop or phone, with a customer-facing display for a second screen.</p></article>
-        <article class="pub-feat pub-reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></div><h3>Inventory</h3><p>Products, categories, stock levels, and a clear view of total stock value.</p></article>
-        <article class="pub-feat pub-reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><h3>Expenses &amp; finances</h3><p>Track spend, COGS, and profit in one place — day, week, or month.</p></article>
-        <article class="pub-feat pub-reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>Receipts</h3><p>Print or download PDFs sized for 58mm, 80mm, or A4 paper.</p></article>
-        <article class="pub-feat pub-reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15 20a4.5 4.5 0 0 1 6.5-4"/></svg></div><h3>Staff roles</h3><p>Owner, Manager, and Cashier permissions so the right people see the right screens.</p></article>
-        <article class="pub-feat pub-reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div><h3>USD / KHR cash</h3><p>Take cash in dollars, riel, or both — with change and shop exchange rate on the receipt.</p></article>
-      </div>
-      <div class="pub-split pub-reveal">
-        <div>
-          <h3>Sell with confidence</h3>
-          <p>Cart, discounts, and payment methods that match how Cambodian shops actually take money — including mixed USD and KHR cash.</p>
+      <h2 class="pub-reveal">What you get</h2>
+      <p class="sec-sub pub-reveal" id="pub-about-text">One place for selling, stock, cash, receipts, and the daily report — made for small shops.</p>
+      <div class="pub-jobs pub-reveal">
+        <div class="pub-job">
+          <h3>At the counter</h3>
+          <ul>
+            <li><strong>POS checkout</strong>Fast sales on phone or desktop, with an optional second screen for the customer.</li>
+            <li><strong>USD and KHR cash</strong>Shop exchange rate on the receipt; change calculated for mixed cash.</li>
+            <li><strong>Receipts</strong>Print or download for 58mm, 80mm, or A4 paper.</li>
+          </ul>
         </div>
-        <div class="pub-ui-card"><div class="ph">Checkout</div><div class="pub-ui-lines" aria-hidden="true">
-                <div class="pub-ui-line"><span class="dot"></span><span class="bar w80"></span><span class="bar w40"></span></div>
-                <div class="pub-ui-line"><span class="dot"></span><span class="bar"></span><span class="bar w60"></span></div>
-                <div class="pub-ui-line"><span class="dot"></span><span class="bar w80"></span><span class="bar w40"></span></div>
-                <div class="pub-ui-line"><span class="dot"></span><span class="bar"></span><span class="bar w60"></span></div>
-              </div></div>
-      </div>
-      <div class="pub-split reverse pub-reveal">
-        <div>
-          <h3>Know your stock and spend</h3>
-          <p>Keep catalog and expenses tidy, then review profit without exporting to a spreadsheet first.</p>
+        <div class="pub-job">
+          <h3>In the back</h3>
+          <ul>
+            <li><strong>Stock</strong>Products, categories, stock levels, and stock value.</li>
+            <li><strong>Expenses &amp; finances</strong>Spend, COGS, and estimated profit by day, week, month, or custom range.</li>
+            <li><strong>Staff roles</strong>Owner, Manager, and Cashier — each sees only what they need.</li>
+          </ul>
         </div>
-        <div class="pub-ui-card"><div class="ph">Inventory &amp; finances</div><div class="pub-ui-lines" aria-hidden="true">
-                <div class="pub-ui-line"><span class="dot"></span><span class="bar w80"></span><span class="bar w40"></span></div>
-                <div class="pub-ui-line"><span class="dot"></span><span class="bar"></span><span class="bar w60"></span></div>
-                <div class="pub-ui-line"><span class="dot"></span><span class="bar w80"></span><span class="bar w40"></span></div>
-                <div class="pub-ui-line"><span class="dot"></span><span class="bar"></span><span class="bar w60"></span></div>
-              </div></div>
       </div>
-    </section>
 
-    <section class="pub-sec" id="pub-how">
-      <h2 class="pub-reveal">How it works</h2>
-      <p class="sec-sub pub-reveal">Three steps from empty shop to daily sales.</p>
-      <div class="pub-steps">
-        <div class="pub-step pub-reveal"><span class="n">1</span><strong>Start a trial</strong><p>Create your shop account and explore the workspace — no payment required to begin.</p></div>
-        <div class="pub-step pub-reveal"><span class="n">2</span><strong>Add products &amp; staff</strong><p>Set categories, stock, and roles (Owner, Manager, Cashier).</p></div>
-        <div class="pub-step pub-reveal"><span class="n">3</span><strong>Sell &amp; review</strong><p>Take payments, print receipts, and check profit on the dashboard.</p></div>
+      <div class="pub-split pub-reveal" style="margin-top:48px">
+        <div>
+          <h3>End-of-day numbers you can trust</h3>
+          <p>Sales, expenses, and estimated profit in one Finances view. Export Excel when you need a file for your accountant. Closed quarters can be read from the quarterly backup.</p>
+        </div>
+        <div>
+          <div class="pub-frame" aria-label="TrackBook Finances screen preview">
+            <div class="pub-frame-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ttl">Finances · Today</span></div>
+            <div class="mini-fin" aria-hidden="true">
+              <div class="mini-fin-kpis">
+                <div class="mini-kpi"><span class="k">Total sales</span><div class="v">$186.40</div><div class="s">24 orders</div></div>
+                <div class="mini-kpi"><span class="k">Expenses</span><div class="v">$42.00</div><div class="s">3 entries</div></div>
+                <div class="mini-kpi"><span class="k">Est. profit</span><div class="v">$91.20</div><div class="s">After COGS</div></div>
+                <div class="mini-kpi"><span class="k">Discounts</span><div class="v">$4.50</div><div class="s">2 orders</div></div>
+              </div>
+              <div class="mini-fin-bars">
+                <div class="ph">Sales this week</div>
+                <div class="mini-bars">
+                  <span style="height:42%"></span><span style="height:58%"></span><span style="height:50%"></span>
+                  <span style="height:72%"></span><span style="height:64%"></span><span style="height:80%"></span>
+                  <span style="height:70%"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="pub-frame-cap">Finances: the same figures you see after signing in — not a made-up illustration.</p>
+        </div>
       </div>
     </section>
 
@@ -4392,7 +4457,7 @@
       <div class="pub-price-head pub-reveal">
         <div>
           <h2 style="margin:0">Pricing</h2>
-          <p class="sec-sub" style="margin:10px 0 0">Simple plans for growing shops. Switch monthly or annual anytime.</p>
+          <p class="sec-sub" style="margin:10px 0 0">Free trial for 7 days, then choose a plan. Switch monthly or annual anytime.</p>
         </div>
         <div class="seg" id="pub-cycle" role="group" aria-label="Billing cycle">
           <button type="button" class="is-on" data-cycle="monthly">Monthly</button>
@@ -4404,21 +4469,13 @@
 
     <section class="pub-sec pub-faq" id="pub-faq">
       <h2 class="pub-reveal">FAQ</h2>
-      <p class="sec-sub pub-reveal">Short answers for shop owners evaluating TrackBook.</p>
+      <p class="sec-sub pub-reveal">Straight answers for shop owners.</p>
       <div class="pub-reveal">
-        <details open><summary>Can I change plans later?</summary><p>Yes. Shop owners manage subscription from Settings → Subscription. Super Admin can also assign plans and extend billing.</p></details>
-        <details><summary>What happens when a plan limit is reached?</summary><p>You can still use the shop. Adding another product or staff account shows a friendly upgrade message with a link to Subscription.</p></details>
-        <details><summary>What if my subscription expires?</summary><p>The shop becomes read-only: you can view data, but selling and edits are paused until you renew.</p></details>
-        <details><summary>Does TrackBook support USD and KHR?</summary><p>Yes. Set a daily exchange rate in the shop, take cash in either currency (or both), and show change on receipts. Orders and finances stay in USD.</p></details>
-      </div>
-    </section>
-
-    <section class="pub-cta-band pub-reveal">
-      <h2>Ready to run your shop with clarity?</h2>
-      <p>Start a free trial and explore POS, inventory, and finances in one workspace.</p>
-      <div class="pub-ctas">
-        <a class="btn btn-primary" href="#/trial">Start free trial</a>
-        <a class="btn btn-ghost" href="#/login">Log in</a>
+        <details open><summary>Can I change plans later?</summary><p>Yes. Open Settings → Subscription in your shop. Super Admin can also assign a plan or extend billing.</p></details>
+        <details><summary>What happens when a plan limit is reached?</summary><p>You can keep using the shop. Adding another product or staff account shows an upgrade message with a link to Subscription.</p></details>
+        <details><summary>What if my subscription expires?</summary><p>The shop becomes read-only: you can view records, but selling and edits pause until you renew. Data is kept for a set period after expiry (see Terms).</p></details>
+        <details><summary>Does TrackBook support USD and KHR?</summary><p>Yes. Set a daily exchange rate, take cash in either currency (or both), and show change on receipts. Orders and finances stay in USD.</p></details>
+        <details><summary>Which receipt printers work?</summary><p>Receipts are sized for 58mm and 80mm thermal printers, and you can also print or download A4.</p></details>
       </div>
     </section>
 
@@ -4437,9 +4494,9 @@
           <details class="pub-foot-col" open>
             <summary>Product</summary>
             <ul>
+              <li><a href="#pub-how">How it works</a></li>
               <li><a href="#pub-features">Features</a></li>
               <li><a href="#pub-pricing">Pricing</a></li>
-              <li><a href="#pub-how">How it works</a></li>
               <li><a href="#pub-faq">FAQ</a></li>
               <li><a href="#/trial">Start free trial</a></li>
             </ul>
@@ -8873,9 +8930,9 @@
     { id: 'advanced', name: 'Advanced', price: 59, yearlyPrice: 590, description: 'Unlimited catalog and staff for larger operations.', cycle: 'Monthly or annual', trialDays: 0, maxProducts: null, maxUsers: null, color: '#18b4f0', visible: true, modules: defaultPlanModules(), features: ['Everything in Pro', 'Priority onboarding support'] }
   ];
   var DEFAULT_FRONT = {
-    headline: 'Run your shop with clarity',
-    subheadline: 'TrackBook is a calm POS, inventory, expenses, and finances workspace for growing shops — with Super Admin tools when you need them.',
-    about: 'One workspace for selling, stocking, spending, and seeing profit — without bolting on five apps.',
+    headline: 'Sell, track stock, and close the day — in USD and KHR',
+    subheadline: 'TrackBook is shop software for Cambodia: counter sales, stock, cash in dollars and riel, receipts on 58mm or 80mm printers, and a clear end-of-day report.',
+    about: 'One place for selling, stock, cash, receipts, and the daily report — made for small shops.',
     contact: 'hello@trackbook.app',
     phone: '',
     telegram: '',

@@ -5026,9 +5026,9 @@
       <!-- DOCUMENTS -->
       <section id="view-documents" data-view hidden aria-labelledby="docs-title">
         <div class="page-head">
-          <div><h1 id="docs-title">Documents</h1><p>Monthly backups of your shop data.</p></div>
+          <div><h1 id="docs-title">Documents</h1><p>Quarterly backups of your shop data.</p></div>
         </div>
-        <p class="docs-hint">Each closed month becomes a backup automatically. Download CSV files or a print-friendly monthly report. Downloads still work when the shop is read-only.</p>
+        <p class="docs-hint">Each closed quarter becomes a backup automatically. Download CSV files or a print-friendly quarterly report. Downloads still work when the shop is read-only.</p>
         <div class="docs-toolbar">
           <div class="field">
             <label for="docs-year">Year</label>
@@ -5037,9 +5037,9 @@
           <p class="ph-sub" id="docs-count" style="margin:0"></p>
         </div>
         <section class="panel" aria-labelledby="docs-list-h">
-          <div class="panel-head"><div><h2 id="docs-list-h">Monthly backups</h2><p class="ph-sub">Newest first · created when each month closes</p></div></div>
+          <div class="panel-head"><div><h2 id="docs-list-h">Quarterly backups</h2><p class="ph-sub">Newest first · created when each quarter closes</p></div></div>
           <div class="docs-list" id="docs-list"></div>
-          <div class="empty" id="docs-empty" hidden><strong>No months to export yet</strong>Months appear here once the shop has recorded sales or expenses.</div>
+          <div class="empty" id="docs-empty" hidden><strong>No quarterly backups yet</strong>Backups appear when a quarter has recorded sales or expenses.</div>
         </section>
       </section>
 
@@ -5070,7 +5070,7 @@
               <tr><td>Products (edit)</td><td>✓</td><td>✓</td><td>—</td></tr>
               <tr><td>Expenses &amp; Finances</td><td>✓</td><td>✓</td><td>—</td></tr>
               <tr><td>Categories / Staff / Shop</td><td>✓</td><td>Limited</td><td>—</td></tr>
-              <tr><td>Documents (monthly exports)</td><td>✓</td><td>✓</td><td>—</td></tr>
+              <tr><td>Documents (quarterly backups)</td><td>✓</td><td>✓</td><td>—</td></tr>
               <tr><td>Cancel order</td><td>✓</td><td>✓</td><td>—</td></tr>
               <tr><td>Subscription &amp; billing</td><td>✓</td><td>—</td><td>—</td></tr>
             </tbody>
@@ -11210,25 +11210,12 @@
     return rows;
   }
   var docsYearFilter = 'all';
-  var MON_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  function fmtMonthLabel(ym) {
-    var p = String(ym || '').split('-');
-    if (p.length < 2) return ym;
-    return (MON[+p[1] - 1] || p[1]) + ' ' + p[0];
-  }
-  function fmtMonthFull(ym) {
-    var p = String(ym || '').split('-');
-    if (p.length < 2) return ym;
-    return (MON_FULL[+p[1] - 1] || p[1]) + ' ' + p[0];
-  }
-  function monthBackupCreatedOn(ym) {
-    var p = String(ym || '').split('-');
-    if (p.length < 2) return '';
-    return ymd(new Date(+p[0], +p[1], 1));
-  }
-  function isCurrentDocMonth(ym) {
-    return ym === todayStr().slice(0, 7);
-  }
+  var Q_RANGE = [
+    { q: 1, fromM: 0, toM: 2, label: 'Jan–Mar' },
+    { q: 2, fromM: 3, toM: 5, label: 'Apr–Jun' },
+    { q: 3, fromM: 6, toM: 8, label: 'Jul–Sep' },
+    { q: 4, fromM: 9, toM: 11, label: 'Oct–Dec' }
+  ];
   function shopSlug() {
     return String((current && current.business) || 'shop').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'shop';
   }
@@ -11248,23 +11235,53 @@
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
   }
-  function monthBounds(ym) {
-    return { from: ym + '-01', to: monthEnd(ym) };
+  function parseQuarterKey(key) {
+    var m = /^(\d{4})-Q([1-4])$/.exec(String(key || ''));
+    if (!m) return null;
+    return { year: +m[1], q: +m[2], key: m[1] + '-Q' + m[2] };
   }
-  function listDocMonths() {
+  function quarterOfDay(day) {
+    if (!day || day.length < 7) return '';
+    var y = +day.slice(0, 4), mo = +day.slice(5, 7);
+    if (!y || !mo) return '';
+    var q = mo <= 3 ? 1 : mo <= 6 ? 2 : mo <= 9 ? 3 : 4;
+    return y + '-Q' + q;
+  }
+  function quarterMeta(key) {
+    var p = parseQuarterKey(key);
+    if (!p) return null;
+    var info = Q_RANGE[p.q - 1];
+    var from = ymd(new Date(p.year, info.fromM, 1));
+    var to = ymd(new Date(p.year, info.toM + 1, 0));
+    var createdOn = ymd(new Date(p.year, info.toM + 1, 1));
+    var rangeLabel = info.label + ' ' + p.year + ' (Q' + p.q + ')';
+    return { key: p.key, year: p.year, q: p.q, from: from, to: to, createdOn: createdOn, rangeLabel: rangeLabel };
+  }
+  function currentQuarterKey() {
+    return quarterOfDay(todayStr());
+  }
+  function isCurrentQuarter(key) {
+    return key === currentQuarterKey();
+  }
+  function listDocQuarters() {
     var map = {};
     function mark(day) {
-      if (!day || day.length < 7) return;
-      var ym = day.slice(0, 7);
-      map[ym] = true;
+      var k = quarterOfDay(day);
+      if (k) map[k] = true;
     }
     ((data && data.orders) || []).forEach(function (o) { mark(dayOf(o.createdAt)); });
     ((data && data.expenses) || []).forEach(function (e) { mark(e.date); });
-    return Object.keys(map).sort().reverse();
+    return Object.keys(map).sort(function (a, b) {
+      var pa = parseQuarterKey(a), pb = parseQuarterKey(b);
+      if (!pa || !pb) return 0;
+      if (pa.year !== pb.year) return pb.year - pa.year;
+      return pb.q - pa.q;
+    });
   }
-  function monthExportBundle(ym) {
-    var b = monthBounds(ym);
-    var S = repStats(b.from, b.to);
+  function quarterExportBundle(key) {
+    var meta = quarterMeta(key);
+    if (!meta) return null;
+    var S = repStats(meta.from, meta.to);
     var stockValue = round2(((data && data.products) || []).reduce(function (sum, p) {
       var q = Number(p.stock) || 0, c = p.cost == null || p.cost === '' ? 0 : Number(p.cost) || 0;
       return sum + q * c;
@@ -11290,16 +11307,16 @@
         prodRows.push([p.name || '', p.code || '', p.category || '', q, round2(c), round2(q * c)]);
       });
     return {
-      ym: ym, from: b.from, to: b.to, stats: S, stockValue: stockValue,
+      key: meta.key, meta: meta, from: meta.from, to: meta.to, stats: S, stockValue: stockValue,
       salesRows: salesRows, expRows: expRows, prodRows: prodRows,
       net: round2((S.sales || 0) - (S.exp || 0))
     };
   }
-  function combinedMonthCsv(bundle) {
+  function combinedQuarterCsv(bundle) {
     var lines = [];
-    lines.push('TrackBook monthly export');
+    lines.push('TrackBook quarterly backup');
     lines.push('Shop,' + csvEscape((current && current.business) || ''));
-    lines.push('Month,' + csvEscape(fmtMonthLabel(bundle.ym)));
+    lines.push('Quarter,' + csvEscape(bundle.meta.rangeLabel));
     lines.push('Range,' + csvEscape(bundle.from + ' to ' + bundle.to));
     lines.push('Orders,' + (bundle.stats.count || 0));
     lines.push('Sales,' + (bundle.stats.sales || 0));
@@ -11318,35 +11335,32 @@
     lines.push(csvRows(bundle.prodRows));
     return lines.join('\n');
   }
-  function downloadMonthCsv(ym) {
-    var bundle = monthExportBundle(ym);
-    downloadTextBlob(combinedMonthCsv(bundle), 'TrackBook_' + shopSlug() + '_' + ym + '_export.csv');
-    toast('CSV downloaded for ' + fmtMonthLabel(ym) + '.');
-  }
-  function downloadMonthAll(ym) {
-    var bundle = monthExportBundle(ym);
-    var base = 'TrackBook_' + shopSlug() + '_' + ym;
+  function downloadQuarterBackup(key) {
+    var bundle = quarterExportBundle(key);
+    if (!bundle) return toast('Could not build that backup.', 'err');
+    var base = 'TrackBook_' + shopSlug() + '_' + key;
     downloadTextBlob(csvRows(bundle.salesRows), base + '_sales.csv');
     setTimeout(function () { downloadTextBlob(csvRows(bundle.expRows), base + '_expenses.csv'); }, 180);
     setTimeout(function () { downloadTextBlob(csvRows(bundle.prodRows), base + '_products.csv'); }, 360);
-    setTimeout(function () { downloadTextBlob(combinedMonthCsv(bundle), base + '_export.csv'); }, 540);
-    toast('Downloading backup for ' + fmtMonthFull(ym) + '.');
+    setTimeout(function () { downloadTextBlob(combinedQuarterCsv(bundle), base + '_backup.csv'); }, 540);
+    toast('Downloading backup for ' + bundle.meta.rangeLabel + '.');
   }
-  function printMonthReport(ym) {
-    var bundle = monthExportBundle(ym);
+  function printQuarterReport(key) {
+    var bundle = quarterExportBundle(key);
+    if (!bundle) return toast('Could not build that report.', 'err');
     var S = bundle.stats;
     var body = '<div class="docs-print">';
-    body += '<h1>' + esc((current && current.business) || 'Shop') + ' — ' + esc(fmtMonthLabel(ym)) + '</h1>';
+    body += '<h1>' + esc((current && current.business) || 'Shop') + ' — ' + esc(bundle.meta.rangeLabel) + '</h1>';
     body += '<p>' + esc(fmtDay(bundle.from)) + ' – ' + esc(fmtDay(bundle.to)) + ' · Generated ' + esc(fmtDay(todayStr())) + '</p>';
     body += '<div class="sum"><span><strong>Orders</strong> ' + S.count + '</span><span><strong>Sales</strong> ' + money(S.sales) + '</span><span><strong>Expenses</strong> ' + money(S.exp) + '</span><span><strong>Net</strong> ' + money(bundle.net) + '</span><span><strong>COGS</strong> ' + money(S.cogs) + '</span><span><strong>Stock value</strong> ' + money(bundle.stockValue) + '</span></div>';
     body += '<h2>Sales / orders</h2><table><thead><tr><th>Order #</th><th>Date</th><th>Status</th><th>Payment</th><th class="r">Total</th></tr></thead><tbody>';
-    if (!(S.orders || []).length && !(S.voided || []).length) body += '<tr><td colspan="5">No orders this month.</td></tr>';
+    if (!(S.orders || []).length && !(S.voided || []).length) body += '<tr><td colspan="5">No orders this quarter.</td></tr>';
     else (S.orders || []).concat(S.voided || []).sort(function (a, c) { return a.createdAt < c.createdAt ? -1 : 1; }).forEach(function (o) {
       body += '<tr><td>' + esc(o.number) + '</td><td>' + esc(dayOf(o.createdAt)) + '</td><td>' + esc(isDone(o) ? 'completed' : (o.status || 'cancelled')) + '</td><td>' + esc(o.payment || '') + '</td><td class="r">' + money(o.total) + '</td></tr>';
     });
     body += '</tbody></table>';
     body += '<h2>Expenses</h2><table><thead><tr><th>Date</th><th>Category</th><th>Note</th><th class="r">Amount</th></tr></thead><tbody>';
-    if (!(S.exps || []).length) body += '<tr><td colspan="4">No expenses this month.</td></tr>';
+    if (!(S.exps || []).length) body += '<tr><td colspan="4">No expenses this quarter.</td></tr>';
     else (S.exps || []).forEach(function (e) {
       body += '<tr><td>' + esc(e.date) + '</td><td>' + esc(e.category || '') + '</td><td>' + esc(e.note || '') + '</td><td class="r">' + money(e.amount) + '</td></tr>';
     });
@@ -11370,10 +11384,10 @@
   }
   function renderDocuments() {
     ensureShopExtras();
-    var months = listDocMonths();
+    var quarters = listDocQuarters();
     var years = [];
-    months.forEach(function (ym) {
-      var y = ym.slice(0, 4);
+    quarters.forEach(function (key) {
+      var y = String(parseQuarterKey(key).year);
       if (years.indexOf(y) === -1) years.push(y);
     });
     var sel = $('#docs-year');
@@ -11385,32 +11399,33 @@
       if (docsYearFilter !== 'all' && years.indexOf(docsYearFilter) === -1) docsYearFilter = 'all';
       sel.value = docsYearFilter;
     }
-    var filtered = months.filter(function (ym) { return docsYearFilter === 'all' || ym.slice(0, 4) === docsYearFilter; });
+    var filtered = quarters.filter(function (key) {
+      return docsYearFilter === 'all' || String(parseQuarterKey(key).year) === docsYearFilter;
+    });
     var host = $('#docs-list'), empty = $('#docs-empty'), count = $('#docs-count');
-    if (count) count.textContent = filtered.length ? (filtered.length + ' month' + (filtered.length === 1 ? '' : 's')) : '';
+    if (count) count.textContent = filtered.length ? (filtered.length + ' quarter' + (filtered.length === 1 ? '' : 's')) : '';
     if (!host) return;
-    host.innerHTML = filtered.map(function (ym) {
-      var b = monthBounds(ym), S = repStats(b.from, b.to);
+    host.innerHTML = filtered.map(function (key) {
+      var meta = quarterMeta(key);
+      var S = repStats(meta.from, meta.to);
       var net = round2((S.sales || 0) - (S.exp || 0));
-      var createdOn = monthBackupCreatedOn(ym);
-      var inProgress = isCurrentDocMonth(ym);
-      var title = inProgress ? fmtMonthFull(ym) : ('Backup · ' + fmtMonthFull(ym));
+      var inProgress = isCurrentQuarter(key);
+      var title = inProgress ? meta.rangeLabel : ('Backup · ' + meta.rangeLabel);
       var createdLine = inProgress
-        ? ('In progress, backup on ' + fmtDay(createdOn))
-        : ('Created ' + fmtDay(createdOn));
-      return '<article class="docs-card" data-doc-month="' + esc(ym) + '">' +
+        ? ('In progress, backup on ' + fmtDay(meta.createdOn))
+        : ('Created ' + fmtDay(meta.createdOn));
+      return '<article class="docs-card" data-doc-quarter="' + esc(key) + '">' +
         '<div><div class="nm">' + esc(title) + '</div>' +
         '<div class="created' + (inProgress ? ' is-progress' : '') + '">' + esc(createdLine) + '</div>' +
         '<div class="meta"><span><strong>' + S.count + '</strong> orders</span><span>Sales <strong>' + money(S.sales) + '</strong></span><span>Expenses <strong>' + money(S.exp) + '</strong></span><span>Net <strong>' + money(net) + '</strong></span></div></div>' +
         '<div class="acts">' +
-        '<button class="btn btn-outline btn-sm" type="button" data-doc-csv="' + esc(ym) + '">CSV</button>' +
-        '<button class="btn btn-outline btn-sm" type="button" data-doc-print="' + esc(ym) + '">Print report</button>' +
-        '<button class="btn btn-primary btn-sm" type="button" data-doc-all="' + esc(ym) + '">Download backup</button>' +
+        '<button class="btn btn-outline btn-sm" type="button" data-doc-print="' + esc(key) + '">Print report</button>' +
+        '<button class="btn btn-primary btn-sm" type="button" data-doc-backup="' + esc(key) + '">Download backup</button>' +
         '</div></article>';
     }).join('');
     if (empty) {
       empty.hidden = filtered.length > 0;
-      if (!filtered.length) empty.innerHTML = '<strong>No monthly backups yet</strong>Backups appear when a month has recorded sales or expenses.';
+      if (!filtered.length) empty.innerHTML = '<strong>No quarterly backups yet</strong>Backups appear when a quarter has recorded sales or expenses.';
     }
   }
   if ($('#docs-year')) $('#docs-year').addEventListener('change', function () {
@@ -11418,12 +11433,10 @@
     renderDocuments();
   });
   document.addEventListener('click', function (e) {
-    var csvBtn = e.target.closest('[data-doc-csv]');
-    if (csvBtn) { downloadMonthCsv(csvBtn.getAttribute('data-doc-csv')); return; }
     var printBtn = e.target.closest('[data-doc-print]');
-    if (printBtn) { printMonthReport(printBtn.getAttribute('data-doc-print')); return; }
-    var allBtn = e.target.closest('[data-doc-all]');
-    if (allBtn) { downloadMonthAll(allBtn.getAttribute('data-doc-all')); return; }
+    if (printBtn) { printQuarterReport(printBtn.getAttribute('data-doc-print')); return; }
+    var backupBtn = e.target.closest('[data-doc-backup]');
+    if (backupBtn) { downloadQuarterBackup(backupBtn.getAttribute('data-doc-backup')); return; }
   });
 
   function prodCatsSorted() { return (data.productCategories || []).slice().sort(function (a, b) { return a.order - b.order || a.name.localeCompare(b.name); }); }

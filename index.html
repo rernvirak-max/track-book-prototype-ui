@@ -4413,8 +4413,6 @@
   .pub-faq .pub-faq-list details{display:none}
   .pub-nav{position:sticky; top:0}
   .pub-progress{z-index:3}
-  #pub-tour .mini-pos{min-height:280px}
-
   .pub-band--soft{
     background:
       radial-gradient(900px 420px at 12% -10%, rgba(24,180,240,.12), transparent 55%),
@@ -4427,7 +4425,6 @@
       radial-gradient(700px 380px at 92% 0%, rgba(10,99,224,.12), transparent 50%),
       linear-gradient(180deg,#0b1220 0%, #10182a 55%, #0e1626 100%);
   }
-  .pub-tour-stage{min-height:380px}
   .pub-foot-contact:empty{display:none}
   .pub-progress{
     position:absolute; left:0; right:0; bottom:-1px; height:2px; background:transparent; pointer-events:none; overflow:hidden;
@@ -4540,19 +4537,51 @@
   html[data-theme="dark"] .pub-tour-tabs button{color:#94a3b8}
   .pub-tour-tabs button[aria-selected="true"]{background:#0a63e0; color:#fff}
   .pub-tour-tabs button:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(10,99,224,.25)}
-  .pub-tour-stage{position:relative; min-height:320px}
+  .pub-tour-stage{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-items:start;
+    position:relative;
+    min-height:0;
+  }
   .pub-tour-panel{
-    position:absolute; inset:0; opacity:0; visibility:hidden; transform:translateY(10px);
+    grid-area:1/1;
+    position:relative;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(10px);
     transition:opacity .35s ease, transform .35s ease, visibility 0s linear .35s;
     pointer-events:none;
+    z-index:0;
+    /* Collapse inactive panels so only the active one sizes the stage */
+    max-height:0;
+    overflow:hidden;
+    margin:0;
   }
   .pub-tour-panel.is-on{
-    opacity:1; visibility:visible; transform:none; pointer-events:auto;
+    max-height:none;
+    overflow:visible;
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    pointer-events:auto;
+    z-index:1;
     transition:opacity .35s ease, transform .35s ease, visibility 0s;
   }
   @media (prefers-reduced-motion:reduce){
     .pub-tour-panel{transition:none; transform:none}
   }
+  /* Tour Sell preview: stack earlier so ~600px never clips the cart */
+  @media (max-width:720px){
+    #pub-tour .mini-pos{grid-template-columns:1fr; min-height:0}
+    #pub-tour .mini-pos-left{border-right:0; border-bottom:1px solid #e6ebf2}
+    html[data-theme="dark"] #pub-tour .mini-pos-left{border-bottom-color:#243149}
+  }
+  #pub-tour .tour-frame,
+  #pub-tour .tour-cap{max-width:100%}
   .tour-frame{border:1px solid #e6ebf2; border-radius:16px; background:#fff; overflow:hidden}
   html[data-theme="dark"] .tour-frame{background:#121a2c; border-color:#243149}
   .tour-cap{margin:12px 0 0; font-size:13px; color:#64748b; line-height:1.45}
@@ -13724,6 +13753,19 @@
     root._pubTourBound = true;
     var tabs = $$('#pub-tour [data-tour]');
     var panels = $$('#pub-tour [data-tour-panel]');
+    var stage = root.querySelector('.pub-tour-stage');
+    function sizeTourStage() {
+      if (!stage) return;
+      // Prefer natural CSS grid sizing; clear any leftover inline height from older builds
+      stage.style.minHeight = '';
+      stage.style.height = '';
+      var onPanel = root.querySelector('.pub-tour-panel.is-on');
+      if (!onPanel) return;
+      // Force a layout pass so collapsed inactive panels don't leave a stale height
+      void stage.offsetHeight;
+      var h = Math.ceil(onPanel.getBoundingClientRect().height || onPanel.scrollHeight || 0);
+      if (h > 0) stage.style.minHeight = h + 'px';
+    }
     function show(id) {
       tabs.forEach(function (t) {
         var on = t.getAttribute('data-tour') === id;
@@ -13735,18 +13777,23 @@
         p.classList.toggle('is-on', on);
         p.setAttribute('aria-hidden', String(!on));
       });
-      var stage = root.querySelector('.pub-tour-stage');
-      var onPanel = root.querySelector('.pub-tour-panel.is-on');
-      if (stage && onPanel) {
-        var h = onPanel.scrollHeight || onPanel.offsetHeight || 360;
-        stage.style.minHeight = Math.max(340, h) + 'px';
-      }
+      requestAnimationFrame(function () {
+        sizeTourStage();
+        requestAnimationFrame(sizeTourStage);
+      });
     }
     root.addEventListener('click', function (e) {
       var tab = e.target.closest('[data-tour]');
       if (!tab || !root.contains(tab)) return;
       show(tab.getAttribute('data-tour'));
     });
+    window.addEventListener('resize', function () {
+      sizeTourStage();
+    });
+    if (typeof ResizeObserver !== 'undefined' && stage) {
+      var ro = new ResizeObserver(function () { sizeTourStage(); });
+      panels.forEach(function (p) { ro.observe(p); });
+    }
     show('sell');
   }
   function bindPubFaq() {

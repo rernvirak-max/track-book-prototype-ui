@@ -3727,21 +3727,236 @@
   .pub-day-step p{margin:0; color:#64748b; font-size:14.5px; line-height:1.5; max-width:52ch}
   html[data-theme="dark"] .pub-day-step p{color:#94a3b8}
 
-  /* Feature groups — plain list by job */
-  .pub-jobs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 40px}
-  @media (max-width:760px){.pub-jobs{grid-template-columns:1fr; gap:24px}}
-  .pub-job h3{
-    margin:0 0 12px; padding-bottom:10px; border-bottom:1px solid #e6ebf2;
-    font-size:15px; font-weight:800; letter-spacing:.02em; text-transform:uppercase; color:#0a63e0;
+  /* What you get — interactive showcases */
+  .pub-show{margin-top:36px}
+  .pub-show + .pub-show{margin-top:48px}
+  .pub-show-head{display:flex; align-items:baseline; gap:14px; margin-bottom:18px}
+  .pub-show-num{font-size:28px; font-weight:800; letter-spacing:-.04em; color:#0a63e0; line-height:1}
+  html[data-theme="dark"] .pub-show-num{color:#18b4f0}
+  .pub-show-head h3{margin:0; font-size:20px; font-weight:800; letter-spacing:-.02em; color:#0b1f5c}
+  html[data-theme="dark"] .pub-show-head h3{color:#eef3ff}
+  .pub-show-grid{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:28px; align-items:stretch;
   }
-  html[data-theme="dark"] .pub-job h3{border-bottom-color:#243149; color:#18b4f0}
-  .pub-job ul{margin:0; padding:0; list-style:none; display:grid; gap:12px}
-  .pub-job li{font-size:14.5px; line-height:1.45; color:#334155; padding-left:0}
-  html[data-theme="dark"] .pub-job li{color:#cbd5e1}
-  .pub-job li strong{display:block; font-size:15px; font-weight:750; color:#0b1f5c; margin-bottom:2px}
-  html[data-theme="dark"] .pub-job li strong{color:#eef3ff}
+  @media (max-width:860px){.pub-show-grid{grid-template-columns:1fr; gap:16px}}
 
-  /* Split with real UI crop */
+  .pub-feat-list{display:flex; flex-direction:column; gap:6px; margin:0; padding:0; list-style:none}
+  .pub-feat-btn{
+    display:grid; grid-template-columns:36px minmax(0,1fr); gap:12px; align-items:start;
+    width:100%; text-align:left; cursor:pointer;
+    padding:12px 14px; border-radius:12px; border:1px solid transparent;
+    background:transparent; color:inherit; font:inherit;
+    transition:background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .pub-feat-btn:hover{background:rgba(10,99,224,.04); border-color:#e6ebf2}
+  .pub-feat-btn:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(10,99,224,.22); border-color:#0a63e0}
+  .pub-feat-btn[aria-pressed="true"], .pub-feat-btn[aria-selected="true"]{
+    background:#fff; border-color:#e6ebf2; box-shadow:0 1px 0 #e6ebf2;
+  }
+  html[data-theme="dark"] .pub-feat-btn:hover{background:rgba(10,99,224,.1); border-color:#243149}
+  html[data-theme="dark"] .pub-feat-btn[aria-pressed="true"],
+  html[data-theme="dark"] .pub-feat-btn[aria-selected="true"]{
+    background:#152038; border-color:#243149; box-shadow:none;
+  }
+  .pub-feat-ico{
+    width:36px; height:36px; border-radius:10px; display:grid; place-items:center;
+    color:#0a63e0; background:#eef5ff; border:1px solid #e6ebf2; flex:none;
+  }
+  html[data-theme="dark"] .pub-feat-ico{background:rgba(10,99,224,.16); border-color:#243149; color:#8ec2ff}
+  .pub-feat-ico svg{width:18px; height:18px; display:block}
+  .pub-feat-btn .ft{min-width:0}
+  .pub-feat-btn .ft strong{
+    display:block; font-size:15px; font-weight:750; color:#0b1f5c; margin-bottom:2px;
+  }
+  html[data-theme="dark"] .pub-feat-btn .ft strong{color:#eef3ff}
+  .pub-feat-btn .ft span{display:block; font-size:13.5px; line-height:1.45; color:#64748b}
+  html[data-theme="dark"] .pub-feat-btn .ft span{color:#94a3b8}
+  .pub-feat-btn .accent{
+    display:block; width:18px; height:2px; border-radius:2px; background:#18b4f0;
+    margin-top:8px; opacity:.35; transition:opacity .2s ease, width .25s ease;
+  }
+  .pub-feat-btn[aria-selected="true"] .accent,
+  .pub-feat-btn[aria-pressed="true"] .accent{opacity:1; width:28px}
+
+  .pub-vig-wrap{min-width:0}
+  .pub-vig-frame{
+    border:1px solid #e6ebf2; border-radius:14px; background:#fff; overflow:hidden;
+    box-shadow:0 12px 28px -20px rgba(15,58,95,.35); min-height:300px;
+    display:flex; flex-direction:column;
+  }
+  html[data-theme="dark"] .pub-vig-frame{
+    background:#121a2c; border-color:#243149;
+    box-shadow:0 12px 28px -18px rgba(0,0,0,.55);
+  }
+  .pub-vig-bar{
+    display:flex; align-items:center; gap:8px; padding:9px 12px;
+    border-bottom:1px solid #e6ebf2; background:#f8fafc;
+    font-size:12px; font-weight:700; color:#64748b; flex:none;
+  }
+  html[data-theme="dark"] .pub-vig-bar{background:#152038; border-bottom-color:#243149; color:#94a3b8}
+  .pub-vig-bar .dot{width:8px; height:8px; border-radius:50%; background:#cbd5e1}
+  .pub-vig-bar .ttl{margin-left:4px; color:#0b1f5c}
+  html[data-theme="dark"] .pub-vig-bar .ttl{color:#e2e8f0}
+  .pub-vig-stage{position:relative; flex:1; min-height:260px; background:#f7f9fc}
+  html[data-theme="dark"] .pub-vig-stage{background:#0e1016}
+  .pub-vig-panel{
+    position:absolute; inset:0; padding:14px; opacity:0; visibility:hidden;
+    transform:translateY(8px); pointer-events:none;
+    transition:opacity .35s ease, transform .35s ease, visibility 0s linear .35s;
+  }
+  .pub-vig-panel.is-on{
+    opacity:1; visibility:visible; transform:none; pointer-events:auto;
+    transition:opacity .35s ease, transform .35s ease, visibility 0s;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .pub-feat-btn,.pub-feat-btn .accent,.pub-vig-panel{transition:none !important}
+    .pub-vig-panel{transform:none}
+    .pub-show .stagger > *{opacity:1 !important; transform:none !important; transition:none !important}
+  }
+  .pub-show.pub-reveal .stagger > *{
+    opacity:0; transform:translateY(12px);
+    transition:opacity .45s ease, transform .45s ease;
+  }
+  .pub-show.pub-reveal.is-in .stagger > *:nth-child(1){transition-delay:.04s}
+  .pub-show.pub-reveal.is-in .stagger > *:nth-child(2){transition-delay:.1s}
+  .pub-show.pub-reveal.is-in .stagger > *:nth-child(3){transition-delay:.16s}
+  .pub-show.pub-reveal.is-in .stagger > *{opacity:1; transform:none}
+
+  /* Vignette: POS */
+  .vig-pos{display:grid; grid-template-columns:1.1fr .9fr; gap:10px; height:100%}
+  @media (max-width:520px){.vig-pos{grid-template-columns:1fr}}
+  .vig-pos-prods{display:grid; grid-template-columns:1fr 1fr; gap:8px; align-content:start}
+  .vig-tile{background:#fff; border:1px solid #e6ebf2; border-radius:10px; padding:10px}
+  html[data-theme="dark"] .vig-tile{background:#171920; border-color:#243149}
+  .vig-tile .nm{display:block; font-size:12.5px; font-weight:700; color:#0b1f5c}
+  html[data-theme="dark"] .vig-tile .nm{color:#eef3ff}
+  .vig-tile .pr{display:block; margin-top:4px; font-size:12px; font-weight:750; color:#0a63e0}
+  .vig-tile .st{display:block; margin-top:2px; font-size:10.5px; color:#64748b}
+  .vig-cart{background:#fff; border:1px solid #e6ebf2; border-radius:10px; padding:12px; display:flex; flex-direction:column}
+  html[data-theme="dark"] .vig-cart{background:#171920; border-color:#243149}
+  .vig-cart h4{margin:0 0 8px; font-size:12px; font-weight:750; color:#0b1f5c}
+  html[data-theme="dark"] .vig-cart h4{color:#eef3ff}
+  .vig-cline{display:flex; justify-content:space-between; gap:8px; font-size:12px; padding:5px 0; border-bottom:1px solid #eef2f7; color:#334155}
+  html[data-theme="dark"] .vig-cline{border-bottom-color:#243149; color:#cbd5e1}
+  .vig-cline strong{font-variant-numeric:tabular-nums; color:#0b1f5c}
+  html[data-theme="dark"] .vig-cline strong{color:#eef3ff}
+  .vig-cart .tot{margin-top:auto; padding-top:8px; font-size:13px; font-weight:800; display:flex; justify-content:space-between; color:#0b1f5c}
+  html[data-theme="dark"] .vig-cart .tot{color:#eef3ff}
+
+  /* Vignette: cash */
+  .vig-cash{background:#fff; border:1px solid #e6ebf2; border-radius:10px; padding:16px; height:100%; box-sizing:border-box}
+  html[data-theme="dark"] .vig-cash{background:#171920; border-color:#243149}
+  .vig-cash .row{display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid #eef2f7; font-size:13.5px}
+  html[data-theme="dark"] .vig-cash .row{border-bottom-color:#243149}
+  .vig-cash .row span{color:#64748b}
+  .vig-cash .row strong{font-variant-numeric:tabular-nums; color:#0b1f5c; font-weight:750}
+  html[data-theme="dark"] .vig-cash .row strong{color:#eef3ff}
+  .vig-cash .chg{margin-top:14px; padding:12px; border-radius:10px; background:#eef5ff; border:1px solid #e6ebf2}
+  html[data-theme="dark"] .vig-cash .chg{background:rgba(10,99,224,.16); border-color:#243149}
+  .vig-cash .chg .lab{font-size:11px; font-weight:750; letter-spacing:.04em; text-transform:uppercase; color:#64748b}
+  .vig-cash .chg .big{margin-top:4px; font-size:26px; font-weight:800; letter-spacing:-.02em; color:#0a63e0; font-variant-numeric:tabular-nums}
+  html[data-theme="dark"] .vig-cash .chg .big{color:#8ec2ff}
+  .vig-cash .chg .sub{margin-top:2px; font-size:12px; color:#64748b}
+
+  /* Vignette: receipt print */
+  .vig-receipt-wrap{display:flex; justify-content:center; align-items:flex-start; height:100%}
+  .vig-receipt{
+    width:min(220px,100%); background:#fff; border:1px solid #e6ebf2; border-radius:6px;
+    padding:14px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11px; color:#0b1f5c; box-shadow:0 8px 20px -14px rgba(15,58,95,.35);
+  }
+  html[data-theme="dark"] .vig-receipt{background:#1a2030; border-color:#243149; color:#e2e8f0}
+  .vig-receipt .shop{text-align:center; font-weight:800; font-size:12px; margin-bottom:2px}
+  .vig-receipt .meta{text-align:center; color:#64748b; margin-bottom:10px; font-size:10px}
+  .vig-receipt .line{display:flex; justify-content:space-between; gap:8px; padding:2px 0;
+    opacity:0; transform:translateY(4px);
+  }
+  .vig-receipt.is-print .line, .vig-receipt.is-done .line{opacity:1; transform:none}
+  .vig-receipt.is-print .line:nth-child(1){transition:opacity .25s ease .05s, transform .25s ease .05s}
+  .vig-receipt.is-print .line:nth-child(2){transition:opacity .25s ease .2s, transform .25s ease .2s}
+  .vig-receipt.is-print .line:nth-child(3){transition:opacity .25s ease .35s, transform .25s ease .35s}
+  .vig-receipt.is-print .line:nth-child(4){transition:opacity .25s ease .5s, transform .25s ease .5s}
+  .vig-receipt.is-print .line:nth-child(5){transition:opacity .25s ease .65s, transform .25s ease .65s}
+  .vig-receipt.is-print .line:nth-child(6){transition:opacity .25s ease .8s, transform .25s ease .8s}
+  .vig-receipt.is-print .line:nth-child(7){transition:opacity .25s ease .95s, transform .25s ease .95s}
+  .vig-receipt.is-print .line:nth-child(8){transition:opacity .25s ease 1.1s, transform .25s ease 1.1s}
+  .vig-receipt .rule{border-top:1px dashed #cbd5e1; margin:8px 0}
+  html[data-theme="dark"] .vig-receipt .rule{border-top-color:#3a4150}
+  .vig-receipt .tot{font-weight:800}
+  @media (prefers-reduced-motion:reduce){
+    .vig-receipt .line{opacity:1; transform:none; transition:none !important}
+  }
+
+  /* Vignette: stock */
+  .vig-stock{display:grid; gap:8px}
+  .vig-stock-row{
+    background:#fff; border:1px solid #e6ebf2; border-radius:10px; padding:12px;
+  }
+  html[data-theme="dark"] .vig-stock-row{background:#171920; border-color:#243149}
+  .vig-stock-row .top{display:flex; justify-content:space-between; gap:10px; margin-bottom:8px}
+  .vig-stock-row .nm{font-size:13px; font-weight:750; color:#0b1f5c}
+  html[data-theme="dark"] .vig-stock-row .nm{color:#eef3ff}
+  .vig-stock-row .qty{font-size:12px; font-weight:700; color:#64748b; font-variant-numeric:tabular-nums}
+  .vig-stock-row .qty.low{color:#c81e1e}
+  html[data-theme="dark"] .vig-stock-row .qty.low{color:#F87171}
+  .vig-bar-track{height:8px; border-radius:999px; background:#eef2f7; overflow:hidden}
+  html[data-theme="dark"] .vig-bar-track{background:#243149}
+  .vig-bar-fill{height:100%; width:0; border-radius:999px; background:#0a63e0; transition:width .7s ease}
+  .vig-bar-fill.warn{background:#d97706}
+  .vig-bar-fill.bad{background:#c81e1e}
+  .vig-stock-row.is-anim .vig-bar-fill{width:var(--fill, 50%)}
+  @media (prefers-reduced-motion:reduce){
+    .vig-bar-fill{transition:none; width:var(--fill, 50%) !important}
+  }
+
+  /* Vignette: finances chart */
+  .vig-fin{height:100%; display:flex; flex-direction:column; gap:10px}
+  .vig-fin-leg{display:flex; gap:14px; font-size:11.5px; font-weight:700; color:#64748b}
+  .vig-fin-leg i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px}
+  .vig-fin-leg .s{background:#0a63e0}.vig-fin-leg .e{background:#18b4f0}
+  .vig-fin-chart{
+    flex:1; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px;
+    align-items:end; min-height:160px; background:#fff; border:1px solid #e6ebf2;
+    border-radius:10px; padding:14px 12px 10px;
+  }
+  html[data-theme="dark"] .vig-fin-chart{background:#171920; border-color:#243149}
+  .vig-pair{display:flex; gap:4px; align-items:flex-end; height:100%; justify-content:center}
+  .vig-pair span{
+    width:12px; border-radius:3px 3px 0 0; background:#0a63e0;
+    height:0; transition:height .7s ease;
+  }
+  .vig-pair span.exp{background:#18b4f0}
+  .vig-fin.is-anim .vig-pair span{height:var(--h, 40%)}
+  .vig-fin-days{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; font-size:10.5px; text-align:center; color:#64748b; font-weight:650}
+  @media (prefers-reduced-motion:reduce){
+    .vig-pair span{transition:none; height:var(--h, 40%) !important}
+  }
+
+  /* Vignette: roles */
+  .vig-roles{height:100%; display:flex; flex-direction:column; gap:10px}
+  .vig-role-switch{display:flex; gap:6px}
+  .vig-role-switch button{
+    flex:1; min-height:36px; border-radius:8px; border:1px solid #e6ebf2; background:#fff;
+    font-size:12.5px; font-weight:750; color:#475569; cursor:pointer;
+  }
+  html[data-theme="dark"] .vig-role-switch button{background:#171920; border-color:#243149; color:#94a3b8}
+  .vig-role-switch button.is-on{border-color:#0a63e0; color:#0a63e0; background:#eef5ff}
+  html[data-theme="dark"] .vig-role-switch button.is-on{background:rgba(10,99,224,.18); color:#8ec2ff}
+  .vig-role-switch button:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(10,99,224,.22)}
+  .vig-role-menu{background:#fff; border:1px solid #e6ebf2; border-radius:10px; padding:8px; flex:1}
+  html[data-theme="dark"] .vig-role-menu{background:#171920; border-color:#243149}
+  .vig-role-menu .item{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:9px 10px; border-radius:8px; font-size:13px; font-weight:650; color:#334155;
+  }
+  html[data-theme="dark"] .vig-role-menu .item{color:#cbd5e1}
+  .vig-role-menu .item.off{opacity:.38}
+  .vig-role-menu .item .tag{font-size:10.5px; font-weight:750; color:#64748b}
+  .vig-role-menu .item.off .tag{color:#c81e1e}
+  html[data-theme="dark"] .vig-role-menu .item.off .tag{color:#F87171}
+  .vig-role-note{font-size:12px; color:#64748b; line-height:1.4}
+
+  /* Keep end-of-day split */
   .pub-split{display:grid; grid-template-columns:1fr 1.1fr; gap:36px; align-items:center}
   .pub-split.reverse{grid-template-columns:1.1fr 1fr}
   .pub-split.reverse > :first-child{order:2}
@@ -3753,8 +3968,6 @@
   html[data-theme="dark"] .pub-split h3{color:#eef3ff}
   .pub-split p{margin:0; color:#64748b; font-size:15px; line-height:1.55; max-width:38ch}
   html[data-theme="dark"] .pub-split p{color:#94a3b8}
-
-  /* Mini finances report */
   .mini-fin{padding:14px; background:#f7f9fc}
   html[data-theme="dark"] .mini-fin{background:#0e1016}
   .mini-fin-kpis{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px}
@@ -4404,22 +4617,155 @@
     <section class="pub-sec" id="pub-features">
       <h2 class="pub-reveal">What you get</h2>
       <p class="sec-sub pub-reveal" id="pub-about-text">One place for selling, stock, cash, receipts, and the daily report — made for small shops.</p>
-      <div class="pub-jobs pub-reveal">
-        <div class="pub-job">
+      <div class="pub-show pub-reveal" data-pub-show="counter">
+        <div class="pub-show-head">
+          <span class="pub-show-num">01</span>
           <h3>At the counter</h3>
-          <ul>
-            <li><strong>POS checkout</strong>Fast sales on phone or desktop, with an optional second screen for the customer.</li>
-            <li><strong>USD and KHR cash</strong>Shop exchange rate on the receipt; change calculated for mixed cash.</li>
-            <li><strong>Receipts</strong>Print or download for 58mm, 80mm, or A4 paper.</li>
-          </ul>
         </div>
-        <div class="pub-job">
+        <div class="pub-show-grid">
+          <div class="pub-feat-list stagger" role="tablist" aria-label="At the counter features">
+            <button type="button" class="pub-feat-btn" role="tab" id="feat-pos" data-feat="pos" aria-controls="vig-pos" aria-selected="true" aria-pressed="true">
+              <span class="pub-feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
+              <span class="ft"><strong>POS checkout</strong><span>Fast sales on phone or desktop, with an optional second screen for the customer.</span><span class="accent" aria-hidden="true"></span></span>
+            </button>
+            <button type="button" class="pub-feat-btn" role="tab" id="feat-cash" data-feat="cash" aria-controls="vig-cash" aria-selected="false" aria-pressed="false" tabindex="-1">
+              <span class="pub-feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+              <span class="ft"><strong>USD and KHR cash</strong><span>Shop exchange rate on the receipt; change calculated for mixed cash.</span><span class="accent" aria-hidden="true"></span></span>
+            </button>
+            <button type="button" class="pub-feat-btn" role="tab" id="feat-receipt" data-feat="receipt" aria-controls="vig-receipt" aria-selected="false" aria-pressed="false" tabindex="-1">
+              <span class="pub-feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
+              <span class="ft"><strong>Receipts</strong><span>Print or download for 58mm, 80mm, or A4 paper.</span><span class="accent" aria-hidden="true"></span></span>
+            </button>
+          </div>
+          <div class="pub-vig-wrap">
+            <div class="pub-vig-frame">
+              <div class="pub-vig-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ttl" data-vig-title>Sell · TrackBook</span></div>
+              <div class="pub-vig-stage">
+                <div class="pub-vig-panel is-on" id="vig-pos" role="tabpanel" aria-labelledby="feat-pos" data-panel="pos">
+                  <div class="vig-pos" aria-hidden="true">
+                    <div class="vig-pos-prods">
+                      <div class="vig-tile"><span class="nm">Cotton T-shirt</span><span class="pr">$6.50</span><span class="st">24 left</span></div>
+                      <div class="vig-tile"><span class="nm">Linen Shirt</span><span class="pr">$14.00</span><span class="st">9 left</span></div>
+                      <div class="vig-tile"><span class="nm">Canvas Tote Bag</span><span class="pr">$5.00</span><span class="st">15 left</span></div>
+                      <div class="vig-tile"><span class="nm">Lip Tint</span><span class="pr">$4.50</span><span class="st">20 left</span></div>
+                    </div>
+                    <div class="vig-cart">
+                      <h4>Cart · 2 items</h4>
+                      <div class="vig-cline"><span>Cotton T-shirt ×1</span><strong>$6.50</strong></div>
+                      <div class="vig-cline"><span>Lip Tint ×1</span><strong>$4.50</strong></div>
+                      <div class="tot"><span>Total</span><span>$11.00</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pub-vig-panel" id="vig-cash" role="tabpanel" aria-labelledby="feat-cash" data-panel="cash">
+                  <div class="vig-cash" aria-hidden="true">
+                    <div class="row"><span>Order total</span><strong>$11.00</strong></div>
+                    <div class="row"><span>Shop rate</span><strong>៛4,080 / $1</strong></div>
+                    <div class="row"><span>Cash received</span><strong>$20.00</strong></div>
+                    <div class="chg">
+                      <div class="lab">Change due</div>
+                      <div class="big" data-count-usd data-to="9">$0.00</div>
+                      <div class="sub">≈ <span data-count-khr data-to="36720">៛0</span> at today’s rate</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pub-vig-panel" id="vig-receipt" role="tabpanel" aria-labelledby="feat-receipt" data-panel="receipt">
+                  <div class="vig-receipt-wrap">
+                    <div class="vig-receipt" data-receipt aria-hidden="true">
+                      <div class="shop">Demo Shop</div>
+                      <div class="meta">80mm · Order #1042</div>
+                      <div class="line"><span>Cotton T-shirt</span><span>$6.50</span></div>
+                      <div class="line"><span>Lip Tint</span><span>$4.50</span></div>
+                      <div class="rule line"></div>
+                      <div class="line tot"><span>Total</span><span>$11.00</span></div>
+                      <div class="line"><span>Cash</span><span>$20.00</span></div>
+                      <div class="line"><span>Change</span><span>$9.00</span></div>
+                      <div class="line"><span>KHR @ 4,080</span><span>៛44,880</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-show pub-reveal" data-pub-show="back">
+        <div class="pub-show-head">
+          <span class="pub-show-num">02</span>
           <h3>In the back</h3>
-          <ul>
-            <li><strong>Stock</strong>Products, categories, stock levels, and stock value.</li>
-            <li><strong>Expenses &amp; finances</strong>Spend, COGS, and estimated profit by day, week, month, or custom range.</li>
-            <li><strong>Staff roles</strong>Owner, Manager, and Cashier — each sees only what they need.</li>
-          </ul>
+        </div>
+        <div class="pub-show-grid">
+          <div class="pub-feat-list stagger" role="tablist" aria-label="In the back features">
+            <button type="button" class="pub-feat-btn" role="tab" id="feat-stock" data-feat="stock" aria-controls="vig-stock" aria-selected="true" aria-pressed="true">
+              <span class="pub-feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></span>
+              <span class="ft"><strong>Stock</strong><span>Products, categories, stock levels, and stock value.</span><span class="accent" aria-hidden="true"></span></span>
+            </button>
+            <button type="button" class="pub-feat-btn" role="tab" id="feat-fin" data-feat="fin" aria-controls="vig-fin" aria-selected="false" aria-pressed="false" tabindex="-1">
+              <span class="pub-feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></span>
+              <span class="ft"><strong>Expenses &amp; finances</strong><span>Spend, COGS, and estimated profit by day, week, month, or custom range.</span><span class="accent" aria-hidden="true"></span></span>
+            </button>
+            <button type="button" class="pub-feat-btn" role="tab" id="feat-roles" data-feat="roles" aria-controls="vig-roles" aria-selected="false" aria-pressed="false" tabindex="-1">
+              <span class="pub-feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 19.5a6.2 6.2 0 0 1 12.4 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.2 19.5a4.4 4.4 0 0 1 6-3.8"/></svg></span>
+              <span class="ft"><strong>Staff roles</strong><span>Owner, Manager, and Cashier — each sees only what they need.</span><span class="accent" aria-hidden="true"></span></span>
+            </button>
+          </div>
+          <div class="pub-vig-wrap">
+            <div class="pub-vig-frame">
+              <div class="pub-vig-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ttl" data-vig-title>Products · Stock</span></div>
+              <div class="pub-vig-stage">
+                <div class="pub-vig-panel is-on" id="vig-stock" role="tabpanel" aria-labelledby="feat-stock" data-panel="stock">
+                  <div class="vig-stock" aria-hidden="true">
+                    <div class="vig-stock-row" data-stock-row>
+                      <div class="top"><span class="nm">Cotton T-shirt</span><span class="qty">24 / low at 5</span></div>
+                      <div class="vig-bar-track"><div class="vig-bar-fill" style="--fill:80%"></div></div>
+                    </div>
+                    <div class="vig-stock-row" data-stock-row>
+                      <div class="top"><span class="nm">Denim Jeans</span><span class="qty low">4 / low at 5</span></div>
+                      <div class="vig-bar-track"><div class="vig-bar-fill warn" style="--fill:32%"></div></div>
+                    </div>
+                    <div class="vig-stock-row" data-stock-row>
+                      <div class="top"><span class="nm">Face Serum 30ml</span><span class="qty low">3 / low at 5</span></div>
+                      <div class="vig-bar-track"><div class="vig-bar-fill bad" style="--fill:24%"></div></div>
+                    </div>
+                    <div class="vig-stock-row" data-stock-row>
+                      <div class="top"><span class="nm">Sunscreen SPF50</span><span class="qty">11 / low at 4</span></div>
+                      <div class="vig-bar-track"><div class="vig-bar-fill" style="--fill:55%"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pub-vig-panel" id="vig-fin" role="tabpanel" aria-labelledby="feat-fin" data-panel="fin">
+                  <div class="vig-fin" aria-hidden="true">
+                    <div class="vig-fin-leg"><span><i class="s"></i>Sales</span><span><i class="e"></i>Expenses</span></div>
+                    <div class="vig-fin-chart">
+                      <div class="vig-pair"><span style="--h:58%"></span><span class="exp" style="--h:28%"></span></div>
+                      <div class="vig-pair"><span style="--h:72%"></span><span class="exp" style="--h:34%"></span></div>
+                      <div class="vig-pair"><span style="--h:48%"></span><span class="exp" style="--h:22%"></span></div>
+                      <div class="vig-pair"><span style="--h:86%"></span><span class="exp" style="--h:40%"></span></div>
+                      <div class="vig-pair"><span style="--h:64%"></span><span class="exp" style="--h:30%"></span></div>
+                    </div>
+                    <div class="vig-fin-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+                  </div>
+                </div>
+                <div class="pub-vig-panel" id="vig-roles" role="tabpanel" aria-labelledby="feat-roles" data-panel="roles">
+                  <div class="vig-roles">
+                    <div class="vig-role-switch" role="group" aria-label="Preview staff role">
+                      <button type="button" class="is-on" data-role-preview="cashier">Cashier</button>
+                      <button type="button" data-role-preview="owner">Owner</button>
+                    </div>
+                    <div class="vig-role-menu" data-role-menu aria-hidden="true">
+                      <div class="item" data-role-item="both"><span>Sell</span><span class="tag">Open</span></div>
+                      <div class="item" data-role-item="both"><span>Orders</span><span class="tag">Open</span></div>
+                      <div class="item" data-role-item="owner"><span>Finances</span><span class="tag">Open</span></div>
+                      <div class="item" data-role-item="owner"><span>Staff &amp; roles</span><span class="tag">Open</span></div>
+                      <div class="item" data-role-item="owner"><span>Subscription</span><span class="tag">Open</span></div>
+                    </div>
+                    <p class="vig-role-note" data-role-note>Cashier can sell and view orders. Finances and staff stay with the owner.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -12186,6 +12532,232 @@
     }
     syncPubFootAccordion();
   }
+  var PUB_FEAT_TITLES = {
+    pos: 'Sell · TrackBook',
+    cash: 'Cash · USD / KHR',
+    receipt: 'Receipt · 80mm',
+    stock: 'Products · Stock',
+    fin: 'Finances · Week',
+    roles: 'Staff · Roles'
+  };
+  function pubReduceMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function animateCount(el, to, prefix, suffix, duration) {
+    if (!el) return;
+    prefix = prefix || ''; suffix = suffix || '';
+    to = Number(to) || 0;
+    if (pubReduceMotion()) {
+      el.textContent = prefix + (prefix === '$' ? to.toFixed(2) : Math.round(to).toLocaleString('en-US')) + suffix;
+      return;
+    }
+    var start = performance.now(), from = 0;
+    function frame(now) {
+      var t = Math.min(1, (now - start) / (duration || 700));
+      var eased = 1 - Math.pow(1 - t, 3);
+      var val = from + (to - from) * eased;
+      if (prefix === '$') el.textContent = prefix + val.toFixed(2) + suffix;
+      else el.textContent = prefix + Math.round(val).toLocaleString('en-US') + suffix;
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  function runPanelAnim(panel) {
+    if (!panel) return;
+    var kind = panel.getAttribute('data-panel');
+    if (kind === 'cash') {
+      var usd = panel.querySelector('[data-count-usd]');
+      var khr = panel.querySelector('[data-count-khr]');
+      if (usd) { usd.textContent = '$0.00'; animateCount(usd, usd.getAttribute('data-to') || 9, '$', '', 750); }
+      if (khr) { khr.textContent = '៛0'; animateCount(khr, khr.getAttribute('data-to') || 36720, '៛', '', 750); }
+    }
+    if (kind === 'receipt') {
+      var rec = panel.querySelector('[data-receipt]');
+      if (rec) {
+        rec.classList.remove('is-print', 'is-done');
+        void rec.offsetWidth;
+        if (pubReduceMotion()) rec.classList.add('is-done');
+        else {
+          rec.classList.add('is-print');
+          setTimeout(function () { rec.classList.add('is-done'); }, 1300);
+        }
+      }
+    }
+    if (kind === 'stock') {
+      panel.querySelectorAll('[data-stock-row]').forEach(function (row) {
+        row.classList.remove('is-anim');
+        void row.offsetWidth;
+        row.classList.add('is-anim');
+      });
+    }
+    if (kind === 'fin') {
+      var fin = panel.querySelector('.vig-fin');
+      if (fin) {
+        fin.classList.remove('is-anim');
+        void fin.offsetWidth;
+        fin.classList.add('is-anim');
+      }
+    }
+    if (kind === 'roles') {
+      var on = panel.querySelector('.vig-role-switch button.is-on');
+      applyRolePreview(panel, on ? on.getAttribute('data-role-preview') : 'cashier');
+    }
+  }
+  function applyRolePreview(panel, role) {
+    role = role === 'owner' ? 'owner' : 'cashier';
+    panel.querySelectorAll('.vig-role-switch button').forEach(function (b) {
+      var on = b.getAttribute('data-role-preview') === role;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    panel.querySelectorAll('[data-role-item]').forEach(function (item) {
+      var need = item.getAttribute('data-role-item');
+      var allowed = need === 'both' || need === role;
+      item.classList.toggle('off', !allowed);
+      var tag = item.querySelector('.tag');
+      if (tag) tag.textContent = allowed ? 'Open' : 'Hidden';
+    });
+    var note = panel.querySelector('[data-role-note]');
+    if (note) {
+      note.textContent = role === 'owner'
+        ? 'Owner sees Finances, staff, and subscription — plus everything a cashier can do.'
+        : 'Cashier can sell and view orders. Finances and staff stay with the owner.';
+    }
+  }
+  function selectPubFeat(show, feat, opts) {
+    opts = opts || {};
+    if (!show || !feat) return;
+    var tabs = show.querySelectorAll('.pub-feat-btn');
+    var panels = show.querySelectorAll('.pub-vig-panel');
+    var title = show.querySelector('[data-vig-title]');
+    tabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-feat') === feat;
+      tab.setAttribute('aria-selected', String(on));
+      tab.setAttribute('aria-pressed', String(on));
+      tab.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (panel) {
+      var on = panel.getAttribute('data-panel') === feat;
+      panel.classList.toggle('is-on', on);
+      if (on) {
+        if (title && PUB_FEAT_TITLES[feat]) title.textContent = PUB_FEAT_TITLES[feat];
+        if (!opts.skipAnim) runPanelAnim(panel);
+      }
+    });
+    show.setAttribute('data-active-feat', feat);
+  }
+  function bindPubShow(show) {
+    if (!show || show._pubBound) return;
+    show._pubBound = true;
+    var feats = [];
+    show.querySelectorAll('.pub-feat-btn').forEach(function (t) {
+      var f = t.getAttribute('data-feat');
+      if (f) feats.push(f);
+    });
+    if (!feats.length) return;
+    var paused = false, timer = null, idx = 0;
+    var reduce = pubReduceMotion();
+
+    function currentFeat() {
+      return show.getAttribute('data-active-feat') || feats[0];
+    }
+    function go(feat, fromUser) {
+      idx = Math.max(0, feats.indexOf(feat));
+      selectPubFeat(show, feats[idx], { skipAnim: false });
+      if (fromUser) restartCycle();
+    }
+    function next() {
+      idx = (idx + 1) % feats.length;
+      selectPubFeat(show, feats[idx], { skipAnim: false });
+    }
+    function stopCycle() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+    function startCycle() {
+      stopCycle();
+      if (reduce || paused) return;
+      timer = setInterval(next, 4200);
+    }
+    function restartCycle() {
+      stopCycle();
+      startCycle();
+    }
+
+    show.addEventListener('mouseenter', function () { paused = true; stopCycle(); });
+    show.addEventListener('mouseleave', function () { paused = false; startCycle(); });
+    show.addEventListener('focusin', function () { paused = true; stopCycle(); });
+    show.addEventListener('focusout', function (e) {
+      if (!show.contains(e.relatedTarget)) { paused = false; startCycle(); }
+    });
+
+    show.querySelectorAll('.pub-feat-btn').forEach(function (tab) {
+      tab.addEventListener('click', function () { go(tab.getAttribute('data-feat'), true); });
+      tab.addEventListener('keydown', function (e) {
+        var i = feats.indexOf(tab.getAttribute('data-feat'));
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          var n = feats[(i + 1) % feats.length];
+          go(n, true);
+          var nextTab = show.querySelector('.pub-feat-btn[data-feat="' + n + '"]');
+          if (nextTab) nextTab.focus();
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var p = feats[(i - 1 + feats.length) % feats.length];
+          go(p, true);
+          var prevTab = show.querySelector('.pub-feat-btn[data-feat="' + p + '"]');
+          if (prevTab) prevTab.focus();
+        } else if (e.key === 'Home') {
+          e.preventDefault(); go(feats[0], true);
+          var t0 = show.querySelector('.pub-feat-btn[data-feat="' + feats[0] + '"]');
+          if (t0) t0.focus();
+        } else if (e.key === 'End') {
+          e.preventDefault(); go(feats[feats.length - 1], true);
+          var t1 = show.querySelector('.pub-feat-btn[data-feat="' + feats[feats.length - 1] + '"]');
+          if (t1) t1.focus();
+        }
+      });
+      /* Hover selects on pointer devices without trapping keyboard users */
+      tab.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'mouse') go(tab.getAttribute('data-feat'), true);
+      });
+    });
+
+    show.querySelectorAll('[data-role-preview]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var panel = show.querySelector('.pub-vig-panel[data-panel="roles"]');
+        applyRolePreview(panel || show, btn.getAttribute('data-role-preview'));
+        paused = true; stopCycle();
+      });
+    });
+
+    selectPubFeat(show, feats[0], { skipAnim: true });
+    if (reduce) {
+      show.querySelectorAll('.pub-vig-panel').forEach(function (p) {
+        if (p.classList.contains('is-on')) runPanelAnim(p);
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            var active = show.querySelector('.pub-vig-panel.is-on');
+            runPanelAnim(active);
+            startCycle();
+          } else stopCycle();
+        });
+      }, { threshold: 0.35 });
+      io.observe(show);
+    } else {
+      runPanelAnim(show.querySelector('.pub-vig-panel.is-on'));
+      startCycle();
+    }
+  }
+  function bindPubShowcases() {
+    $$('#public-view [data-pub-show]').forEach(bindPubShow);
+  }
+
   function renderPublicHome() {
     var fp = frontPage();
     if ($('#pub-headline')) $('#pub-headline').textContent = fp.headline || DEFAULT_FRONT.headline;
@@ -12194,6 +12766,7 @@
     renderPubFooterContacts(fp);
     renderPublicPricing();
     bindPubReveal();
+    bindPubShowcases();
   }
 
   function renderLegal(kind) {

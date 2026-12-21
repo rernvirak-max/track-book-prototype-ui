@@ -3557,15 +3557,16 @@
   }
   .pub-nav{
     position:sticky; top:0; z-index:40;
-    display:flex; align-items:center; justify-content:space-between; gap:18px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px 18px;
     padding:14px clamp(18px,4vw,56px);
+    width:100%; max-width:100%; box-sizing:border-box;
     background:rgba(247,249,252,.92); backdrop-filter:blur(10px);
     border-bottom:1px solid #e6ebf2;
   }
   html[data-theme="dark"] .pub-nav{background:rgba(11,18,32,.92); border-bottom-color:#243149}
-  .pub-nav .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; font-weight:800; font-size:18px; letter-spacing:-.02em}
+  .pub-nav .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; font-weight:800; font-size:18px; letter-spacing:-.02em; min-width:0; flex:0 1 auto}
   .pub-nav .brand img.pub-logo,.pub-foot .pub-logo,.trial-brand .pub-logo{
-    width:36px; height:36px; border-radius:10px; object-fit:cover; border:1px solid #e6ebf2; background:#fff;
+    width:36px; height:36px; flex:none; border-radius:10px; object-fit:cover; border:1px solid #e6ebf2; background:#fff;
   }
   html[data-theme="dark"] .pub-nav .brand img.pub-logo,html[data-theme="dark"] .pub-foot .pub-logo,html[data-theme="dark"] .trial-brand .pub-logo{background:#182236; border-color:#243149}
   .pub-nav-links{display:flex; align-items:center; gap:4px; margin-left:auto}
@@ -3594,9 +3595,9 @@
   .pub-mobile-menu > a:hover{background:rgba(10,99,224,.08); color:#0a63e0}
   html[data-theme="dark"] .pub-mobile-menu > a:hover{background:rgba(10,99,224,.18); color:#8ec2ff}
   .pub-menu-btn{flex:none}
-  .pub-nav .brand{min-width:0; flex:1 1 auto}
-  .pub-nav .brand span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .pub-nav-acts{flex:none; margin-left:8px}
+  .pub-nav .brand span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+  .pub-nav-acts{flex:none; margin-left:8px; max-width:100%}
+  .pub-nav-acts .btn{flex:none; white-space:nowrap}
   .pub-menu-ctas{display:flex; flex-direction:column; gap:8px; margin-top:8px; padding-top:8px; border-top:1px solid #e6ebf2}
   html[data-theme="dark"] .pub-menu-ctas{border-top-color:#243149}
   .pub-menu-ctas .btn{width:100%; min-height:44px; justify-content:center}
@@ -12543,22 +12544,34 @@
   function pubReduceMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
-  function animateCount(el, to, prefix, suffix, duration) {
+  function formatPubCount(prefix, to, suffix) {
+    prefix = prefix || ''; suffix = suffix || '';
+    if (prefix === '$') return prefix + Number(to).toFixed(2) + suffix;
+    return prefix + Math.round(Number(to)).toLocaleString('en-US') + suffix;
+  }
+  function animatePubCount(el, to, prefix, suffix, duration) {
     if (!el) return;
     prefix = prefix || ''; suffix = suffix || '';
     to = Number(to) || 0;
+    var gen = (Number(el.getAttribute('data-count-gen')) || 0) + 1;
+    el.setAttribute('data-count-gen', String(gen));
     if (pubReduceMotion()) {
-      el.textContent = prefix + (prefix === '$' ? to.toFixed(2) : Math.round(to).toLocaleString('en-US')) + suffix;
+      el.textContent = formatPubCount(prefix, to, suffix);
       return;
     }
-    var start = performance.now(), from = 0;
+    var start = performance.now(), from = 0, dur = duration || 700;
     function frame(now) {
-      var t = Math.min(1, (now - start) / (duration || 700));
+      if (Number(el.getAttribute('data-count-gen')) !== gen) return;
+      var t = Math.min(1, (now - start) / dur);
       var eased = 1 - Math.pow(1 - t, 3);
       var val = from + (to - from) * eased;
+      if (t >= 1) {
+        el.textContent = formatPubCount(prefix, to, suffix);
+        return;
+      }
       if (prefix === '$') el.textContent = prefix + val.toFixed(2) + suffix;
       else el.textContent = prefix + Math.round(val).toLocaleString('en-US') + suffix;
-      if (t < 1) requestAnimationFrame(frame);
+      requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   }
@@ -12568,8 +12581,8 @@
     if (kind === 'cash') {
       var usd = panel.querySelector('[data-count-usd]');
       var khr = panel.querySelector('[data-count-khr]');
-      if (usd) { usd.textContent = '$0.00'; animateCount(usd, usd.getAttribute('data-to') || 9, '$', '', 750); }
-      if (khr) { khr.textContent = '៛0'; animateCount(khr, khr.getAttribute('data-to') || 36720, '៛', '', 750); }
+      if (usd) { usd.textContent = '$0.00'; animatePubCount(usd, usd.getAttribute('data-to') || 9, '$', '', 750); }
+      if (khr) { khr.textContent = '៛0'; animatePubCount(khr, khr.getAttribute('data-to') || 36720, '៛', '', 750); }
     }
     if (kind === 'receipt') {
       var rec = panel.querySelector('[data-receipt]');

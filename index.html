@@ -3923,6 +3923,9 @@
   html[data-theme="dark"] .docs-card{border-color:var(--line)}
   .docs-card .nm{font-weight:750; font-size:16px; letter-spacing:-.015em; color:#0b1f5c}
   html[data-theme="dark"] .docs-card .nm{color:var(--ink)}
+  .docs-card .created{margin-top:4px; font-size:13px; color:var(--muted); font-weight:600}
+  .docs-card .created.is-progress{color:#0a63e0}
+  html[data-theme="dark"] .docs-card .created.is-progress{color:var(--brand-cyan, #18b4f0)}
   .docs-card .meta{margin-top:6px; color:var(--muted); font-size:13.5px; line-height:1.45; display:flex; flex-wrap:wrap; gap:6px 14px}
   .docs-card .meta span{white-space:nowrap}
   .docs-card .meta strong{color:var(--ink); font-weight:700}
@@ -5023,9 +5026,9 @@
       <!-- DOCUMENTS -->
       <section id="view-documents" data-view hidden aria-labelledby="docs-title">
         <div class="page-head">
-          <div><h1 id="docs-title">Documents</h1><p>Archive of monthly exports from your shop’s recorded data.</p></div>
+          <div><h1 id="docs-title">Documents</h1><p>Monthly backups of your shop data.</p></div>
         </div>
-        <p class="docs-hint">Download a CSV for any month with sales or expenses, or open a print-friendly monthly report. Exports still work when the shop is read-only.</p>
+        <p class="docs-hint">Each closed month becomes a backup automatically. Download CSV files or a print-friendly monthly report. Downloads still work when the shop is read-only.</p>
         <div class="docs-toolbar">
           <div class="field">
             <label for="docs-year">Year</label>
@@ -5034,7 +5037,7 @@
           <p class="ph-sub" id="docs-count" style="margin:0"></p>
         </div>
         <section class="panel" aria-labelledby="docs-list-h">
-          <div class="panel-head"><div><h2 id="docs-list-h">Monthly exports</h2><p class="ph-sub">Newest first · built from recorded orders and expenses</p></div></div>
+          <div class="panel-head"><div><h2 id="docs-list-h">Monthly backups</h2><p class="ph-sub">Newest first · created when each month closes</p></div></div>
           <div class="docs-list" id="docs-list"></div>
           <div class="empty" id="docs-empty" hidden><strong>No months to export yet</strong>Months appear here once the shop has recorded sales or expenses.</div>
         </section>
@@ -11207,10 +11210,24 @@
     return rows;
   }
   var docsYearFilter = 'all';
+  var MON_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function fmtMonthLabel(ym) {
     var p = String(ym || '').split('-');
     if (p.length < 2) return ym;
     return (MON[+p[1] - 1] || p[1]) + ' ' + p[0];
+  }
+  function fmtMonthFull(ym) {
+    var p = String(ym || '').split('-');
+    if (p.length < 2) return ym;
+    return (MON_FULL[+p[1] - 1] || p[1]) + ' ' + p[0];
+  }
+  function monthBackupCreatedOn(ym) {
+    var p = String(ym || '').split('-');
+    if (p.length < 2) return '';
+    return ymd(new Date(+p[0], +p[1], 1));
+  }
+  function isCurrentDocMonth(ym) {
+    return ym === todayStr().slice(0, 7);
   }
   function shopSlug() {
     return String((current && current.business) || 'shop').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'shop';
@@ -11313,7 +11330,7 @@
     setTimeout(function () { downloadTextBlob(csvRows(bundle.expRows), base + '_expenses.csv'); }, 180);
     setTimeout(function () { downloadTextBlob(csvRows(bundle.prodRows), base + '_products.csv'); }, 360);
     setTimeout(function () { downloadTextBlob(combinedMonthCsv(bundle), base + '_export.csv'); }, 540);
-    toast('Downloading all files for ' + fmtMonthLabel(ym) + '.');
+    toast('Downloading backup for ' + fmtMonthFull(ym) + '.');
   }
   function printMonthReport(ym) {
     var bundle = monthExportBundle(ym);
@@ -11375,16 +11392,26 @@
     host.innerHTML = filtered.map(function (ym) {
       var b = monthBounds(ym), S = repStats(b.from, b.to);
       var net = round2((S.sales || 0) - (S.exp || 0));
+      var createdOn = monthBackupCreatedOn(ym);
+      var inProgress = isCurrentDocMonth(ym);
+      var title = inProgress ? fmtMonthFull(ym) : ('Backup · ' + fmtMonthFull(ym));
+      var createdLine = inProgress
+        ? ('In progress, backup on ' + fmtDay(createdOn))
+        : ('Created ' + fmtDay(createdOn));
       return '<article class="docs-card" data-doc-month="' + esc(ym) + '">' +
-        '<div><div class="nm">' + esc(fmtMonthLabel(ym)) + '</div>' +
+        '<div><div class="nm">' + esc(title) + '</div>' +
+        '<div class="created' + (inProgress ? ' is-progress' : '') + '">' + esc(createdLine) + '</div>' +
         '<div class="meta"><span><strong>' + S.count + '</strong> orders</span><span>Sales <strong>' + money(S.sales) + '</strong></span><span>Expenses <strong>' + money(S.exp) + '</strong></span><span>Net <strong>' + money(net) + '</strong></span></div></div>' +
         '<div class="acts">' +
         '<button class="btn btn-outline btn-sm" type="button" data-doc-csv="' + esc(ym) + '">CSV</button>' +
         '<button class="btn btn-outline btn-sm" type="button" data-doc-print="' + esc(ym) + '">Print report</button>' +
-        '<button class="btn btn-primary btn-sm" type="button" data-doc-all="' + esc(ym) + '">Download all</button>' +
+        '<button class="btn btn-primary btn-sm" type="button" data-doc-all="' + esc(ym) + '">Download backup</button>' +
         '</div></article>';
     }).join('');
-    if (empty) empty.hidden = filtered.length > 0;
+    if (empty) {
+      empty.hidden = filtered.length > 0;
+      if (!filtered.length) empty.innerHTML = '<strong>No monthly backups yet</strong>Backups appear when a month has recorded sales or expenses.';
+    }
   }
   if ($('#docs-year')) $('#docs-year').addEventListener('change', function () {
     docsYearFilter = this.value || 'all';

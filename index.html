@@ -3926,6 +3926,10 @@
   .docs-card .created{margin-top:4px; font-size:13px; color:var(--muted); font-weight:600}
   .docs-card .created.is-progress{color:#0a63e0}
   html[data-theme="dark"] .docs-card .created.is-progress{color:var(--brand-cyan, #18b4f0)}
+  .tag.from-backup{display:inline-flex; align-items:center; gap:4px; margin-left:6px; padding:2px 8px; border-radius:6px; background:#eef5ff; color:#0b1f5c; font-size:11px; font-weight:750; vertical-align:middle; border:1px solid #e6ebf2}
+  html[data-theme="dark"] .tag.from-backup{background:rgba(10,99,224,.18); color:#8ec2ff; border-color:rgba(10,99,224,.35)}
+  .rep-backup-note{margin:0 0 12px; padding:10px 14px; border-radius:12px; background:#eef5ff; color:#0b1f5c; font-size:13.5px; font-weight:650; border:1px solid #e6ebf2}
+  html[data-theme="dark"] .rep-backup-note{background:rgba(10,99,224,.16); color:#E0E7FF; border-color:rgba(10,99,224,.28)}
   .docs-card .meta{margin-top:6px; color:var(--muted); font-size:13.5px; line-height:1.45; display:flex; flex-wrap:wrap; gap:6px 14px}
   .docs-card .meta span{white-space:nowrap}
   .docs-card .meta strong{color:var(--ink); font-weight:700}
@@ -4965,6 +4969,7 @@
           </form>
         </div>
         <p class="rep-compare" id="rep-compare"></p>
+        <p class="rep-backup-note" id="rep-backup-note" hidden role="status"></p>
         <div class="kpis rep-kpis" id="rep-kpis"></div>
         <div class="sanity" id="rep-sanity">
           <button type="button" class="sanity-void ok" id="rep-void"><span class="dot"></span><span id="rep-void-text">Voided orders: 0</span><span class="go" aria-hidden="true">→</span></button>
@@ -6379,10 +6384,13 @@
     signIn(acc);
   });
 
-  /* Demo shop sample history (about 2.5 months) so Reports have current and previous periods */
+  /* Demo shop sample history (previous quarter + current) so quarterly backups and Reports have closed + live periods */
   function seedDemo(d) {
     var seed = 20261212; function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
-    var now = new Date(), today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), start = new Date(now.getFullYear(), now.getMonth() - 2, 1);
+    var now = new Date(), today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var qStartMonth = Math.floor(now.getMonth() / 3) * 3;
+    var start = new Date(now.getFullYear(), qStartMonth - 3, 1);
+    if (start > today0) start = new Date(now.getFullYear(), now.getMonth() - 4, 1);
     var W = [5, 3, 1, 4, 2, 2, 5, 2]; var wsum = W.reduce(function (a, b) { return a + b; }, 0);
     function pick() { var r = rnd() * wsum; for (var i = 0; i < W.length; i++) { r -= W[i]; if (r <= 0) return d.products[i]; } return d.products[0]; }
     var orders = [], num = 1001, exps = [];
@@ -8307,6 +8315,7 @@
     return { from: f, to: to, pf: addDays(f, -n), pt: addDays(f, -1), prevLabel: 'the ' + n + (n === 1 ? ' day before' : ' days before') };
   }
   function lineCogs(it) {
+    if (it && it._cost != null && !isNaN(Number(it._cost))) return round2(Number(it._cost) * (Number(it.qty) || 0));
     var p = it.productId ? product(it.productId) : null;
     var unit = p && p.cost != null && !isNaN(Number(p.cost)) ? Number(p.cost) : round2((Number(it.price) || 0) * 0.45);
     return round2(unit * (Number(it.qty) || 0));
@@ -8316,11 +8325,44 @@
     if (p.length < 2) return '';
     return ymd(new Date(+p[0], +p[1], 0));
   }
+  function reportSourceForRange(f, t) {
+    var curQ = typeof currentQuarterKey === 'function' ? currentQuarterKey() : '';
+    var snaps = (data && data.quarterBackups && typeof data.quarterBackups === 'object') ? data.quarterBackups : {};
+    var backupKeys = [], orders = [], exps = [];
+    Object.keys(snaps).forEach(function (k) {
+      if (!k || k === curQ || !snaps[k]) return;
+      var meta = typeof quarterMeta === 'function' ? quarterMeta(k) : null;
+      if (!meta) return;
+      if (meta.to < f || meta.from > t) return;
+      backupKeys.push(k);
+      (snaps[k].orders || []).forEach(function (o) {
+        if (inDay(dayOf(o.createdAt), f, t)) orders.push(o);
+      });
+      (snaps[k].expenses || []).forEach(function (x) {
+        if (inDay(x.date, f, t)) exps.push(x);
+      });
+    });
+    ((data && data.orders) || []).forEach(function (o) {
+      var d = dayOf(o.createdAt);
+      if (!inDay(d, f, t)) return;
+      var k = typeof quarterOfDay === 'function' ? quarterOfDay(d) : '';
+      if (k && k !== curQ && snaps[k]) return;
+      orders.push(o);
+    });
+    ((data && data.expenses) || []).forEach(function (x) {
+      if (!inDay(x.date, f, t)) return;
+      var k = typeof quarterOfDay === 'function' ? quarterOfDay(x.date) : '';
+      if (k && k !== curQ && snaps[k]) return;
+      exps.push(x);
+    });
+    return { orders: orders, expenses: exps, backupKeys: backupKeys.sort() };
+  }
   function repStats(f, t) {
-    var all = data.orders.filter(function (o) { return inDay(dayOf(o.createdAt), f, t); });
+    var src = reportSourceForRange(f, t);
+    var all = src.orders;
     var done = all.filter(isDone), voided = all.filter(isVoid);
-    var exps = data.expenses.filter(function (x) { return inDay(x.date, f, t); });
-    var s = { orders: done, voided: voided, exps: exps, sales: 0, gross: 0, disc: 0, discCount: 0, exp: 0, expOp: 0, cogs: 0, khr: 0, voidAmt: 0, byCat: {} };
+    var exps = src.expenses;
+    var s = { orders: done, voided: voided, exps: exps, sales: 0, gross: 0, disc: 0, discCount: 0, exp: 0, expOp: 0, cogs: 0, khr: 0, voidAmt: 0, byCat: {}, backupKeys: src.backupKeys || [], fromBackup: !!(src.backupKeys && src.backupKeys.length) };
     done.forEach(function (o) {
       s.sales += o.total; s.gross += o.subtotal; s.disc += o.discount || 0; if (o.discount > 0) s.discCount++; s.khr += khr(o.total, orderRate(o));
       (o.items || []).forEach(function (it) { s.cogs += lineCogs(it); });
@@ -8337,6 +8379,14 @@
     s.profit = round2(s.sales - s.cogs - s.expOp);
     s.topCat = Object.keys(s.byCat).sort(function (a, b) { return s.byCat[b].amt - s.byCat[a].amt; })[0] || '';
     return s;
+  }
+  function backupTagHtml(keys) {
+    if (!keys || !keys.length) return '';
+    return keys.map(function (k) {
+      var p = String(k).split('-Q');
+      var label = 'Q' + (p[1] || '') + ' ' + (p[0] || '');
+      return '<span class="tag from-backup">From backup · ' + esc(label) + '</span>';
+    }).join('');
   }
   function pctDelta(cur, prev, invert) {
     if (!prev) return '<span class="delta flat" title="No data in the previous period">— vs prev</span>';
@@ -8361,11 +8411,25 @@
     var margin = S.sales > 0 ? (S.profit / S.sales * 100).toFixed(1) + '%' : '—';
     var discPct = S.gross > 0 ? (S.disc / S.gross * 100).toFixed(1) + '%' : '0.0%';
     var ordersHref = link('orders', { from: R.from, to: R.to, status: 'completed', src: 'Finances' });
+    var bTags = backupTagHtml(S.backupKeys);
     $('#rep-kpis').innerHTML =
-      '<a class="kpi kpi-link" href="' + ordersHref + '" id="rk-sales-card"><div class="k"><i class="ok">' + ICON.sales + '</i>Total sales' + pctDelta(S.sales, P.sales) + '</div><div class="v" id="rk-sales">' + money(S.sales) + '</div><div class="s" id="rs-sales">' + S.count + ' completed orders · Avg ' + money(S.avg) + ' / order</div></a>' +
+      '<a class="kpi kpi-link" href="' + ordersHref + '" id="rk-sales-card"><div class="k"><i class="ok">' + ICON.sales + '</i>Total sales' + bTags + pctDelta(S.sales, P.sales) + '</div><div class="v" id="rk-sales">' + money(S.sales) + '</div><div class="s" id="rs-sales">' + S.count + ' completed orders · Avg ' + money(S.avg) + ' / order</div></a>' +
       '<a class="kpi kpi-link" href="' + link('expenses', { from: R.from, to: R.to, src: 'Finances' }) + '"><div class="k"><i class="warn">' + ICON.exp + '</i>Total expenses' + pctDelta(S.exp, P.exp, true) + '</div><div class="v" id="rk-exp">' + money(S.exp) + '</div><div class="s" id="rs-exp">' + S.exps.length + ' entries · Biggest: ' + esc(S.topCat || '—') + '</div></a>' +
       '<div class="kpi"><div class="k"><i class="' + (S.profit < 0 ? 'bad' : 'ok') + '">' + ICON.profit + '</i>Estimated profit' + pctDelta(S.profit, P.profit) + '</div><div class="v' + (S.profit < 0 ? ' neg' : '') + '" id="rk-profit">' + money(S.profit) + '</div><div class="s" id="rs-profit">Margin ' + margin + ' · COGS ' + money(S.cogs) + '</div><div class="s note">Sales − product cost (COGS) − operating expenses (stock purchases excluded)</div></div>' +
       '<div class="kpi"><div class="k"><i class="info">' + ICON.disc + '</i>Discounts given</div><div class="v" id="rk-disc">' + money(S.disc) + '</div><div class="s" id="rs-disc">' + S.discCount + ' orders discounted · ' + discPct + ' of gross sales</div></div>';
+    var bNote = $('#rep-backup-note');
+    if (bNote) {
+      if (S.fromBackup && S.backupKeys.length) {
+        bNote.hidden = false;
+        bNote.innerHTML = 'Figures for ' + S.backupKeys.map(function (k) {
+          var p = String(k).split('-Q');
+          return '<strong>Q' + esc(p[1] || '') + ' ' + esc(p[0] || '') + '</strong>';
+        }).join(', ') + ' are read from the quarterly backup snapshot.';
+      } else {
+        bNote.hidden = true;
+        bNote.textContent = '';
+      }
+    }
     var vEl = $('#rep-void');
     vEl.className = 'sanity-void ' + (S.voided.length ? 'warn' : 'ok');
     vEl.setAttribute('data-href', link('orders', { from: R.from, to: R.to, status: 'cancelled', src: 'Finances' }));
@@ -11197,7 +11261,9 @@
       data.billingHistory = seedShopBilling();
       changed = true;
     }
+    if (!data.quarterBackups || typeof data.quarterBackups !== 'object') { data.quarterBackups = {}; changed = true; }
     if (changed) saveData();
+    if (typeof ensureClosedQuarterBackups === 'function') ensureClosedQuarterBackups();
   }
   function seedShopBilling() {
     var S = adminStore(), sub = S.subs && current ? S.subs[current.id] : null;
@@ -11263,6 +11329,86 @@
   function isCurrentQuarter(key) {
     return key === currentQuarterKey();
   }
+  function cloneJson(v) {
+    return JSON.parse(JSON.stringify(v));
+  }
+  function liveOrdersInRange(f, t) {
+    return ((data && data.orders) || []).filter(function (o) { return inDay(dayOf(o.createdAt), f, t); });
+  }
+  function liveExpensesInRange(f, t) {
+    return ((data && data.expenses) || []).filter(function (x) { return inDay(x.date, f, t); });
+  }
+  function productStockSnapshot() {
+    return ((data && data.products) || []).map(function (p) {
+      return {
+        id: p.id, name: p.name || '', code: p.code || '', category: p.category || '',
+        stock: Number(p.stock) || 0,
+        cost: p.cost == null || p.cost === '' ? 0 : Number(p.cost) || 0,
+        price: Number(p.price) || 0
+      };
+    });
+  }
+  function stockValueOf(products) {
+    return round2((products || []).reduce(function (sum, p) {
+      return sum + (Number(p.stock) || 0) * (p.cost == null || p.cost === '' ? 0 : Number(p.cost) || 0);
+    }, 0));
+  }
+  function buildQuarterSnapshot(key) {
+    var meta = quarterMeta(key);
+    if (!meta) return null;
+    var orders = liveOrdersInRange(meta.from, meta.to).map(function (o) {
+      var copy = cloneJson(o);
+      copy.items = (copy.items || []).map(function (it) {
+        var p = it.productId ? product(it.productId) : null;
+        if (p && p.cost != null && !isNaN(Number(p.cost))) it._cost = Number(p.cost);
+        else it._cost = round2((Number(it.price) || 0) * 0.45);
+        return it;
+      });
+      return copy;
+    });
+    var expenses = liveExpensesInRange(meta.from, meta.to).map(cloneJson);
+    if (!orders.length && !expenses.length) return null;
+    var products = productStockSnapshot();
+    var done = orders.filter(isDone), voided = orders.filter(isVoid);
+    var sales = 0, gross = 0, disc = 0, cogs = 0, exp = 0;
+    done.forEach(function (o) {
+      sales += o.total; gross += o.subtotal; disc += o.discount || 0;
+      (o.items || []).forEach(function (it) { cogs += lineCogs(it); });
+    });
+    expenses.forEach(function (x) { exp += x.amount || 0; });
+    return {
+      key: meta.key, from: meta.from, to: meta.to, createdAt: new Date().toISOString(), createdOn: meta.createdOn,
+      orders: orders, expenses: expenses, products: products,
+      summary: {
+        count: done.length, voided: voided.length,
+        sales: round2(sales), gross: round2(gross), disc: round2(disc),
+        cogs: round2(cogs), exp: round2(exp), stockValue: stockValueOf(products)
+      }
+    };
+  }
+  function ensureClosedQuarterBackups() {
+    if (!data) return;
+    if (!data.quarterBackups || typeof data.quarterBackups !== 'object') data.quarterBackups = {};
+    var cur = currentQuarterKey(), changed = false;
+    var keys = {};
+    ((data && data.orders) || []).forEach(function (o) {
+      var k = quarterOfDay(dayOf(o.createdAt)); if (k) keys[k] = true;
+    });
+    ((data && data.expenses) || []).forEach(function (x) {
+      var k = quarterOfDay(x.date); if (k) keys[k] = true;
+    });
+    Object.keys(keys).forEach(function (k) {
+      if (!k || k === cur || data.quarterBackups[k]) return;
+      var snap = buildQuarterSnapshot(k);
+      if (!snap) return;
+      data.quarterBackups[k] = snap;
+      changed = true;
+    });
+    if (changed) saveData();
+  }
+  function getQuarterBackup(key) {
+    return (data && data.quarterBackups && data.quarterBackups[key]) || null;
+  }
   function listDocQuarters() {
     var map = {};
     function mark(day) {
@@ -11271,6 +11417,7 @@
     }
     ((data && data.orders) || []).forEach(function (o) { mark(dayOf(o.createdAt)); });
     ((data && data.expenses) || []).forEach(function (e) { mark(e.date); });
+    Object.keys((data && data.quarterBackups) || {}).forEach(function (k) { if (parseQuarterKey(k)) map[k] = true; });
     return Object.keys(map).sort(function (a, b) {
       var pa = parseQuarterKey(a), pb = parseQuarterKey(b);
       if (!pa || !pb) return 0;
@@ -11281,11 +11428,11 @@
   function quarterExportBundle(key) {
     var meta = quarterMeta(key);
     if (!meta) return null;
+    if (!isCurrentQuarter(key)) ensureClosedQuarterBackups();
+    var snap = (!isCurrentQuarter(key) && getQuarterBackup(key)) || null;
     var S = repStats(meta.from, meta.to);
-    var stockValue = round2(((data && data.products) || []).reduce(function (sum, p) {
-      var q = Number(p.stock) || 0, c = p.cost == null || p.cost === '' ? 0 : Number(p.cost) || 0;
-      return sum + q * c;
-    }, 0));
+    var products = snap && Array.isArray(snap.products) ? snap.products : ((data && data.products) || []);
+    var stockValue = snap && snap.summary && snap.summary.stockValue != null ? snap.summary.stockValue : stockValueOf(products);
     var salesRows = [['Order #', 'Date', 'Status', 'Payment', 'Items', 'Subtotal (USD)', 'Discount (USD)', 'Total (USD)', 'Customer', 'Note']];
     (S.orders || []).concat(S.voided || []).sort(function (a, c) {
       return a.createdAt < c.createdAt ? -1 : a.createdAt > c.createdAt ? 1 : 0;
@@ -11301,14 +11448,14 @@
     (S.exps || []).slice().sort(function (a, c) { return a.date < c.date ? -1 : a.date > c.date ? 1 : 0; })
       .forEach(function (e) { expRows.push([e.date, e.category || '', e.note || '', round2(e.amount || 0)]); });
     var prodRows = [['Product', 'Code', 'Category', 'Stock', 'Unit cost (USD)', 'Stock value (USD)']];
-    ((data && data.products) || []).slice().sort(function (a, c) { return String(a.name || '').localeCompare(String(c.name || '')); })
+    products.slice().sort(function (a, c) { return String(a.name || '').localeCompare(String(c.name || '')); })
       .forEach(function (p) {
         var q = Number(p.stock) || 0, c = p.cost == null || p.cost === '' ? 0 : Number(p.cost) || 0;
         prodRows.push([p.name || '', p.code || '', p.category || '', q, round2(c), round2(q * c)]);
       });
     return {
       key: meta.key, meta: meta, from: meta.from, to: meta.to, stats: S, stockValue: stockValue,
-      salesRows: salesRows, expRows: expRows, prodRows: prodRows,
+      salesRows: salesRows, expRows: expRows, prodRows: prodRows, fromBackup: !!snap,
       net: round2((S.sales || 0) - (S.exp || 0))
     };
   }
@@ -11349,9 +11496,11 @@
     var bundle = quarterExportBundle(key);
     if (!bundle) return toast('Could not build that report.', 'err');
     var S = bundle.stats;
+    var snap = getQuarterBackup(key);
+    var products = (snap && Array.isArray(snap.products) && !isCurrentQuarter(key)) ? snap.products : ((data && data.products) || []);
     var body = '<div class="docs-print">';
     body += '<h1>' + esc((current && current.business) || 'Shop') + ' — ' + esc(bundle.meta.rangeLabel) + '</h1>';
-    body += '<p>' + esc(fmtDay(bundle.from)) + ' – ' + esc(fmtDay(bundle.to)) + ' · Generated ' + esc(fmtDay(todayStr())) + '</p>';
+    body += '<p>' + esc(fmtDay(bundle.from)) + ' – ' + esc(fmtDay(bundle.to)) + ' · Generated ' + esc(fmtDay(todayStr())) + (bundle.fromBackup ? ' · From backup' : '') + '</p>';
     body += '<div class="sum"><span><strong>Orders</strong> ' + S.count + '</span><span><strong>Sales</strong> ' + money(S.sales) + '</span><span><strong>Expenses</strong> ' + money(S.exp) + '</span><span><strong>Net</strong> ' + money(bundle.net) + '</span><span><strong>COGS</strong> ' + money(S.cogs) + '</span><span><strong>Stock value</strong> ' + money(bundle.stockValue) + '</span></div>';
     body += '<h2>Sales / orders</h2><table><thead><tr><th>Order #</th><th>Date</th><th>Status</th><th>Payment</th><th class="r">Total</th></tr></thead><tbody>';
     if (!(S.orders || []).length && !(S.voided || []).length) body += '<tr><td colspan="5">No orders this quarter.</td></tr>';
@@ -11366,7 +11515,7 @@
     });
     body += '</tbody></table>';
     body += '<h2>Products / stock value</h2><table><thead><tr><th>Product</th><th>Code</th><th class="r">Stock</th><th class="r">Stock value</th></tr></thead><tbody>';
-    ((data && data.products) || []).slice().sort(function (a, c) { return String(a.name || '').localeCompare(String(c.name || '')); }).forEach(function (p) {
+    products.slice().sort(function (a, c) { return String(a.name || '').localeCompare(String(c.name || '')); }).forEach(function (p) {
       var q = Number(p.stock) || 0, c = p.cost == null || p.cost === '' ? 0 : Number(p.cost) || 0;
       body += '<tr><td>' + esc(p.name || '') + '</td><td>' + esc(p.code || '') + '</td><td class="r">' + q + '</td><td class="r">' + money(round2(q * c)) + '</td></tr>';
     });
@@ -11382,8 +11531,15 @@
       host.innerHTML = '';
     }, 500);
   }
+  function runQuarterReport(key) {
+    var meta = quarterMeta(key);
+    if (!meta) return toast('Could not open that report.', 'err');
+    if (!isCurrentQuarter(key)) ensureClosedQuarterBackups();
+    go(link('reports', { period: 'custom', from: meta.from, to: meta.to }));
+  }
   function renderDocuments() {
     ensureShopExtras();
+    ensureClosedQuarterBackups();
     var quarters = listDocQuarters();
     var years = [];
     quarters.forEach(function (key) {
@@ -11410,18 +11566,20 @@
       var S = repStats(meta.from, meta.to);
       var net = round2((S.sales || 0) - (S.exp || 0));
       var inProgress = isCurrentQuarter(key);
+      var hasBackup = !inProgress && !!getQuarterBackup(key);
       var title = inProgress ? meta.rangeLabel : ('Backup · ' + meta.rangeLabel);
       var createdLine = inProgress
         ? ('In progress, backup on ' + fmtDay(meta.createdOn))
         : ('Created ' + fmtDay(meta.createdOn));
+      var acts = '';
+      if (hasBackup) acts += '<button class="btn btn-outline btn-sm" type="button" data-doc-report="' + esc(key) + '">Run report</button>';
+      acts += '<button class="btn btn-outline btn-sm" type="button" data-doc-print="' + esc(key) + '">Print report</button>';
+      acts += '<button class="btn btn-primary btn-sm" type="button" data-doc-backup="' + esc(key) + '">Download backup</button>';
       return '<article class="docs-card" data-doc-quarter="' + esc(key) + '">' +
         '<div><div class="nm">' + esc(title) + '</div>' +
         '<div class="created' + (inProgress ? ' is-progress' : '') + '">' + esc(createdLine) + '</div>' +
         '<div class="meta"><span><strong>' + S.count + '</strong> orders</span><span>Sales <strong>' + money(S.sales) + '</strong></span><span>Expenses <strong>' + money(S.exp) + '</strong></span><span>Net <strong>' + money(net) + '</strong></span></div></div>' +
-        '<div class="acts">' +
-        '<button class="btn btn-outline btn-sm" type="button" data-doc-print="' + esc(key) + '">Print report</button>' +
-        '<button class="btn btn-primary btn-sm" type="button" data-doc-backup="' + esc(key) + '">Download backup</button>' +
-        '</div></article>';
+        '<div class="acts">' + acts + '</div></article>';
     }).join('');
     if (empty) {
       empty.hidden = filtered.length > 0;
@@ -11433,6 +11591,8 @@
     renderDocuments();
   });
   document.addEventListener('click', function (e) {
+    var reportBtn = e.target.closest('[data-doc-report]');
+    if (reportBtn) { runQuarterReport(reportBtn.getAttribute('data-doc-report')); return; }
     var printBtn = e.target.closest('[data-doc-print]');
     if (printBtn) { printQuarterReport(printBtn.getAttribute('data-doc-print')); return; }
     var backupBtn = e.target.closest('[data-doc-backup]');

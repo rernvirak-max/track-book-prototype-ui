@@ -1835,10 +1835,23 @@
   @media print{
     @page{margin:10mm}
     html,body{height:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; background:#fff !important; overflow:visible !important}
-    body:not(.print-invoice) > *:not(#receipt-dialog){display:none !important}
+    /* Receipt print (default): only the open receipt dialog */
+    body:not(.print-invoice):not(.print-finances) > *:not(#receipt-dialog){display:none !important}
+    /* SaaS invoice print */
     body.print-invoice > *:not(#saas-invoice-dialog){display:none !important}
-    body:not(.print-invoice) dialog:not(#receipt-dialog),
+    /* Quarterly / finances report print — must win over receipt-only hide */
+    body.print-finances > *:not(#print-finances){display:none !important}
+    body.print-finances #print-finances{
+      display:block !important; position:static !important; visibility:visible !important;
+      width:100% !important; max-width:none !important; height:auto !important; max-height:none !important;
+      margin:0 !important; padding:0 !important; overflow:visible !important;
+      background:#fff !important; color:#0b1f5c !important;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    body.print-finances{background:#fff !important}
+    body:not(.print-invoice):not(.print-finances) dialog:not(#receipt-dialog),
     body.print-invoice dialog:not(#saas-invoice-dialog),
+    body.print-finances dialog,
     dialog:not([open]){display:none !important}
     #receipt-dialog[open]{position:static !important; display:block !important; width:100% !important; max-width:none !important; height:auto !important; max-height:none !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; background:#fff !important; overflow:visible !important; inset:auto !important}
     #receipt-dialog::backdrop{display:none !important; background:transparent !important}
@@ -4747,13 +4760,45 @@
   html[data-theme="dark"] .docs-hint{border-color:var(--line); background:linear-gradient(180deg,rgba(10,99,224,.1) 0%,var(--surface) 100%)}
   .docs-hint strong{color:#0b1f5c}
   html[data-theme="dark"] .docs-hint strong{color:var(--ink)}
-  #print-finances.docs-print h1{font-size:22px; color:#0b1f5c; margin:0 0 4px}
-  #print-finances.docs-print h2{font-size:15px; color:#0a63e0; margin:18px 0 8px; border-bottom:1px solid #e6ebf2; padding-bottom:4px}
-  #print-finances.docs-print table{width:100%; border-collapse:collapse; font-size:12.5px; margin:0 0 8px}
-  #print-finances.docs-print th,#print-finances.docs-print td{border:1px solid #e6ebf2; padding:6px 8px; text-align:left}
-  #print-finances.docs-print th{background:#f5f9ff; color:#0b1f5c}
-  #print-finances.docs-print .r{text-align:right}
-  #print-finances.docs-print .sum{display:flex; flex-wrap:wrap; gap:10px 18px; margin:8px 0 0; font-size:13px}
+  #print-finances.docs-print,
+  #print-finances .docs-print{color:#0b1f5c}
+  #print-finances.docs-print h1,
+  #print-finances .docs-print h1{font-size:22px; color:#0b1f5c; margin:0 0 4px; font-weight:800}
+  #print-finances.docs-print h2,
+  #print-finances .docs-print h2{font-size:15px; color:#0a63e0; margin:18px 0 8px; border-bottom:1px solid #e6ebf2; padding-bottom:4px; break-after:avoid; page-break-after:avoid}
+  #print-finances.docs-print p,
+  #print-finances .docs-print p{margin:0 0 10px; color:#475569; font-size:13px}
+  #print-finances.docs-print table,
+  #print-finances .docs-print table{width:100%; border-collapse:collapse; font-size:12.5px; margin:0 0 12px}
+  #print-finances.docs-print th,
+  #print-finances.docs-print td,
+  #print-finances .docs-print th,
+  #print-finances .docs-print td{border:1px solid #e6ebf2; padding:6px 8px; text-align:left; vertical-align:top}
+  #print-finances.docs-print th,
+  #print-finances .docs-print th{background:#f5f9ff; color:#0b1f5c; font-weight:700}
+  #print-finances.docs-print .r,
+  #print-finances .docs-print .r{text-align:right}
+  #print-finances.docs-print .sum,
+  #print-finances .docs-print .sum{display:flex; flex-wrap:wrap; gap:10px 18px; margin:8px 0 12px; font-size:13px}
+  #print-finances.docs-print .sum span,
+  #print-finances .docs-print .sum span{min-width:120px}
+  @media print{
+    body.print-finances{
+      width:auto !important;
+    }
+    @page financesA4{size:A4 portrait; margin:12mm}
+    body.print-finances #print-finances{page:financesA4; padding:0 !important}
+    body.print-finances #print-finances table{page-break-inside:auto}
+    body.print-finances #print-finances thead{display:table-header-group}
+    body.print-finances #print-finances tfoot{display:table-footer-group}
+    body.print-finances #print-finances tr{break-inside:avoid; page-break-inside:avoid}
+    body.print-finances #print-finances h1,
+    body.print-finances #print-finances h2,
+    body.print-finances #print-finances .sum{break-after:avoid; page-break-after:avoid}
+    body.print-finances #print-finances th{
+      background:#f5f9ff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+  }
   @media (max-width:820px){
     .docs-card{flex-direction:column}
     .docs-card .acts{width:100%}
@@ -12717,6 +12762,35 @@
     setTimeout(function () { downloadTextBlob(combinedQuarterCsv(bundle), base + '_backup.csv'); }, 540);
     toast('Downloading backup for ' + bundle.meta.rangeLabel + '.');
   }
+  function clearPrintFinances() {
+    document.body.classList.remove('print-finances');
+    var host = $('#print-finances');
+    if (!host) return;
+    host.className = '';
+    host.innerHTML = '';
+    host.removeAttribute('aria-busy');
+  }
+  function runPrintFinances() {
+    var host = $('#print-finances');
+    if (!host) return;
+    document.body.classList.add('print-finances');
+    host.setAttribute('aria-busy', 'true');
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      window.removeEventListener('afterprint', finish);
+      clearPrintFinances();
+    }
+    window.addEventListener('afterprint', finish);
+    // Fallback if afterprint does not fire (some headless / embedded printers)
+    setTimeout(finish, 60000);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        try { window.print(); } catch (err) { finish(); }
+      });
+    });
+  }
   function printQuarterReport(key) {
     var bundle = quarterExportBundle(key);
     if (!bundle) return toast('Could not build that report.', 'err');
@@ -12746,15 +12820,10 @@
     });
     body += '</tbody></table></div>';
     var host = $('#print-finances');
+    if (!host) return toast('Print area missing.', 'err');
     host.className = 'docs-print';
     host.innerHTML = body;
-    document.body.classList.add('print-finances');
-    window.print();
-    setTimeout(function () {
-      document.body.classList.remove('print-finances');
-      host.className = '';
-      host.innerHTML = '';
-    }, 500);
+    runPrintFinances();
   }
   function runQuarterReport(key) {
     var meta = quarterMeta(key);
@@ -13056,10 +13125,11 @@
     body += '<h2>Monthly comparison</h2>' + ($('#rep-month-cmp') ? '<table border="1" cellpadding="6" cellspacing="0" width="100%"><thead><tr><th>Metric</th><th>This month</th><th>Last month</th><th>Change</th></tr></thead><tbody>' + $('#rep-month-cmp').innerHTML + '</tbody></table>' : '');
     body += '<h2>Yearly comparison</h2>' + ($('#rep-year-cmp') ? '<table border="1" cellpadding="6" cellspacing="0" width="100%"><thead><tr><th>Metric</th><th>This year</th><th>Last year</th><th>Change</th></tr></thead><tbody>' + $('#rep-year-cmp').innerHTML + '</tbody></table>' : '');
     body += '<h2>Daily summary</h2>' + ($('#rep-daily') ? '<table border="1" cellpadding="6" cellspacing="0" width="100%"><thead><tr><th>Date</th><th>Orders</th><th>Gross</th><th>Discounts</th><th>Net</th><th>Expenses</th><th>Profit</th><th>Voided</th></tr></thead><tbody>' + $('#rep-daily').innerHTML + '</tbody></table>' : '');
-    $('#print-finances').innerHTML = body;
-    document.body.classList.add('print-finances');
-    window.print();
-    setTimeout(function () { document.body.classList.remove('print-finances'); $('#print-finances').innerHTML = ''; }, 400);
+    var host = $('#print-finances');
+    if (!host) return toast('Print area missing.', 'err');
+    host.className = 'docs-print';
+    host.innerHTML = body;
+    runPrintFinances();
   }
 
   // Event wiring

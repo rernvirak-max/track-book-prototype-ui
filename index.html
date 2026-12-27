@@ -196,15 +196,15 @@
 
   /* ---------- App shell ---------- */
   .app{display:grid; grid-template-columns:var(--sidebar) minmax(0,1fr); min-height:100vh}
-  .sidebar{position:sticky; top:0; height:100vh; background:var(--surface); border-right:1px solid var(--line); display:flex; flex-direction:column; padding:16px 12px}
-  .sidebar .brand{padding:4px 8px 16px}
-  .side-nav{display:flex; flex-direction:column; gap:3px}
+  .sidebar{position:sticky; top:0; height:100vh; height:100dvh; max-height:100vh; max-height:100dvh; min-height:0; overflow:hidden; background:var(--surface); border-right:1px solid var(--line); display:flex; flex-direction:column; padding:16px 12px}
+  .sidebar .brand{padding:4px 8px 16px; flex:none}
+  .side-nav{display:flex; flex-direction:column; gap:3px; flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain}
   .side-nav a{display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; text-decoration:none; color:var(--ink-soft); font-weight:550; font-size:14.5px}
   .side-nav a svg{width:19px; height:19px; color:var(--muted); flex:none}
   .side-nav a:hover{background:#f1f4f3}
   .side-nav a[aria-current="page"]{background:var(--primary-soft); color:var(--primary-ink)}
   .side-nav a[aria-current="page"] svg{color:var(--primary)}
-  .side-foot{margin-top:auto; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:8px}
+  .side-foot{margin-top:auto; flex:none; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:8px}
   .side-note{margin:0; padding:0 8px; font-size:12px; color:var(--muted)}
   .side-logout{display:flex; align-items:center; gap:11px; width:100%; padding:10px 12px; border:0; border-radius:10px; background:transparent; font-weight:550; font-size:14.5px; color:var(--ink-soft); cursor:pointer; text-align:left}
   .side-logout svg{width:19px; height:19px; color:var(--muted); flex:none}
@@ -4839,7 +4839,7 @@
       visibility:hidden; pointer-events:none;
       box-shadow:none;
       padding:16px 12px;
-      overflow-y:auto; overscroll-behavior:contain;
+      overflow:hidden;
     }
     .app.nav-open > .sidebar, .admin-app.nav-open > .sidebar{
       transform:none; visibility:visible; pointer-events:auto;

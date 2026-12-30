@@ -5147,23 +5147,57 @@
       overscroll-behavior:contain;
     }
   }
-  .side-nav a.nav-sell{
+  /* Sell (POS) primary CTA — keep solid brand blue + white label/icon in every state.
+     Must beat later light-shell rules like html:not([data-theme="dark"]) .side-nav a. */
+  .side-nav a.nav-sell,
+  .side-nav a.nav-sell:hover,
+  .side-nav a.nav-sell:focus-visible,
+  .side-nav a.nav-sell[aria-current="page"],
+  html:not([data-theme="dark"]) .side-nav a.nav-sell,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell:hover,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell:focus-visible,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell[aria-current="page"],
+  html[data-theme="dark"] .side-nav a.nav-sell,
+  html[data-theme="dark"] .side-nav a.nav-sell:hover,
+  html[data-theme="dark"] .side-nav a.nav-sell:focus-visible,
+  html[data-theme="dark"] .side-nav a.nav-sell[aria-current="page"]{
     background:#0a63e0 !important;
     color:#fff !important;
     font-weight:700;
     box-shadow:0 8px 18px -12px rgba(10,99,224,.7);
+    transform:none !important;
   }
-  .side-nav a.nav-sell svg{color:#fff !important}
-  .side-nav a.nav-sell:hover{
+  .side-nav a.nav-sell svg,
+  .side-nav a.nav-sell:hover svg,
+  .side-nav a.nav-sell:focus-visible svg,
+  .side-nav a.nav-sell[aria-current="page"] svg,
+  .side-nav a.nav-sell span,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell svg,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell:hover svg,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell:focus-visible svg,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell[aria-current="page"] svg,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell span,
+  html[data-theme="dark"] .side-nav a.nav-sell svg,
+  html[data-theme="dark"] .side-nav a.nav-sell:hover svg,
+  html[data-theme="dark"] .side-nav a.nav-sell:focus-visible svg,
+  html[data-theme="dark"] .side-nav a.nav-sell[aria-current="page"] svg,
+  html[data-theme="dark"] .side-nav a.nav-sell span{
+    color:#fff !important;
+  }
+  .side-nav a.nav-sell:hover,
+  .side-nav a.nav-sell:focus-visible,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell:hover,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell:focus-visible,
+  html[data-theme="dark"] .side-nav a.nav-sell:hover,
+  html[data-theme="dark"] .side-nav a.nav-sell:focus-visible{
     background:#084bb0 !important;
     color:#fff !important;
   }
-  .side-nav a.nav-sell[aria-current="page"]{
-    background:#0a63e0 !important;
-    color:#fff !important;
+  .side-nav a.nav-sell[aria-current="page"]::before,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell[aria-current="page"]::before,
+  html[data-theme="dark"] .side-nav a.nav-sell[aria-current="page"]::before{
+    background:#fff !important;
   }
-  .side-nav a.nav-sell[aria-current="page"] svg{color:#fff !important}
-  .side-nav a.nav-sell[aria-current="page"]::before{background:#fff}
   .side-sec{
     margin-top:10px;
     padding-top:10px;
@@ -5375,8 +5409,29 @@
   html[data-theme="dark"] .acct-btn{background:#121a2c; border-color:#243149; color:#e8eef8}
   html[data-theme="dark"] .acct-pop{background:#121a2c; border-color:#243149}
   html[data-theme="dark"] .acct-pop a, html[data-theme="dark"] .acct-pop button{color:#e8eef8}
-  html[data-theme="dark"] .side-nav a.nav-sell,
-  html[data-theme="dark"] .side-nav a.nav-sell[aria-current="page"]{background:#0a63e0 !important; color:#fff !important}
+
+  /* Final Sell CTA lock (last in cascade): never inherit generic nav grey/pale hover */
+  html .side-nav a.nav-sell,
+  html .side-nav a.nav-sell:hover,
+  html .side-nav a.nav-sell:focus-visible,
+  html .side-nav a.nav-sell[aria-current="page"],
+  html .app.rail .side-nav a.nav-sell,
+  html .app.nav-open .side-nav a.nav-sell{
+    background:#0a63e0 !important;
+    color:#fff !important;
+  }
+  html .side-nav a.nav-sell:hover,
+  html .side-nav a.nav-sell:focus-visible{
+    background:#084bb0 !important;
+    color:#fff !important;
+  }
+  html .side-nav a.nav-sell svg,
+  html .side-nav a.nav-sell:hover svg,
+  html .side-nav a.nav-sell:focus-visible svg,
+  html .side-nav a.nav-sell[aria-current="page"] svg,
+  html .side-nav a.nav-sell span{
+    color:#fff !important;
+  }
 
 </style>
 </head>

@@ -15043,22 +15043,6 @@
 
   console.info('[TrackBook] scope finalize module ready');
 
-
-  (function init() {
-    if (typeof seedAdmin === 'function') seedAdmin();
-    var s = load(K.session, null);
-    if (s && s.admin) { enterAdmin(); return; }
-    var acc = s ? accounts().filter(function (a) { return a.id === s.accountId; })[0] : null;
-    if (acc && isSuspended(acc.id)) { acc = null; }
-    if (acc) signIn(acc);
-    else {
-      if (s) del(K.session);
-      $('#app-view').hidden = true; $('#admin-view').hidden = true;
-      if (!location.hash || location.hash === '#') location.hash = '#/';
-      routePublic();
-    }
-  })();
-
   /* ===== Milestone 1 lifecycle, notices, settings, downloads ===== */
   var DEFAULT_LIFECYCLE = { trialDays: 7, trialReadonlyDays: 7, graceDays: 3, paidReadonlyDays: 27, suspensionDays: 60, dataRetentionDays: 90, trialRetentionDays: 30 };
   function lifecycleSettings(S) {
@@ -15560,6 +15544,21 @@
     }
   });
 
+  // Run startup after every module (incl. lifecycle defaults) is defined
+  (function init() {
+    if (typeof seedAdmin === 'function') seedAdmin();
+    var s = load(K.session, null);
+    if (s && s.admin) { enterAdmin(); return; }
+    var acc = s ? accounts().filter(function (a) { return a.id === s.accountId; })[0] : null;
+    if (acc && isSuspended(acc.id)) { acc = null; }
+    if (acc) signIn(acc);
+    else {
+      if (s) del(K.session);
+      $('#app-view').hidden = true; $('#admin-view').hidden = true;
+      if (!location.hash || location.hash === '#') location.hash = '#/';
+      routePublic();
+    }
+  })();
 
 })();
 </script>

@@ -4752,7 +4752,7 @@
   html[data-theme="dark"] .tag.from-backup{background:rgba(10,99,224,.18); color:#8ec2ff; border-color:rgba(10,99,224,.35)}
   .rep-backup-note{margin:0 0 12px; padding:10px 14px; border-radius:12px; background:#eef5ff; color:#0b1f5c; font-size:13.5px; font-weight:650; border:1px solid #e6ebf2}
   html[data-theme="dark"] .rep-backup-note{background:rgba(10,99,224,.16); color:#E0E7FF; border-color:rgba(10,99,224,.28)}
-  .docs-card .meta{margin-top:6px; color:var(--muted); font-size:13.5px; line-height:1.45; display:flex; flex-wrap:wrap; gap:6px 14px}
+  .docs-card .meta{margin-top:6px; color:var(--muted); font-size:12.5px; line-height:1.45; display:flex; flex-wrap:wrap; gap:6px 12px}
   .docs-card .meta span{white-space:nowrap}
   .docs-card .meta strong{color:var(--ink); font-weight:700}
   .docs-card .acts{display:flex; flex-wrap:wrap; gap:8px; flex-shrink:0}
@@ -5147,23 +5147,57 @@
       overscroll-behavior:contain;
     }
   }
-  .side-nav a.nav-sell{
+  /* Sell (POS) primary CTA — keep solid brand blue + white label/icon in every state.
+     Must beat later light-shell rules like html:not([data-theme="dark"]) .side-nav a. */
+  .side-nav a.nav-sell,
+  .side-nav a.nav-sell:hover,
+  .side-nav a.nav-sell:focus-visible,
+  .side-nav a.nav-sell[aria-current="page"],
+  html:not([data-theme="dark"]) .side-nav a.nav-sell,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell:hover,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell:focus-visible,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell[aria-current="page"],
+  html[data-theme="dark"] .side-nav a.nav-sell,
+  html[data-theme="dark"] .side-nav a.nav-sell:hover,
+  html[data-theme="dark"] .side-nav a.nav-sell:focus-visible,
+  html[data-theme="dark"] .side-nav a.nav-sell[aria-current="page"]{
     background:#0a63e0 !important;
     color:#fff !important;
     font-weight:700;
     box-shadow:0 8px 18px -12px rgba(10,99,224,.7);
+    transform:none !important;
   }
-  .side-nav a.nav-sell svg{color:#fff !important}
-  .side-nav a.nav-sell:hover{
+  .side-nav a.nav-sell svg,
+  .side-nav a.nav-sell:hover svg,
+  .side-nav a.nav-sell:focus-visible svg,
+  .side-nav a.nav-sell[aria-current="page"] svg,
+  .side-nav a.nav-sell span,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell svg,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell:hover svg,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell:focus-visible svg,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell[aria-current="page"] svg,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell span,
+  html[data-theme="dark"] .side-nav a.nav-sell svg,
+  html[data-theme="dark"] .side-nav a.nav-sell:hover svg,
+  html[data-theme="dark"] .side-nav a.nav-sell:focus-visible svg,
+  html[data-theme="dark"] .side-nav a.nav-sell[aria-current="page"] svg,
+  html[data-theme="dark"] .side-nav a.nav-sell span{
+    color:#fff !important;
+  }
+  .side-nav a.nav-sell:hover,
+  .side-nav a.nav-sell:focus-visible,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell:hover,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell:focus-visible,
+  html[data-theme="dark"] .side-nav a.nav-sell:hover,
+  html[data-theme="dark"] .side-nav a.nav-sell:focus-visible{
     background:#084bb0 !important;
     color:#fff !important;
   }
-  .side-nav a.nav-sell[aria-current="page"]{
-    background:#0a63e0 !important;
-    color:#fff !important;
+  .side-nav a.nav-sell[aria-current="page"]::before,
+  html:not([data-theme="dark"]) .side-nav a.nav-sell[aria-current="page"]::before,
+  html[data-theme="dark"] .side-nav a.nav-sell[aria-current="page"]::before{
+    background:#fff !important;
   }
-  .side-nav a.nav-sell[aria-current="page"] svg{color:#fff !important}
-  .side-nav a.nav-sell[aria-current="page"]::before{background:#fff}
   .side-sec{
     margin-top:10px;
     padding-top:10px;
@@ -5375,8 +5409,29 @@
   html[data-theme="dark"] .acct-btn{background:#121a2c; border-color:#243149; color:#e8eef8}
   html[data-theme="dark"] .acct-pop{background:#121a2c; border-color:#243149}
   html[data-theme="dark"] .acct-pop a, html[data-theme="dark"] .acct-pop button{color:#e8eef8}
-  html[data-theme="dark"] .side-nav a.nav-sell,
-  html[data-theme="dark"] .side-nav a.nav-sell[aria-current="page"]{background:#0a63e0 !important; color:#fff !important}
+
+  /* Final Sell CTA lock (last in cascade): never inherit generic nav grey/pale hover */
+  html .side-nav a.nav-sell,
+  html .side-nav a.nav-sell:hover,
+  html .side-nav a.nav-sell:focus-visible,
+  html .side-nav a.nav-sell[aria-current="page"],
+  html .app.rail .side-nav a.nav-sell,
+  html .app.nav-open .side-nav a.nav-sell{
+    background:#0a63e0 !important;
+    color:#fff !important;
+  }
+  html .side-nav a.nav-sell:hover,
+  html .side-nav a.nav-sell:focus-visible{
+    background:#084bb0 !important;
+    color:#fff !important;
+  }
+  html .side-nav a.nav-sell svg,
+  html .side-nav a.nav-sell:hover svg,
+  html .side-nav a.nav-sell:focus-visible svg,
+  html .side-nav a.nav-sell[aria-current="page"] svg,
+  html .side-nav a.nav-sell span{
+    color:#fff !important;
+  }
 
 </style>
 </head>
@@ -6562,7 +6617,7 @@
           <div class="panel-head"><div><h2 id="rt-daily">Daily summary</h2><p class="ph-sub">Newest first · tap a day to open its orders</p></div></div>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>Date</th><th class="r">Completed Orders</th><th class="r">Gross Sales</th><th class="r">Discounts</th><th class="r">Net Sales</th><th class="r">Expenses</th><th class="r">Net Profit</th><th class="r">Voided</th></tr></thead>
+              <thead><tr><th>Date</th><th class="r">Completed Orders</th><th class="r">Gross Sales</th><th class="r">Discounts</th><th class="r">Net Sales</th><th class="r">Operating expenses</th><th class="r">Net Profit</th><th class="r">Voided</th></tr></thead>
               <tbody id="rep-daily"></tbody>
               <tfoot id="rep-daily-foot"></tfoot>
             </table>
@@ -6592,7 +6647,7 @@
           <p class="docs-hint" style="margin:0">Download the shop’s current sales, expenses, products, and stock as CSV files. This works even when the shop is read-only.</p>
           <p class="docs-backup-note"><strong>Quarterly customer backups</strong> are files you can download for your own records. They are separate from <strong>daily server database backups</strong>, which the platform keeps to recover the service. A quarterly backup is not a substitute for those daily server backups.</p>
         </div>
-        <p class="docs-hint">Each closed quarter becomes a customer backup automatically. Download CSV files or a print-friendly quarterly report. Downloads still work when the shop is read-only.</p>
+        <p class="docs-hint">Each closed quarter becomes a customer backup automatically. Figures match Finances: net sales, COGS, gross profit, operating expenses, net profit, and margin. Downloads still work when the shop is read-only.</p>
         <div class="docs-toolbar">
           <div class="field">
             <label for="docs-year">Year</label>
@@ -8941,12 +8996,15 @@
     var r = periodRange(period);
     var fin = (typeof repStats === 'function') ? repStats(r[0], r[1]) : null;
     var orders = data.orders.filter(function (o) { var d = dayOf(o.createdAt); return !isVoid(o) && d >= r[0] && d <= r[1]; });
-    var revenue = fin ? fin.sales : orders.reduce(function (s, o) { return s + o.total; }, 0);
-    var cogs = fin ? fin.cogs : 0;
-    var expenses = fin ? fin.expOp : 0;
-    var grossProfit = round2(revenue - cogs);
-    var profit = fin ? fin.profit : round2(grossProfit - expenses);
-    var margin = revenue > 0 ? (profit / revenue * 100) : null;
+    var pb = (typeof profitBreakdown === 'function')
+      ? profitBreakdown(fin || { sales: orders.reduce(function (s, o) { return s + o.total; }, 0), cogs: 0, expOp: 0, exp: 0 })
+      : null;
+    var revenue = pb ? pb.sales : orders.reduce(function (s, o) { return s + o.total; }, 0);
+    var cogs = pb ? pb.cogs : 0;
+    var expenses = pb ? pb.expOp : 0;
+    var grossProfit = pb ? pb.grossProfit : round2(revenue - cogs);
+    var profit = pb ? pb.profit : round2(grossProfit - expenses);
+    var margin = pb ? pb.marginPct : (revenue > 0 ? (profit / revenue * 100) : null);
     animateCount($('#kpi-revenue'), revenue, true);
     if ($('#kpi-cogs')) animateCount($('#kpi-cogs'), cogs, true);
     if ($('#kpi-gross-profit')) { animateCount($('#kpi-gross-profit'), grossProfit, true); $('#kpi-gross-profit').classList.toggle('neg', grossProfit < 0); }
@@ -10020,6 +10078,49 @@
     });
     return { orders: orders, expenses: exps, backupKeys: backupKeys.sort() };
   }
+  /* Shared P&L (agreed-changes §2): Net profit = Gross profit − operating expenses;
+     Gross profit = Net sales − COGS; operating expenses exclude Stock purchase. */
+  function profitBreakdown(S) {
+    var sales = round2(Number(S && S.sales) || 0);
+    var cogs = round2(Number(S && S.cogs) || 0);
+    var expAll = round2(Number(S && (S.exp != null ? S.exp : S.expenses)) || 0);
+    var expOp = S && S.expOp != null ? round2(Number(S.expOp) || 0) : expAll;
+    var grossProfit = round2(sales - cogs);
+    var netProfit = S && S.profit != null && S.expOp != null ? round2(Number(S.profit) || 0) : round2(grossProfit - expOp);
+    var marginPct = sales > 0 ? round2(netProfit / sales * 100) : null;
+    return {
+      sales: sales,
+      cogs: cogs,
+      grossProfit: grossProfit,
+      exp: expAll,
+      expOp: expOp,
+      profit: netProfit,
+      netProfit: netProfit,
+      marginPct: marginPct,
+      marginLabel: marginPct == null ? '—' : (marginPct.toFixed(1) + '%')
+    };
+  }
+  function summaryFromLedger(orders, expenses, products) {
+    var done = (orders || []).filter(isDone), voided = (orders || []).filter(isVoid);
+    var sales = 0, gross = 0, disc = 0, cogs = 0, exp = 0, expOp = 0;
+    done.forEach(function (o) {
+      sales += o.total || 0; gross += o.subtotal || 0; disc += o.discount || 0;
+      (o.items || []).forEach(function (it) { cogs += lineCogs(it); });
+    });
+    (expenses || []).forEach(function (x) {
+      var amt = Number(x.amount) || 0;
+      exp += amt;
+      if (x.category !== 'Stock purchase') expOp += amt;
+    });
+    var pb = profitBreakdown({ sales: sales, cogs: cogs, exp: exp, expOp: expOp });
+    return {
+      count: done.length, voided: voided.length,
+      sales: pb.sales, gross: round2(gross), disc: round2(disc),
+      cogs: pb.cogs, exp: pb.exp, expOp: pb.expOp,
+      grossProfit: pb.grossProfit, profit: pb.profit, marginPct: pb.marginPct,
+      stockValue: stockValueOf(products), formula: 'v2'
+    };
+  }
   function repStats(f, t) {
     var src = reportSourceForRange(f, t);
     var all = src.orders;
@@ -10038,8 +10139,10 @@
     });
     ['sales', 'gross', 'disc', 'exp', 'expOp', 'cogs', 'voidAmt'].forEach(function (k) { s[k] = round2(s[k]); });
     s.count = done.length; s.avg = s.count ? round2(s.sales / s.count) : 0;
-    /* Sales − COGS − operating expenses (stock-purchase expenses excluded when COGS is used) */
-    s.profit = round2(s.sales - s.cogs - s.expOp);
+    var pb = profitBreakdown(s);
+    s.grossProfit = pb.grossProfit;
+    s.profit = pb.profit;
+    s.marginPct = pb.marginPct;
     s.topCat = Object.keys(s.byCat).sort(function (a, b) { return s.byCat[b].amt - s.byCat[a].amt; })[0] || '';
     return s;
   }
@@ -10071,16 +10174,17 @@
     if (rep.period === 'custom') { $('#rep-from').value = R.from; $('#rep-to').value = R.to; }
     $('#rep-sub').innerHTML = esc(current.business) + ' · <strong>' + rangeText(R.from, R.to) + '</strong>';
     $('#rep-compare').textContent = 'Compared with ' + R.prevLabel + ' (' + rangeText(R.pf, R.pt) + '). Only completed orders count; cancelled orders are excluded.';
-    var margin = S.sales > 0 ? (S.profit / S.sales * 100).toFixed(1) + '%' : '—';
+    var pb = profitBreakdown(S), pp = profitBreakdown(P);
+    var margin = pb.marginLabel;
     var discPct = S.gross > 0 ? (S.disc / S.gross * 100).toFixed(1) + '%' : '0.0%';
     var ordersHref = link('orders', { from: R.from, to: R.to, status: 'completed', src: 'Finances' });
     var bTags = backupTagHtml(S.backupKeys);
     $('#rep-kpis').innerHTML =
-      '<a class="kpi kpi-link" href="' + ordersHref + '" id="rk-sales-card"><div class="k"><i class="ok">' + ICON.sales + '</i>Net sales' + bTags + pctDelta(S.sales, P.sales) + '</div><div class="v" id="rk-sales">' + money(S.sales) + '</div><div class="s" id="rs-sales">' + S.count + ' completed orders · Avg ' + money(S.avg) + ' / order</div></a>' +
-      '<div class="kpi"><div class="k"><i class="info">$</i>COGS</div><div class="v" id="rk-cogs">' + money(S.cogs) + '</div><div class="s">Cost of goods sold</div></div>' +
-      '<div class="kpi"><div class="k"><i class="ok">$</i>Gross profit</div><div class="v' + ((S.sales - S.cogs) < 0 ? ' neg' : '') + '" id="rk-gross">' + money(round2(S.sales - S.cogs)) + '</div><div class="s">Net sales − COGS</div></div>' +
-      '<a class="kpi kpi-link" href="' + link('expenses', { from: R.from, to: R.to, src: 'Finances' }) + '"><div class="k"><i class="warn">' + ICON.exp + '</i>Operating expenses' + pctDelta(S.expOp, P.expOp, true) + '</div><div class="v" id="rk-exp">' + money(S.expOp) + '</div><div class="s" id="rs-exp">Stock purchases excluded · ' + S.exps.length + ' expense entries</div></a>' +
-      '<div class="kpi"><div class="k"><i class="' + (S.profit < 0 ? 'bad' : 'ok') + '">' + ICON.profit + '</i>Net profit' + pctDelta(S.profit, P.profit) + '</div><div class="v' + (S.profit < 0 ? ' neg' : '') + '" id="rk-profit">' + money(S.profit) + '</div><div class="s" id="rs-profit">Gross profit − operating expenses</div><div class="s note">Stock purchases are inventory, not operating expenses</div></div>' +
+      '<a class="kpi kpi-link" href="' + ordersHref + '" id="rk-sales-card"><div class="k"><i class="ok">' + ICON.sales + '</i>Net sales' + bTags + pctDelta(pb.sales, pp.sales) + '</div><div class="v" id="rk-sales">' + money(pb.sales) + '</div><div class="s" id="rs-sales">' + S.count + ' completed orders · Avg ' + money(S.avg) + ' / order</div></a>' +
+      '<div class="kpi"><div class="k"><i class="info">$</i>COGS</div><div class="v" id="rk-cogs">' + money(pb.cogs) + '</div><div class="s">Cost of goods sold</div></div>' +
+      '<div class="kpi"><div class="k"><i class="ok">$</i>Gross profit</div><div class="v' + (pb.grossProfit < 0 ? ' neg' : '') + '" id="rk-gross">' + money(pb.grossProfit) + '</div><div class="s">Net sales − COGS</div></div>' +
+      '<a class="kpi kpi-link" href="' + link('expenses', { from: R.from, to: R.to, src: 'Finances' }) + '"><div class="k"><i class="warn">' + ICON.exp + '</i>Operating expenses' + pctDelta(pb.expOp, pp.expOp, true) + '</div><div class="v" id="rk-exp">' + money(pb.expOp) + '</div><div class="s" id="rs-exp">Stock purchases excluded · ' + S.exps.length + ' expense entries</div></a>' +
+      '<div class="kpi"><div class="k"><i class="' + (pb.profit < 0 ? 'bad' : 'ok') + '">' + ICON.profit + '</i>Net profit' + pctDelta(pb.profit, pp.profit) + '</div><div class="v' + (pb.profit < 0 ? ' neg' : '') + '" id="rk-profit">' + money(pb.profit) + '</div><div class="s" id="rs-profit">Gross profit − operating expenses</div><div class="s note">Stock purchases are inventory, not operating expenses</div></div>' +
       '<div class="kpi"><div class="k"><i class="info">%</i>Profit margin</div><div class="v" id="rk-margin">' + margin + '</div><div class="s">Net profit ÷ net sales</div></div>' +
       '<div class="kpi"><div class="k"><i class="info">' + ICON.disc + '</i>Discounts given</div><div class="v" id="rk-disc">' + money(S.disc) + '</div><div class="s" id="rs-disc">' + S.discCount + ' orders discounted · ' + discPct + ' of gross sales</div></div>';
     var bNote = $('#rep-backup-note');
@@ -10129,18 +10233,32 @@
   function renderTrend(R, S) {
     var B = buckets(R), L = B.list;
     function find(day, hour) { for (var i = 0; i < L.length; i++) { var b = L[i]; if (B.unit === 'hour' ? b.hour === hour : day >= b.from && day <= b.to) return b; } return null; }
-    S.orders.forEach(function (o) { var b = find(dayOf(o.createdAt), new Date(o.createdAt).getHours()); if (b) b.s += o.total; });
-    if (B.unit !== 'hour') S.exps.forEach(function (x) { var b = find(x.date); if (b) b.e += x.amount; });
-    var max = 0; L.forEach(function (b) { b.s = round2(b.s); b.e = round2(b.e); max = Math.max(max, b.s, b.e); });
+    L.forEach(function (b) { b.s = 0; b.e = 0; b.op = 0; b.cogs = 0; });
+    S.orders.forEach(function (o) {
+      var b = find(dayOf(o.createdAt), new Date(o.createdAt).getHours());
+      if (!b) return;
+      b.s += o.total;
+      (o.items || []).forEach(function (it) { b.cogs += lineCogs(it); });
+    });
+    if (B.unit !== 'hour') S.exps.forEach(function (x) {
+      var b = find(x.date); if (!b) return;
+      b.e += x.amount;
+      if (x.category !== 'Stock purchase') b.op += x.amount;
+    });
+    var max = 0; L.forEach(function (b) {
+      b.s = round2(b.s); b.e = round2(b.e); b.op = round2(b.op); b.cogs = round2(b.cogs);
+      max = Math.max(max, b.s, b.e);
+    });
     var top = niceMax(max), step = Math.max(1, Math.ceil(L.length / 16)), showVals = L.length <= 8;
     $('#rep-trend').innerHTML = '<div class="trend"><div class="trend-y"><span>' + short(top) + '</span><span>' + short(top / 2) + '</span><span>$0</span></div><div class="trend-plot"><div class="trend-grid"><i></i><i></i><i></i></div><div class="trend-cols">' +
       L.map(function (b, i) {
         var hs = top ? b.s / top * 100 : 0, he = top ? b.e / top * 100 : 0;
-        return '<button class="tcol" type="button" data-href="' + link('orders', { from: b.from, to: b.to, status: 'completed', src: 'Finances' }) + '" data-tip="' + esc(b.long) + '|' + b.s + '|' + b.e + '|' + (B.unit === 'hour' ? '1' : '') + '" aria-label="' + esc(b.long) + ': sales ' + money(b.s) + ', expenses ' + money(b.e) + '">' +
+        var pb = profitBreakdown({ sales: b.s, cogs: b.cogs, exp: b.e, expOp: b.op });
+        return '<button class="tcol" type="button" data-href="' + link('orders', { from: b.from, to: b.to, status: 'completed', src: 'Finances' }) + '" data-tip="' + esc(b.long) + '|' + b.s + '|' + b.op + '|' + (B.unit === 'hour' ? '1' : '') + '|' + pb.profit + '|' + b.cogs + '" aria-label="' + esc(b.long) + ': net sales ' + money(b.s) + ', net profit ' + money(pb.profit) + '">' +
           '<span class="bars"><span class="bar s" style="height:' + hs.toFixed(1) + '%">' + (showVals && b.s ? '<em>' + short(b.s) + '</em>' : '') + '</span>' + (B.unit === 'hour' ? '' : '<span class="bar e" style="height:' + he.toFixed(1) + '%"></span>') + '</span>' +
           '<span class="xl">' + (i % step === 0 ? esc(b.label) : '') + '</span></button>';
       }).join('') + '</div></div></div>';
-    $('#rep-trend-note').textContent = B.unit === 'hour' ? 'Sales by hour. Expenses are recorded per day, so they are not split by hour (today: ' + money(S.exp) + ').' : 'Grouped by ' + B.unit + '. Tap a bar to see its orders.';
+    $('#rep-trend-note').textContent = B.unit === 'hour' ? 'Sales by hour. Expenses are recorded per day, so they are not split by hour (today: ' + money(S.expOp) + ' operating).' : 'Grouped by ' + B.unit + '. Tap a bar to see its orders. Tip net profit uses COGS and operating expenses.';
     $('#rep-legend-exp').hidden = B.unit === 'hour';
   }
   function niceMax(v) { if (v <= 0) return 0; var p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
@@ -10148,8 +10266,8 @@
   var tip = null;
   function showTip(el) {
     tip = tip || $('#chart-tip');
-    var p = el.getAttribute('data-tip').split('|'), s = +p[1], e = +p[2];
-    tip.innerHTML = '<strong>' + esc(p[0]) + '</strong><span><i class="sw s"></i>Sales <b>' + money(s) + '</b></span>' + (p[3] ? '' : '<span><i class="sw e"></i>Expenses <b>' + money(e) + '</b></span><span class="net">Net <b class="' + (s - e < 0 ? 'neg' : '') + '">' + money(round2(s - e)) + '</b></span>');
+    var p = el.getAttribute('data-tip').split('|'), s = +p[1], op = +p[2], hourOnly = !!p[3], np = p[4] != null && p[4] !== '' ? +p[4] : round2(s - op);
+    tip.innerHTML = '<strong>' + esc(p[0]) + '</strong><span><i class="sw s"></i>Net sales <b>' + money(s) + '</b></span>' + (hourOnly ? '' : '<span><i class="sw e"></i>Operating expenses <b>' + money(op) + '</b></span><span class="net">Net profit <b class="' + (np < 0 ? 'neg' : '') + '">' + money(round2(np)) + '</b></span>');
     tip.hidden = false;
     var r = el.getBoundingClientRect(), w = tip.offsetWidth;
     tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
@@ -10213,12 +10331,14 @@
       var m = M[d] || { os: [], vs: [], ex: 0, op: 0 }, os = m.os, vs = m.vs, ex = m.op || 0;
       var g = os.reduce(function (a, o) { return a + o.subtotal; }, 0), di = os.reduce(function (a, o) { return a + (o.discount || 0); }, 0), ns = os.reduce(function (a, o) { return a + o.total; }, 0);
       var cogs = 0; os.forEach(function (o) { (o.items || []).forEach(function (it) { cogs += lineCogs(it); }); });
-      rows.push({ d: d, n: os.length, g: round2(g), di: round2(di), ns: round2(ns), ex: round2(ex), np: round2(ns - cogs - ex), v: vs.length });
+      var dayPb = profitBreakdown({ sales: ns, cogs: cogs, expOp: ex, exp: ex });
+      rows.push({ d: d, n: os.length, g: round2(g), di: round2(di), ns: dayPb.sales, ex: dayPb.expOp, np: dayPb.profit, v: vs.length });
     });
     $('#rep-daily').innerHTML = rows.map(function (r) {
-      return '<tr class="clickable" data-href="' + link('orders', { from: r.d, to: r.d, status: (r.n === 0 && r.v > 0) ? 'voided' : 'completed', src: 'Finances' }) + '"><td><strong>' + fmtDay(r.d) + '</strong></td><td class="r" data-label="Orders">' + r.n + '</td><td class="r" data-label="Gross">' + money(r.g) + '</td><td class="r" data-label="Discounts">' + (r.di ? '−' + money(r.di) : '$0.00') + '</td><td class="r" data-label="Net sales"><strong>' + money(r.ns) + '</strong></td><td class="r" data-label="Expenses">' + money(r.ex) + '</td><td class="r ' + (r.np < 0 ? 'c-neg' : 'c-pos') + '" data-label="Net profit">' + money(r.np) + '</td><td class="r" data-label="Voided">' + (r.v ? '<span class="tag low">' + r.v + '</span>' : '0') + '</td></tr>';
+      return '<tr class="clickable" data-href="' + link('orders', { from: r.d, to: r.d, status: (r.n === 0 && r.v > 0) ? 'voided' : 'completed', src: 'Finances' }) + '"><td><strong>' + fmtDay(r.d) + '</strong></td><td class="r" data-label="Orders">' + r.n + '</td><td class="r" data-label="Gross">' + money(r.g) + '</td><td class="r" data-label="Discounts">' + (r.di ? '−' + money(r.di) : '$0.00') + '</td><td class="r" data-label="Net sales"><strong>' + money(r.ns) + '</strong></td><td class="r" data-label="Operating expenses">' + money(r.ex) + '</td><td class="r ' + (r.np < 0 ? 'c-neg' : 'c-pos') + '" data-label="Net profit">' + money(r.np) + '</td><td class="r" data-label="Voided">' + (r.v ? '<span class="tag low">' + r.v + '</span>' : '0') + '</td></tr>';
     }).join('');
-    $('#rep-daily-foot').innerHTML = '<tr><td>Total</td><td class="r" data-label="Orders">' + S.count + '</td><td class="r" data-label="Gross">' + money(S.gross) + '</td><td class="r" data-label="Discounts">' + (S.disc ? '−' + money(S.disc) : '$0.00') + '</td><td class="r" data-label="Net sales">' + money(S.sales) + '</td><td class="r" data-label="Expenses">' + money(S.expOp) + '</td><td class="r ' + (S.profit < 0 ? 'c-neg' : 'c-pos') + '" data-label="Net profit">' + money(S.profit) + '</td><td class="r" data-label="Voided">' + S.voided.length + '</td></tr>';
+    var footPb = profitBreakdown(S);
+    $('#rep-daily-foot').innerHTML = '<tr><td>Total</td><td class="r" data-label="Orders">' + S.count + '</td><td class="r" data-label="Gross">' + money(S.gross) + '</td><td class="r" data-label="Discounts">' + (S.disc ? '−' + money(S.disc) : '$0.00') + '</td><td class="r" data-label="Net sales">' + money(footPb.sales) + '</td><td class="r" data-label="Operating expenses">' + money(footPb.expOp) + '</td><td class="r ' + (footPb.profit < 0 ? 'c-neg' : 'c-pos') + '" data-label="Net profit">' + money(footPb.profit) + '</td><td class="r" data-label="Voided">' + S.voided.length + '</td></tr>';
   }
   function renderCatSales(R, S) {
     var map = {}, tot = 0;
@@ -10395,20 +10515,21 @@
     sm.push([{ v: 'Currency', s: 10 }, 'All amounts in USD. KHR uses each order\'s saved exchange rate. Only completed orders count toward sales.']);
     sm.push([]);
     sm.push([{ v: 'Metric', s: 1 }, { v: 'Value', s: 1 }, { v: 'How it is calculated', s: 1 }]);
-    var r0 = sm.length + 1; // row of first KPI (9)
-    var K = { done: r0, void: r0 + 1, gross: r0 + 2, disc: r0 + 3, net: r0 + 4, avg: r0 + 5, exp: r0 + 6, profit: r0 + 7, margin: r0 + 8, khr: r0 + 9 };
+    var r0 = sm.length + 1; // row of first KPI
+    var pb = profitBreakdown(S);
+    var K = { done: r0, void: r0 + 1, gross: r0 + 2, disc: r0 + 3, net: r0 + 4, avg: r0 + 5, exp: r0 + 6, cogs: r0 + 7, gprofit: r0 + 8, expOp: r0 + 9, profit: r0 + 10, margin: r0 + 11, khr: r0 + 12 };
     sm.push(['Completed orders', { f: 'COUNTIF(' + C + ',"completed")', v: S.count, s: 7 }, { v: 'Orders with status completed', s: 12 }]);
     sm.push(['Voided orders (excluded)', { f: 'COUNTIF(' + C + ',"voided")', v: S.voided.length, s: 7 }, { v: 'Shown for audit only', s: 12 }]);
     sm.push(['Gross sales (before discounts)', { f: 'SUMIFS(Sales!$F$2:$F$' + n + ',' + C + ',"completed")', v: S.gross, s: 2 }, { v: 'Sum of order subtotals', s: 12 }]);
     sm.push(['Discounts given', { f: 'SUMIFS(Sales!$G$2:$G$' + n + ',' + C + ',"completed")', v: S.disc, s: 2 }, { v: 'Item + order discounts', s: 12 }]);
-    sm.push([{ v: 'Total sales (net)', s: 10 }, { f: 'SUMIFS(Sales!$H$2:$H$' + n + ',' + C + ',"completed")', v: S.sales, s: 2 }, { v: 'Gross sales minus discounts', s: 12 }]);
-    sm.push(['Average order', { f: 'IF(B' + K.done + '=0,0,B' + K.net + '/B' + K.done + ')', v: S.avg, s: 2 }, { v: 'Total sales / completed orders', s: 12 }]);
-    sm.push(['Total expenses', { f: 'SUM(Expenses!D2:D' + m + ')', v: S.exp, s: 2 }, { v: 'All expenses in the period, including stock purchases', s: 12 }]);
-    sm.push(['COGS', { v: S.cogs, s: 2 }, { v: 'Cost of goods sold from completed orders', s: 12 }]);
-    sm.push(['Gross profit', { v: round2(S.sales - S.cogs), s: 8 }, { v: 'Net sales − COGS', s: 12 }]);
-    sm.push(['Operating expenses', { v: S.expOp, s: 2 }, { v: 'Expenses excluding stock purchases', s: 12 }]);
-    sm.push([{ v: 'Net profit', s: 10 }, { v: S.profit, s: 8 }, { v: 'Net sales − COGS − operating expenses (stock purchases excluded)', s: 12 }]);
-    sm.push(['Profit margin', { f: 'IF(B' + K.net + '=0,0,B' + K.profit + '/B' + K.net + ')', v: S.sales ? Math.round(S.profit / S.sales * 1e6) / 1e6 : 0, s: 6 }, { v: 'Net profit / net sales', s: 12 }]);
+    sm.push([{ v: 'Net sales', s: 10 }, { f: 'SUMIFS(Sales!$H$2:$H$' + n + ',' + C + ',"completed")', v: pb.sales, s: 2 }, { v: 'Gross sales minus discounts', s: 12 }]);
+    sm.push(['Average order', { f: 'IF(B' + K.done + '=0,0,B' + K.net + '/B' + K.done + ')', v: S.avg, s: 2 }, { v: 'Net sales / completed orders', s: 12 }]);
+    sm.push(['Total expenses', { f: 'SUM(Expenses!D2:D' + m + ')', v: pb.exp, s: 2 }, { v: 'All expenses in the period, including stock purchases', s: 12 }]);
+    sm.push(['COGS', { v: pb.cogs, s: 2 }, { v: 'Cost of goods sold from completed orders', s: 12 }]);
+    sm.push(['Gross profit', { v: pb.grossProfit, s: 8 }, { v: 'Net sales − COGS', s: 12 }]);
+    sm.push(['Operating expenses', { v: pb.expOp, s: 2 }, { v: 'Expenses excluding stock purchases', s: 12 }]);
+    sm.push([{ v: 'Net profit', s: 10 }, { v: pb.profit, s: 8 }, { v: 'Net sales − COGS − operating expenses (stock purchases excluded)', s: 12 }]);
+    sm.push(['Profit margin', { f: 'IF(B' + K.net + '=0,0,B' + K.profit + '/B' + K.net + ')', v: pb.sales ? Math.round(pb.profit / pb.sales * 1e6) / 1e6 : 0, s: 6 }, { v: 'Net profit / net sales', s: 12 }]);
     sm.push(['KHR reference', { f: 'SUMIFS(Sales!$J$2:$J$' + n + ',' + C + ',"completed")', v: all.filter(isDone).reduce(function (a, o) { return a + khr(o.total, orderRate(o)); }, 0), s: 3 }, { v: 'Total (KHR) of completed orders at each order\'s saved rate', s: 12 }]);
     sm.push([]);
     sm.push([{ v: 'Payment method', s: 1 }, { v: 'Orders', s: 1 }, { v: 'Total (USD)', s: 1 }, { v: '% of sales', s: 1 }]);
@@ -13069,22 +13190,24 @@
     var expenses = liveExpensesInRange(meta.from, meta.to).map(cloneJson);
     if (!orders.length && !expenses.length) return null;
     var products = productStockSnapshot();
-    var done = orders.filter(isDone), voided = orders.filter(isVoid);
-    var sales = 0, gross = 0, disc = 0, cogs = 0, exp = 0;
-    done.forEach(function (o) {
-      sales += o.total; gross += o.subtotal; disc += o.discount || 0;
-      (o.items || []).forEach(function (it) { cogs += lineCogs(it); });
-    });
-    expenses.forEach(function (x) { exp += x.amount || 0; });
     return {
       key: meta.key, from: meta.from, to: meta.to, createdAt: new Date().toISOString(), createdOn: meta.createdOn,
       orders: orders, expenses: expenses, products: products,
-      summary: {
-        count: done.length, voided: voided.length,
-        sales: round2(sales), gross: round2(gross), disc: round2(disc),
-        cogs: round2(cogs), exp: round2(exp), stockValue: stockValueOf(products)
-      }
+      summary: summaryFromLedger(orders, expenses, products)
     };
+  }
+  function migrateQuarterBackupSummaries() {
+    if (!data || !data.quarterBackups) return false;
+    var changed = false;
+    Object.keys(data.quarterBackups).forEach(function (k) {
+      var snap = data.quarterBackups[k];
+      if (!snap) return;
+      var sum = snap.summary || {};
+      if (sum.formula === 'v2' && sum.profit != null && sum.expOp != null && sum.grossProfit != null) return;
+      snap.summary = summaryFromLedger(snap.orders || [], snap.expenses || [], snap.products || []);
+      changed = true;
+    });
+    return changed;
   }
   function ensureClosedQuarterBackups() {
     if (!data) return;
@@ -13104,6 +13227,7 @@
       data.quarterBackups[k] = snap;
       changed = true;
     });
+    if (migrateQuarterBackupSummaries()) changed = true;
     if (changed) saveData();
   }
   function getQuarterBackup(key) {
@@ -13153,10 +13277,11 @@
         var q = Number(p.stock) || 0, c = p.cost == null || p.cost === '' ? 0 : Number(p.cost) || 0;
         prodRows.push([p.name || '', p.code || '', p.category || '', q, round2(c), round2(q * c)]);
       });
+    var pb = profitBreakdown(S);
     return {
       key: meta.key, meta: meta, from: meta.from, to: meta.to, stats: S, stockValue: stockValue,
       salesRows: salesRows, expRows: expRows, prodRows: prodRows, fromBackup: !!snap,
-      net: round2((S.sales || 0) - (S.exp || 0))
+      pl: pb, net: pb.profit
     };
   }
   function combinedQuarterCsv(bundle) {
@@ -13165,11 +13290,15 @@
     lines.push('Shop,' + csvEscape((current && current.business) || ''));
     lines.push('Quarter,' + csvEscape(bundle.meta.rangeLabel));
     lines.push('Range,' + csvEscape(bundle.from + ' to ' + bundle.to));
+    var pb = bundle.pl || profitBreakdown(bundle.stats || {});
     lines.push('Orders,' + (bundle.stats.count || 0));
-    lines.push('Sales,' + (bundle.stats.sales || 0));
-    lines.push('Expenses,' + (bundle.stats.exp || 0));
-    lines.push('Net,' + bundle.net);
-    lines.push('COGS,' + (bundle.stats.cogs || 0));
+    lines.push('Net sales,' + pb.sales);
+    lines.push('COGS,' + pb.cogs);
+    lines.push('Gross profit,' + pb.grossProfit);
+    lines.push('Operating expenses,' + pb.expOp);
+    lines.push('Net profit,' + pb.profit);
+    lines.push('Profit margin %,' + (pb.marginPct == null ? '' : pb.marginPct));
+    lines.push('All expenses (incl. stock purchases),' + pb.exp);
     lines.push('Stock value (current),' + bundle.stockValue);
     lines.push('');
     lines.push('=== Sales / Orders ===');
@@ -13203,7 +13332,8 @@
     body += '<p class="print-period">' + esc(bundle.meta.rangeLabel) + '</p>';
     body += '<p class="print-meta">' + esc(fmtDay(bundle.from)) + ' – ' + esc(fmtDay(bundle.to)) + ' · Generated ' + esc(fmtDay(todayStr())) + (bundle.fromBackup ? ' · From backup' : '') + '</p>';
     body += '</header>';
-    body += '<table class="sum"><thead><tr><th>Orders</th><th class="r">Sales</th><th class="r">Expenses</th><th class="r">Net</th><th class="r">COGS</th><th class="r">Stock value</th></tr></thead><tbody><tr><td>' + S.count + '</td><td class="r">' + money(S.sales) + '</td><td class="r">' + money(S.exp) + '</td><td class="r">' + money(bundle.net) + '</td><td class="r">' + money(S.cogs) + '</td><td class="r">' + money(bundle.stockValue) + '</td></tr></tbody></table>';
+    var pb = bundle.pl || profitBreakdown(S);
+    body += '<table class="sum"><thead><tr><th>Orders</th><th class="r">Net sales</th><th class="r">COGS</th><th class="r">Gross profit</th><th class="r">Operating expenses</th><th class="r">Net profit</th><th class="r">Margin</th><th class="r">Stock value</th></tr></thead><tbody><tr><td>' + S.count + '</td><td class="r">' + money(pb.sales) + '</td><td class="r">' + money(pb.cogs) + '</td><td class="r">' + money(pb.grossProfit) + '</td><td class="r">' + money(pb.expOp) + '</td><td class="r">' + money(pb.profit) + '</td><td class="r">' + esc(pb.marginLabel) + '</td><td class="r">' + money(bundle.stockValue) + '</td></tr></tbody></table>';
     body += '<h2>Sales / orders</h2><table><thead><tr><th>Order #</th><th>Date</th><th>Status</th><th>Payment</th><th class="r">Total</th></tr></thead><tbody>';
     if (!(S.orders || []).length && !(S.voided || []).length) body += '<tr><td colspan="5">No orders this quarter.</td></tr>';
     else (S.orders || []).concat(S.voided || []).sort(function (a, c) { return a.createdAt < c.createdAt ? -1 : 1; }).forEach(function (o) {
@@ -13261,7 +13391,7 @@
     host.innerHTML = filtered.map(function (key) {
       var meta = quarterMeta(key);
       var S = repStats(meta.from, meta.to);
-      var net = round2((S.sales || 0) - (S.exp || 0));
+      var pb = profitBreakdown(S);
       var inProgress = isCurrentQuarter(key);
       var hasBackup = !inProgress && !!getQuarterBackup(key);
       var title = inProgress ? meta.rangeLabel : ('Backup · ' + meta.rangeLabel);
@@ -13275,7 +13405,15 @@
       return '<article class="docs-card" data-doc-quarter="' + esc(key) + '">' +
         '<div><div class="nm">' + esc(title) + '</div>' +
         '<div class="created' + (inProgress ? ' is-progress' : '') + '">' + esc(createdLine) + '</div>' +
-        '<div class="meta"><span><strong>' + S.count + '</strong> orders</span><span>Sales <strong>' + money(S.sales) + '</strong></span><span>Expenses <strong>' + money(S.exp) + '</strong></span><span>Net <strong>' + money(net) + '</strong></span></div></div>' +
+        '<div class="meta">' +
+          '<span><strong>' + S.count + '</strong> orders</span>' +
+          '<span>Net sales <strong>' + money(pb.sales) + '</strong></span>' +
+          '<span>COGS <strong>' + money(pb.cogs) + '</strong></span>' +
+          '<span>Gross profit <strong>' + money(pb.grossProfit) + '</strong></span>' +
+          '<span>Operating expenses <strong>' + money(pb.expOp) + '</strong></span>' +
+          '<span>Net profit <strong>' + money(pb.profit) + '</strong></span>' +
+          '<span>Margin <strong>' + esc(pb.marginLabel) + '</strong></span>' +
+        '</div></div>' +
         '<div class="acts">' + acts + '</div></article>';
     }).join('');
     if (empty) {
@@ -13535,7 +13673,8 @@
   }
   function periodStats(from, to) {
     var S = repStats(from, to);
-    return { sales: S.sales || S.net || 0, orders: S.orders || S.count || 0, expenses: S.exp || S.expenses || 0, profit: (S.profit != null ? S.profit : round2((S.sales || S.net || 0) - (S.exp || S.expenses || 0))) };
+    var pb = profitBreakdown(S);
+    return { sales: pb.sales, orders: S.count || 0, expenses: pb.expOp, cogs: pb.cogs, grossProfit: pb.grossProfit, profit: pb.profit, marginPct: pb.marginPct };
   }
   function renderCompareTables() {
     var t = todayStr(), ym = t.slice(0, 7), y = t.slice(0, 4);
@@ -13545,20 +13684,29 @@
     function safeStats(a, b) {
       try {
         var S = repStats(a, b);
-        return { sales: S.sales || 0, orders: S.count || 0, expenses: S.exp || 0, profit: S.profit || 0 };
-      } catch (err) { return { sales: 0, orders: 0, expenses: 0, profit: 0 }; }
+        var pb = profitBreakdown(S);
+        return { sales: pb.sales, orders: S.count || 0, expenses: pb.expOp, cogs: pb.cogs, grossProfit: pb.grossProfit, profit: pb.profit };
+      } catch (err) { return { sales: 0, orders: 0, expenses: 0, cogs: 0, grossProfit: 0, profit: 0 }; }
     }
     var tm = safeStats(thisM0, thisM1), lm = safeStats(lastM0, lastMEnd);
     var ty = safeStats(thisY0, t), ly = safeStats(lastY0, lastY1);
-    $('#rep-month-cmp').innerHTML = cmpRow('Net sales', tm.sales, lm.sales, true) + cmpRow('Orders', tm.orders, lm.orders, false) + cmpRow('Expenses', tm.expenses, lm.expenses, true) + cmpRow('Profit', tm.profit, lm.profit, true);
-    $('#rep-year-cmp').innerHTML = cmpRow('Net sales', ty.sales, ly.sales, true) + cmpRow('Orders', ty.orders, ly.orders, false) + cmpRow('Expenses', ty.expenses, ly.expenses, true) + cmpRow('Profit', ty.profit, ly.profit, true);
+    function cmpBlock(a, b) {
+      return cmpRow('Net sales', a.sales, b.sales, true) +
+        cmpRow('Orders', a.orders, b.orders, false) +
+        cmpRow('COGS', a.cogs, b.cogs, true) +
+        cmpRow('Gross profit', a.grossProfit, b.grossProfit, true) +
+        cmpRow('Operating expenses', a.expenses, b.expenses, true) +
+        cmpRow('Net profit', a.profit, b.profit, true);
+    }
+    $('#rep-month-cmp').innerHTML = cmpBlock(tm, lm);
+    $('#rep-year-cmp').innerHTML = cmpBlock(ty, ly);
   }
   function exportFinancesPdf() {
     var shop = current.business || 'Shop';
     var body = '<header class="print-head"><h1>' + esc(shop) + '</h1><p class="print-period">Financial report</p><p class="print-meta">Generated ' + esc(fmtDay(todayStr())) + '</p></header>';
     body += '<h2>Monthly comparison</h2>' + ($('#rep-month-cmp') ? '<table><thead><tr><th>Metric</th><th class="r">This month</th><th class="r">Last month</th><th class="r">Change</th></tr></thead><tbody>' + $('#rep-month-cmp').innerHTML + '</tbody></table>' : '');
     body += '<h2>Yearly comparison</h2>' + ($('#rep-year-cmp') ? '<table><thead><tr><th>Metric</th><th class="r">This year</th><th class="r">Last year</th><th class="r">Change</th></tr></thead><tbody>' + $('#rep-year-cmp').innerHTML + '</tbody></table>' : '');
-    body += '<h2>Daily summary</h2>' + ($('#rep-daily') ? '<table><thead><tr><th>Date</th><th class="r">Orders</th><th class="r">Gross</th><th class="r">Discounts</th><th class="r">Net</th><th class="r">Expenses</th><th class="r">Profit</th><th class="r">Voided</th></tr></thead><tbody>' + $('#rep-daily').innerHTML + '</tbody></table>' : '');
+    body += '<h2>Daily summary</h2>' + ($('#rep-daily') ? '<table><thead><tr><th>Date</th><th class="r">Orders</th><th class="r">Gross</th><th class="r">Discounts</th><th class="r">Net sales</th><th class="r">Operating expenses</th><th class="r">Net profit</th><th class="r">Voided</th></tr></thead><tbody>' + $('#rep-daily').innerHTML + '</tbody></table>' : '');
     var host = $('#print-finances');
     host.className = 'fin-print';
     host.innerHTML = body;

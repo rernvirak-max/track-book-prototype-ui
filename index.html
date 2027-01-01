@@ -7753,6 +7753,8 @@
   function money(n) { n = Number(n) || 0; return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
   var DEFAULT_RATE = 4100;
+  // Defined early: hoisted lifecycle helpers (isSuspended → retentionStage → lifecycleSettings) may run during init / #/customer-display reload before later modules execute.
+  var DEFAULT_LIFECYCLE = { trialDays: 7, trialReadonlyDays: 7, graceDays: 3, paidReadonlyDays: 27, suspensionDays: 60, dataRetentionDays: 90, trialRetentionDays: 30 };
   function validRate(r) { r = Number(r); return Number.isInteger(r) && r >= 100 && r <= 100000; }
   function shopRate() { return data && validRate(data.exchangeRateKhr) ? Number(data.exchangeRateKhr) : DEFAULT_RATE; }
   function orderRate(o) { return validRate(o.exchangeRateKhr) ? Number(o.exchangeRateKhr) : DEFAULT_RATE; }
@@ -15044,7 +15046,7 @@
   console.info('[TrackBook] scope finalize module ready');
 
   /* ===== Milestone 1 lifecycle, notices, settings, downloads ===== */
-  var DEFAULT_LIFECYCLE = { trialDays: 7, trialReadonlyDays: 7, graceDays: 3, paidReadonlyDays: 27, suspensionDays: 60, dataRetentionDays: 90, trialRetentionDays: 30 };
+  // DEFAULT_LIFECYCLE is declared with other top-level defaults (near DEFAULT_RATE) so startup / customer-display reload cannot read it while still undefined.
   function lifecycleSettings(S) {
     S = S || (typeof adminStore === 'function' ? adminStore() : null);
     var src = (S && S.lifecycle) || {};
